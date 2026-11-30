@@ -1,0 +1,20 @@
+{
+  "name": "pivotal-tides",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pivotal Tides website + blog (Eleventy + TinaCMS)",
+  "scripts": {
+    "dev": "tinacms dev -c \"npx @11ty/eleventy --serve --quiet\"",
+    "preview:cloud": "tinacms build --skip-cloud-checks && npx @11ty/eleventy --serve",
+    "build": "tinacms build --skip-cloud-checks && npx @11ty/eleventy",
+    "build:site": "npx @11ty/eleventy",
+    "serve": "npx @11ty/eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  },
+  "dependencies": {
+    "@tinacms/cli": "2.7.0",
+    "tinacms": "3.15.2"
+  }
+}
