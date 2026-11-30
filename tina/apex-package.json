@@ -1,0 +1,16 @@
+{
+  "name": "apex-mhc",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Apex Mental Health Counseling. Static site plus the TinaCMS editor at /admin.",
+  "scripts": {
+    "dev": "tinacms dev -c \"python3 src/apex.py && npx --yes serve build\"",
+    "admin": "tinacms build",
+    "site": "python3 src/apex.py",
+    "build": "tinacms build && python3 src/apex.py"
+  },
+  "devDependencies": {
+    "tinacms": "3.15.2",
+    "@tinacms/cli": "2.7.0"
+  }
+}
