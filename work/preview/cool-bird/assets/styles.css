@@ -384,6 +384,68 @@ article .wrap.narrow hr {
 @media (max-width: 1000px) { .focus-grid { grid-template-columns: repeat(2, 1fr); } }
 .focus-card:hover strong { color: var(--terracotta); }
 
+/* ---------- focus page layouts ----------------------------------------- */
+.flow h2 { margin-top: 2.5rem; }
+.flow .wrap > h2:first-child { margin-top: 0; }
+
+.page-head--split {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem); align-items: end; text-align: left;
+  padding-bottom: clamp(2rem, 4vw, 3rem); margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-bottom: 1px solid var(--rule);
+}
+.page-head--split h1 { margin: 0; }
+.page-head--split .eyebrow::after { margin-inline: 0; }
+.page-head--split .lede { margin: 0; max-width: none; border-left: 3px solid var(--sandstone); padding-left: 1.25rem; }
+
+.band2 {
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(1.5rem, 5vw, 4rem); align-items: center;
+}
+.band2 h2 { margin-top: 0; }
+.band2 .ticks li:last-child { margin-bottom: 0; }
+
+.steps {
+  list-style: none; margin: 3rem 0 0; padding: 0; display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+.steps li { border-top: 1px solid rgba(255,255,255,.28); padding-top: 1.25rem; }
+.steps__n { font-family: var(--serif); font-style: italic; font-size: 2.25rem; line-height: 1; color: var(--aspen); display: block; margin-bottom: .6rem; }
+.steps h3 { margin-bottom: .4em; }
+.steps p { font-size: .9375rem; margin: 0; }
+.section--spruce a { color: var(--alpine); }
+
+.duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2rem); }
+.duo .framed { border-top: 3px solid var(--sandstone); }
+.duo .framed + .framed { border-top-color: var(--alpine); }
+.duo h2 { font-size: clamp(1.375rem, 2.4vw, 1.75rem); margin-top: 0; }
+
+.pull { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.pull p {
+  max-width: 46rem; margin: 0 auto; text-align: center; font-family: var(--serif); font-style: italic;
+  font-size: clamp(1.375rem, 3vw, 2rem); line-height: 1.35; color: var(--ink);
+}
+.pull p::before { content: ""; display: block; width: 3rem; height: 3px; background: var(--sandstone); margin: 0 auto 1.5rem; }
+
+.hard { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1px; margin-top: 2.5rem; background: rgba(56,61,57,.14); border: 1px solid rgba(56,61,57,.14); }
+.hard > div { grid-column: span 2; background: var(--cream); padding: 1.5rem 1.5rem 1.6rem; }
+.hard > div:nth-child(n+4) { grid-column: span 3; }
+.hard h3 { font-size: 1.1875rem; margin-bottom: .4em; }
+.hard p { font-size: .9375rem; margin: 0; }
+
+.rate { border-block: 1px solid var(--rule); padding-block: clamp(1.75rem, 4vw, 2.5rem); }
+.rate__in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2.5rem; flex-wrap: wrap; }
+.rate__in p { margin: 0; flex: 1 1 22rem; }
+.rate__in strong { font-family: var(--serif); font-size: 1.75rem; color: var(--sage); margin-right: .25rem; }
+.rate__crisis { margin: 1rem auto 0; font-size: .875rem; opacity: .8; }
+
+@media (max-width: 820px) {
+  .page-head--split, .band2, .duo { grid-template-columns: 1fr; }
+  .page-head--split { align-items: start; }
+  .hard { grid-template-columns: 1fr; }
+  .hard > div, .hard > div:nth-child(n+4) { grid-column: auto; }
+}
+
 /* ---------- responsive -------------------------------------------------- */
 
 @media (max-width: 820px) {
@@ -505,12 +567,8 @@ article .wrap.narrow hr {
                   background-image: image-set(url("co-dusk.webp") type("image/webp"), url("co-dusk.jpg") type("image/jpeg")); }
 .banner--meadow { background-image: url("co-meadow.jpg");
                   background-image: image-set(url("co-meadow.webp") type("image/webp"), url("co-meadow.jpg") type("image/jpeg")); }
-.banner--road { background-image: url("co-road.jpg");
-                  background-image: image-set(url("co-road.webp") type("image/webp"), url("co-road.jpg") type("image/jpeg")); }
 .banner--haze { background-image: url("co-haze.jpg");
                   background-image: image-set(url("co-haze.webp") type("image/webp"), url("co-haze.jpg") type("image/jpeg")); }
-.banner--tarn { background-image: url("co-tarn.jpg");
-                  background-image: image-set(url("co-tarn.webp") type("image/webp"), url("co-tarn.jpg") type("image/jpeg")); }
 .banner--town { background-image: url("co-town.jpg");
                   background-image: image-set(url("co-town.webp") type("image/webp"), url("co-town.jpg") type("image/jpeg")); }
 .banner--bloom { background-image: url("co-bloom.jpg");
