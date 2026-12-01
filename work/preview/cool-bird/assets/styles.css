@@ -1,27 +1,39 @@
+/* ==========================================================================
+   Cool Bird Counseling: shared stylesheet
+   Design tokens lifted from the original template build.
+   Type: Brygada 1918 (serif, display + body) / Outfit (sans, UI + buttons)
+   ========================================================================== */
 
 :root {
   --cream:      #f8f7f6;
   --white:      #ffffff;
-  --ink:        #383d39;  
-  --body:       #4a4f4a;  
-  --sage:       #617061;  
-  --mint:       #87b6a5;  
-  --terracotta: #b25d2d;  
-  --spruce:    #2f4038;  
-  --sandstone: #c08b62;  
-  --aspen:     #d2a03f;  
-  --sky:       #cfdde0;  
-  --alpine:    #a8c4b8;  
+  --ink:        #383d39;  /* headings, nav */
+  --body:       #4a4f4a;  /* body copy, footer ground */
+  --sage:       #617061;  /* primary button, prices */
+  --mint:       #87b6a5;  /* logo circle, hairlines */
+  --terracotta: #b25d2d;  /* form submit, sparing accent */
+
+  /* Colorado extension, harmonized with the original five */
+  --spruce:    #2f4038;  /* deep evergreen, ridgelines and dark bands */
+  --sandstone: #c08b62;  /* Flatirons rock, warm mid-tone */
+  --aspen:     #d2a03f;  /* autumn aspen gold, used sparingly */
+  --sky:       #cfdde0;  /* high-altitude pale sky */
+  --alpine:    #a8c4b8;  /* mint lifted toward sage-green */
   --rule:       rgba(97, 112, 97, 0.35);
+
   --serif: "Brygada 1918", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --sans:  "Outfit", "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+
   --measure: 34rem;
   --wide: 68rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
   --section: clamp(4rem, 9vw, 7.5rem);
 }
+
 *, *::before, *::after { box-sizing: border-box; }
+
 html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
   background: var(--cream);
@@ -32,9 +44,12 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
 img { max-width: 100%; display: block; }
+
 a { color: var(--sage); text-underline-offset: 0.2em; }
 a:hover { color: var(--terracotta); }
+
 h1, h2, h3, h4 {
   font-family: var(--serif);
   color: var(--ink);
@@ -42,13 +57,17 @@ h1, h2, h3, h4 {
   margin: 0 0 0.6em;
   font-weight: 700;
 }
+
 h1 { font-size: clamp(2.25rem, 5.2vw, 3.25rem); font-style: italic; font-weight: 600; }
 h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
 h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
 h4 { font-size: 1.0625rem; }
+
 p { margin: 0 0 1.25em; }
 p:last-child { margin-bottom: 0; }
+
 .lede { font-size: clamp(1.0625rem, 1.6vw, 1.1875rem); }
+
 .eyebrow {
   font-family: var(--sans);
   font-size: 0.75rem;
@@ -58,10 +77,15 @@ p:last-child { margin-bottom: 0; }
   color: var(--sage);
   margin: 0 0 1rem;
 }
+
+/* ---------- layout ------------------------------------------------------ */
+
 .wrap { width: 100%; max-width: var(--wide); margin-inline: auto; padding-inline: var(--gutter); }
 .narrow { max-width: 42rem; margin-inline: auto; }
 .section { padding-block: var(--section); }
 .section--tint { background: #f1efec; }
+
+/* Two soft textures lifted from the original build. */
 .section--shadow {
   background: url("shadow-bg.webp") center / cover repeat;
 }
@@ -70,12 +94,16 @@ p:last-child { margin-bottom: 0; }
 }
 .center { text-align: center; }
 .stack > * + * { margin-top: 1.25rem; }
+
 .skip {
   position: absolute; left: -9999px; top: 0;
   background: var(--ink); color: #fff; padding: 0.75rem 1.25rem; z-index: 100;
   font-family: var(--sans);
 }
 .skip:focus { left: 0; }
+
+/* ---------- header / nav ------------------------------------------------ */
+
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: var(--cream);
@@ -85,11 +113,14 @@ p:last-child { margin-bottom: 0; }
   display: flex; align-items: center; justify-content: space-between;
   gap: 1.5rem; min-height: 5rem;
 }
+
 .logo { display: inline-flex; align-items: center; text-decoration: none; }
 .logo img { width: 166px; height: auto; display: block; }
+
 @media (max-width: 420px) {
   .logo img { width: 138px; }
 }
+
 .nav { font-family: var(--sans); }
 .nav ul { display: flex; gap: clamp(1rem, 2.6vw, 2.25rem); list-style: none; margin: 0; padding: 0; align-items: center; }
 .nav a {
@@ -98,6 +129,7 @@ p:last-child { margin-bottom: 0; }
 }
 .nav a:hover { color: var(--sage); border-bottom-color: var(--mint); }
 .nav a[aria-current] { border-bottom-color: var(--sage); color: var(--sage); }
+
 .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .nav-toggle__btn {
   display: none; background: none; border: 0; cursor: pointer;
@@ -105,6 +137,9 @@ p:last-child { margin-bottom: 0; }
 }
 .nav-toggle:focus-visible ~ .nav-toggle__btn,
 .nav-toggle__btn:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
+
+/* ---------- buttons ----------------------------------------------------- */
+
 .btn {
   display: inline-block; font-family: var(--sans); font-weight: 500;
   font-size: 1rem; line-height: 1.4; text-decoration: none; cursor: pointer;
@@ -113,45 +148,79 @@ p:last-child { margin-bottom: 0; }
 }
 .btn--solid { background: var(--sage); color: #fff; }
 .btn--solid:hover { background: var(--ink); color: #fff; }
+
 .btn--outline { background: var(--cream); color: var(--ink); border-color: var(--ink); font-weight: 600; }
 .btn--outline:hover { background: var(--ink); color: var(--cream); }
+
 .btn--terracotta { background: var(--terracotta); color: #fff; padding-inline: 3rem; }
 .btn--terracotta:hover { background: #96491f; color: #fff; }
+
+/* A disabled action reads as unavailable rather than broken: it keeps its
+   shape, drops its contrast, and stops responding to hover. */
 .btn[disabled] {
   opacity: 0.42; cursor: not-allowed; pointer-events: none;
 }
+
+/* Safety Plan action row. The two buttons were bare inline-blocks, so each
+   sized to its own label and they stacked with a ragged left edge.
+   inline-grid with 1fr columns sizes both to the wider label: equal width
+   without stretching to fill the form, which made them read as two slabs. */
 .sp__actions {
   display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.75rem;
 }
+/* min-width clears the longer of the two labels ("Print / Save as PDF"), so
+   both render at exactly that width instead of each sizing to its own text.
+   An fr/1fr grid won't do it here: the row is intrinsically sized, so each
+   track just resolves to its own max-content. */
 .sp__actions .btn {
   min-width: 14rem; padding-inline: 1.5rem;
   text-align: center; white-space: nowrap;
 }
+
 @media (max-width: 560px) {
+  /* No room for two across; stack them full width so they line up with the
+     fields above instead of sitting at two different ragged widths. */
   .sp__actions .btn { flex: 1 1 100%; min-width: 0; white-space: normal; }
 }
+
+/* ---------- blog prose -------------------------------------------------
+   Everything Kelly can produce from the Tina rich-text editor gets a style
+   here, so a bulleted list or pull quote she writes looks designed rather
+   than like browser defaults. */
+
 article .wrap.narrow ul,
 article .wrap.narrow ol { margin: 1.25em 0; padding-left: 1.35em; }
 article .wrap.narrow li { margin-bottom: 0.5em; }
 article .wrap.narrow li::marker { color: var(--sage); }
+
 article .wrap.narrow blockquote {
   margin: 2em 0; padding: 0.25rem 0 0.25rem 1.5rem;
   border-left: 2px solid var(--mint);
   font-style: italic; font-size: 1.0625rem; color: var(--ink);
 }
 article .wrap.narrow blockquote p:last-child { margin-bottom: 0; }
+
 article .wrap.narrow hr {
   border: 0; border-top: 1px solid var(--rule);
   margin: 2.75em auto; width: 40%;
 }
+
+/* ---------- hero -------------------------------------------------------- */
+
+/* Pikes Peak over Garden of the Gods sits flush to the bottom of the hero at full
+   width; copy lives above it in the pale sky. */
 .hero {
   position: relative;
-  background-color: #d5d8d2;
-  background-image: url("hero-couch.webp");
+  /* #d8d9d6 is the sky the photo fades to at its top edge, so the join is invisible. */
+  background-color: #d8d9d6;
+  background-image: url("hero-springs.jpg");
+  background-image: image-set(url("hero-springs.webp") type("image/webp"), url("hero-springs.jpg") type("image/jpeg"));
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 100% auto;
   text-align: center;
+  /* The summit starts ~24% down a 1920x640 photo, i.e. ~25vw up from the hero's
+     bottom edge, so pad past that so the copy stays in open sky. */
   padding-block: clamp(3rem, 6vw, 5rem) 27vw;
   min-height: 46vw;
 }
@@ -170,9 +239,13 @@ article .wrap.narrow hr {
   text-wrap: pretty;
 }
 .hero .btn { margin-top: 1.75rem; }
+
 .page-head { padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem); text-align: center; }
 .page-head h1 { font-style: italic; }
 .page-head p { max-width: 38rem; margin-inline: auto; }
+
+/* ---------- framed card (the template's double-hairline treatment) ------ */
+
 .framed {
   background: var(--white);
   border: 1px solid var(--rule);
@@ -184,6 +257,9 @@ article .wrap.narrow hr {
   border: 1px solid var(--rule); pointer-events: none;
 }
 .framed > * { position: relative; }
+
+/* ---------- portrait ---------------------------------------------------- */
+
 .portrait {
   position: relative;
   width: clamp(15rem, 34vw, 21rem); aspect-ratio: 1; margin: 2.5rem auto 0;
@@ -196,9 +272,13 @@ article .wrap.narrow hr {
   width: 100%; height: 100%; object-fit: cover;
 }
 .site-footer .logo { display: block; margin: 0 auto 2rem; width: max-content; }
+
+/* ---------- service / card grids ---------------------------------------- */
+
 .grid { display: grid; gap: clamp(1.25rem, 3vw, 2rem); }
 .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+
 .service { text-align: center; display: flex; flex-direction: column; }
 .service h3 { margin-bottom: 0.35em; }
 .service .price {
@@ -209,17 +289,22 @@ article .wrap.narrow hr {
 .service .meta { font-style: italic; color: var(--body); margin-bottom: 1rem; }
 .service .desc { text-align: left; font-size: 0.9375rem; flex: 1; }
 .service .btn { margin-top: 1.5rem; align-self: center; }
+
+/* ---------- lists ------------------------------------------------------- */
+
 .ticks { list-style: none; margin: 0; padding: 0; }
 .ticks li { position: relative; padding-left: 1.6rem; margin-bottom: 0.75rem; }
 .ticks li::before {
   content: ""; position: absolute; left: 0; top: 0.72em;
   width: 8px; height: 8px; border-radius: 50%; background: var(--mint);
 }
+
 .resource-list { list-style: none; margin: 0; padding: 0; }
 .resource-list li { padding: 1.25rem 0; border-bottom: 1px solid rgba(56,61,57,.1); }
 .resource-list li:first-child { padding-top: 0; }
 .resource-list strong { display: block; color: var(--ink); font-size: 1.0625rem; }
 .resource-list span { display: block; font-size: 0.9375rem; }
+
 .doc-row {
   display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
   padding: 1.25rem 0; border-bottom: 1px solid rgba(56,61,57,.1);
@@ -233,6 +318,9 @@ article .wrap.narrow hr {
   font-weight: 600; color: var(--sage); border: 1px solid var(--rule); padding: 0.35rem 0.7rem;
   white-space: nowrap;
 }
+
+/* ---------- form -------------------------------------------------------- */
+
 .form { max-width: 30rem; margin-inline: auto; }
 .form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
 .form input, .form textarea, .form select {
@@ -247,6 +335,9 @@ article .wrap.narrow hr {
 }
 .form .btn { margin-top: 0.5rem; }
 .form__note { font-size: 0.8125rem; color: #6d726d; margin-top: 1.25rem; }
+
+/* ---------- callout ----------------------------------------------------- */
+
 .callout {
   border-left: 3px solid var(--terracotta);
   background: rgba(178, 93, 45, 0.06);
@@ -254,7 +345,11 @@ article .wrap.narrow hr {
   font-size: 0.9375rem;
 }
 .callout strong { color: var(--ink); }
+
+/* ---------- footer ------------------------------------------------------ */
+
 .site-footer { background: var(--body); color: rgba(255,255,255,.82); padding-block: clamp(3rem, 6vw, 4.5rem); text-align: center; }
+
 .site-footer nav ul {
   display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1.25rem, 4vw, 3rem);
   list-style: none; margin: 0 0 2rem; padding: 0; font-family: var(--sans);
@@ -262,23 +357,54 @@ article .wrap.narrow hr {
 .site-footer nav a { color: #fff; text-decoration: none; font-size: 0.9375rem; }
 .site-footer nav a:hover { color: var(--mint); }
 .site-footer__meta { font-style: italic; font-size: 0.9375rem; }
+.site-footer__meta a { color: #fff; text-decoration-color: rgba(255,255,255,.5); text-underline-offset: 3px; }
+.site-footer__meta a:hover { color: var(--mint); }
 .site-footer__crisis {
   font-family: var(--sans); font-size: 0.8125rem; letter-spacing: .04em;
   border-top: 1px solid rgba(255,255,255,.16); margin-top: 2.25rem; padding-top: 1.75rem;
   color: rgba(255,255,255,.7);
 }
 .site-footer__crisis a { color: #fff; }
+
+.focus-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 1px; margin-top: 2.5rem; background: rgba(56,61,57,.14);
+  border: 1px solid rgba(56,61,57,.14);
+}
+.focus-card {
+  display: block; padding: 1.35rem 1.4rem 1.5rem; background: var(--cream);
+  text-decoration: none; color: var(--body); transition: background .2s;
+}
+.focus-card strong {
+  display: block; font-family: var(--serif, inherit); font-size: 1.1875rem; font-weight: 500;
+  color: var(--ink); margin-bottom: .3em;
+}
+.focus-card span { display: block; font-size: .9375rem; line-height: 1.5; }
+.focus-card:hover { background: #fff; }
+@media (max-width: 1000px) { .focus-grid { grid-template-columns: repeat(2, 1fr); } }
+.focus-card:hover strong { color: var(--terracotta); }
+
+/* ---------- responsive -------------------------------------------------- */
+
 @media (max-width: 820px) {
+  /* Fill the viewport so the mountains anchor the fold with no gap beneath it.
+     svh accounts for mobile browser chrome; vh is the fallback. */
   .hero {
+    /* Header is a deterministic 5rem + 1px border, so the hero can claim
+       exactly the rest of the fold. svh accounts for mobile browser chrome;
+       vh is the fallback for older engines. */
     min-height: calc(100vh - 5rem - 1px);
     min-height: calc(100svh - 5rem - 1px);
-    padding-block: clamp(2rem, 7vw, 3.25rem) 42vw;
+    padding-block: clamp(2rem, 7vw, 3.25rem) 46vw;
     display: flex;
     align-items: center;
-    background-size: 140% auto;
+    /* Oversized so the mountains read as an anchor rather than a thin ribbon.
+       The edges crop; the summit stays centered. */
+    background-size: 175% auto;
     background-position: center bottom;
   }
   .hero__inner { width: 100%; }
+
   .nav-toggle__btn { display: block; }
   .nav {
     position: absolute; left: 0; right: 0; top: 100%;
@@ -291,20 +417,34 @@ article .wrap.narrow hr {
   .nav-toggle:checked ~ .nav { max-height: 26rem; }
   .site-header__inner { position: relative; }
 }
+
 @media (max-width: 780px) {
   .grid--2 { grid-template-columns: 1fr; }
 }
+
 @media (max-width: 520px) {
   .form__row { grid-template-columns: 1fr; }
 }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+
+/* ==========================================================================
+   Colorado layer: layered ridgelines, alpine bands, natural accents.
+   All vector and CSS: no extra image weight.
+   ========================================================================== */
+
+
+/* a band that reads as high country: pale sky washing down to cream */
 .section--alpine {
   background: linear-gradient(180deg, var(--sky) 0%, #e3e8e4 55%, var(--cream) 100%);
 }
 .section--spruce { background: var(--spruce); color: rgba(255,255,255,.86); }
+
+/* real photography, held back so type stays the loudest thing on the page */
 .section--photo {
   position: relative; color: rgba(255,255,255,.92);
   background: var(--spruce);
@@ -317,6 +457,8 @@ article .wrap.narrow hr {
 .section--photo .eyebrow { color: var(--alpine); }
 .section--photo a { color: var(--alpine); }
 .section--photo a:hover { color: var(--aspen); }
+
+/* slim full-bleed band: a glimpse, not a hero */
 .photostrip {
   height: clamp(140px, 18vw, 240px);
   background-size: cover; background-position: center 60%; background-repeat: no-repeat;
@@ -324,12 +466,16 @@ article .wrap.narrow hr {
 }
 .photostrip::after {
   content: ""; position: absolute; inset: 0;
+  /* Top fade only. A bottom cream fade sat against the dark footer and read as a
+     separate pale strip. */
   background: linear-gradient(180deg, rgba(248,247,246,.32) 0%, rgba(248,247,246,0) 38%);
 }
 .photostrip--trail  { background-image: url("co-trail.webp"); }
 .photostrip--basin  { background-image: url("co-basin.webp"); }
 .photostrip--pines  { background-image: url("co-pines.webp"); }
 .photostrip--valley { background-image: url("co-valley.webp"); }
+
+/* page banner: sits under a page head, taller than a strip, still restrained */
 .banner {
   height: clamp(190px, 24vw, 320px);
   background-size: cover; background-position: center 55%; background-repeat: no-repeat;
@@ -345,12 +491,36 @@ article .wrap.narrow hr {
 .banner--basin  { background-image: url("co-basin.webp"); }
 .banner--trail  { background-image: url("co-trail.webp"); }
 .banner--valley { background-image: url("co-valley.webp"); }
+/* Newer banners ship a JPEG fallback; browsers that can't read the typed
+   image-set drop that declaration and keep the JPEG. */
 .banner--ridge  { background-image: url("co-ridge.jpg");
                   background-image: image-set(url("co-ridge.webp") type("image/webp"), url("co-ridge.jpg") type("image/jpeg")); }
 .banner--grove  { background-image: url("co-grove.jpg");
                   background-image: image-set(url("co-grove.webp") type("image/webp"), url("co-grove.jpg") type("image/jpeg")); }
+.banner--path   { background-image: url("co-path.jpg");
+                  background-image: image-set(url("co-path.webp") type("image/webp"), url("co-path.jpg") type("image/jpeg")); }
+.banner--redrock { background-image: url("co-redrock.jpg");
+                  background-image: image-set(url("co-redrock.webp") type("image/webp"), url("co-redrock.jpg") type("image/jpeg")); }
+.banner--dusk { background-image: url("co-dusk.jpg");
+                  background-image: image-set(url("co-dusk.webp") type("image/webp"), url("co-dusk.jpg") type("image/jpeg")); }
+.banner--meadow { background-image: url("co-meadow.jpg");
+                  background-image: image-set(url("co-meadow.webp") type("image/webp"), url("co-meadow.jpg") type("image/jpeg")); }
+.banner--road { background-image: url("co-road.jpg");
+                  background-image: image-set(url("co-road.webp") type("image/webp"), url("co-road.jpg") type("image/jpeg")); }
+.banner--haze { background-image: url("co-haze.jpg");
+                  background-image: image-set(url("co-haze.webp") type("image/webp"), url("co-haze.jpg") type("image/jpeg")); }
+.banner--tarn { background-image: url("co-tarn.jpg");
+                  background-image: image-set(url("co-tarn.webp") type("image/webp"), url("co-tarn.jpg") type("image/jpeg")); }
+.banner--town { background-image: url("co-town.jpg");
+                  background-image: image-set(url("co-town.webp") type("image/webp"), url("co-town.jpg") type("image/jpeg")); }
+.banner--bloom { background-image: url("co-bloom.jpg");
+                  background-image: image-set(url("co-bloom.webp") type("image/webp"), url("co-bloom.jpg") type("image/jpeg")); }
 .banner--canyon { background-image: url("co-canyon.jpg");
                   background-image: image-set(url("co-canyon.webp") type("image/webp"), url("co-canyon.jpg") type("image/jpeg")); }
+
+/* Breathing room whenever a photo band is followed by content.
+   !important is deliberate: several of these sections carry an inline
+   padding-top:0, and inline styles otherwise win. */
 .photostrip + section, .banner + section,
 .photostrip + article, .banner + article,
 .photostrip + .section, .banner + .section {
@@ -360,21 +530,29 @@ article .wrap.narrow hr {
 .section--spruce .eyebrow { color: var(--alpine); }
 .section--spruce a { color: var(--alpine); }
 .section--spruce a:hover { color: var(--aspen); }
+
+/* eyebrow gets a small aspen-gold rule, like a trail marker */
 .eyebrow::after {
   content: ""; display: block; width: 2rem; height: 2px;
   background: var(--aspen); margin: .75rem auto 0; opacity: .85;
 }
 .page-head .eyebrow::after, .center .eyebrow::after { margin-inline: auto; }
 .framed .eyebrow::after, .stack .eyebrow::after { margin-inline: 0; }
+
+/* service cards pick up a warm ridge along the top edge */
 .service { border-top: 3px solid var(--sandstone); }
 .service:nth-child(2) { border-top-color: var(--alpine); }
 .service:nth-child(3) { border-top-color: var(--aspen); }
 .service:nth-child(4) { border-top-color: var(--sage); }
+
+/* pull-quote / statement band */
 .statement {
   font-family: var(--serif); font-style: italic; font-weight: 600;
   font-size: clamp(1.375rem, 3vw, 2rem); line-height: 1.35;
   text-align: center; max-width: 34rem; margin-inline: auto;
 }
+
+/* native accordion for the homepage FAQ, no JS */
 .qa { border-bottom: 1px solid rgba(56,61,57,.12); }
 .qa summary {
   cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; position: relative;
@@ -389,11 +567,16 @@ article .wrap.narrow hr {
 .qa summary:hover { color: var(--sage); }
 .qa summary:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
 .qa p { margin: 0 0 1.25rem; font-size: .9375rem; padding-right: 2rem; }
+
+
+/* ---------- contact form states ----------------------------------------- */
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
 .form__status { margin: 1rem 0 0; font-family: var(--sans); font-size: .9375rem; min-height: 1.4em; }
 .form__status.is-ok {
   color: var(--spruce); background: rgba(168,196,184,.28);
