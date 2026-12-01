@@ -206,7 +206,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
   .mark{font-size:21px}.mark small{display:none}
   .strip .lg{display:none}.strip .sm{display:inline}
   .hero{--F:min(24.6vw,150px);--pw:calc(var(--F)*8.13);--ph:calc(var(--pw)/1.4993);--crop:calc(var(--pw)*.14);--yx:calc(var(--pw)*.3768 - var(--crop))}
-  .stage{height:auto;min-height:calc(100svh - 115px);display:flex;flex-direction:column;overflow:hidden;background:var(--ink)}
+  .stage{height:auto;min-height:calc(var(--h0,100svh) - 115px);display:flex;flex-direction:column;overflow:hidden;background:var(--ink)}
   .plate{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
   .plate img{left:calc(50% - var(--F)*.18 - var(--pw)*.496);top:calc(var(--crop)*-1);width:var(--pw);height:var(--ph);max-width:none;aspect-ratio:auto;transform:none;-webkit-mask-image:linear-gradient(#000 64%,transparent 98%);mask-image:linear-gradient(#000 64%,transparent 98%)}
   .plate .bg{filter:brightness(.66) saturate(.9)}
@@ -241,6 +241,9 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
 @media (max-width:380px){.strip{font-size:12.5px}.hero h1{font-size:22px}.hero .acts{gap:14px;font-size:13.5px;flex-wrap:nowrap;white-space:nowrap}}
 @media (max-width:640px) and (max-height:620px){.hero{--crop:calc(var(--pw)*.2)}}
 </style>
+<script>
+(function(){var d=document.documentElement,w=0;function set(){if(window.innerWidth!==w){w=window.innerWidth;d.style.setProperty('--h0',window.innerHeight+'px')}}set();window.addEventListener('resize',set)})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
