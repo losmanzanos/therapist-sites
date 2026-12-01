@@ -368,21 +368,31 @@ article .wrap.narrow hr {
 
 .focus-grid {
   display: grid; grid-template-columns: repeat(5, 1fr);
-  gap: 1px; margin-top: 2.5rem; background: rgba(56,61,57,.14);
-  border: 1px solid rgba(56,61,57,.14);
+  gap: clamp(.75rem, 1.4vw, 1.125rem); margin-top: 2.75rem;
 }
 .focus-card {
-  display: block; padding: 1.35rem 1.4rem 1.5rem; background: var(--cream);
-  text-decoration: none; color: var(--body); transition: background .2s;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 1.75rem 1.1rem 1.4rem; background: #fff; color: var(--body); text-decoration: none;
+  border: 1px solid rgba(56,61,57,.12); border-top: 3px solid var(--sandstone);
+  box-shadow: 0 1px 2px rgba(47,64,56,.05);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
+.focus-card:nth-child(4n+2) { border-top-color: var(--alpine); }
+.focus-card:nth-child(4n+3) { border-top-color: var(--aspen); }
+.focus-card:nth-child(4n+4) { border-top-color: var(--sage); }
 .focus-card strong {
-  display: block; font-family: var(--serif, inherit); font-size: 1.1875rem; font-weight: 500;
-  color: var(--ink); margin-bottom: .3em;
+  display: block; font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: 1.3125rem; line-height: 1.2; color: var(--ink); margin-bottom: .55em;
 }
-.focus-card span { display: block; font-size: .9375rem; line-height: 1.5; }
-.focus-card:hover { background: #fff; }
+.focus-card span { display: block; font-size: .9rem; line-height: 1.5; flex: 1; }
+.focus-card::after {
+  content: "Read more \2192"; margin-top: 1.1rem; font-family: var(--sans); font-size: .75rem;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--sage);
+}
+.focus-card:hover { transform: translateY(-4px); box-shadow: 0 14px 28px rgba(47,64,56,.13); }
+.focus-card:hover strong, .focus-card:hover::after { color: var(--terracotta); }
 @media (max-width: 1000px) { .focus-grid { grid-template-columns: repeat(2, 1fr); } }
-.focus-card:hover strong { color: var(--terracotta); }
+@media (prefers-reduced-motion: reduce) { .focus-card { transition: none; } .focus-card:hover { transform: none; } }
 
 /* ---------- focus page layouts ----------------------------------------- */
 .flow h2 { margin-top: 2.5rem; }
