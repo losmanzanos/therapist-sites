@@ -50,10 +50,22 @@ body.client header,body.client .note{display:none}
 @media print{header,.note,.noprint,button,.btn,#toast{display:none!important}body{background:#fff;color:#000}.doc{background:#fff;padding:0;max-width:none}main.wrap{padding:0}body:has(dialog[open]) main{display:none}dialog{position:static;border:0;width:100%;max-height:none}.itab thead th{background:#000;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.doc section h3,.doc h4{break-after:avoid}.ph figure,.sigs{break-inside:avoid}}
 '''
 i=h.index('</style>'); h=h[:i]+css.strip('\n')+'\n'+h[i:]
-rep('<a href="#overview">Overview</a><a href="#projects">Projects</a>','<a href="#overview">Overview</a><a href="#estimates">Estimates</a><a href="#projects">Projects</a>')
-rep("let S;const KEY='bw-books-demo-2';",seed+"let S;const KEY='bw-books-demo-3';")
-rep("if(!S||!S.projects)S=sample();","if(!S||!S.projects||!S.estimates)S=seed(sample());")
-rep("const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};","const toast=m=>{const t=$('#toast');t.textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>t.textContent='',6000)};\nconst save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(_){toast('This demo browser is out of room for photos. The finished version stores them on the server.');return false}};")
+rep('<a href="#overview">Overview</a><a href="#projects">Projects</a><a href="#invoices">Invoices</a><a href="#money">Money</a>','<a href="#overview">Overview</a><a href="#estimates">Estimates</a><a href="#projects">Projects</a><a href="#invoices">Invoices</a><a href="#money">Money</a><a href="#settings">Settings</a>')
+rep("let S;const KEY='bw-books-demo-2';\ntry{S=JSON.parse(localStorage.getItem(KEY))}catch(_){}\nif(!S||!S.projects)S=sample();\nconst save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};",seed.replace("const BIZ={","const DEFBIZ={")+r"""let S=null,API=null,VER=0,ME='',CANMAIL=false,PUB=null;const KEY='bw-books-demo-3',QS=new URLSearchParams(location.search);
+const BIZ=new Proxy({},{get:(_,k)=>((S&&S.biz)||DEFBIZ)[k]||''});
+const toast=m=>{const t=$('#toast');t.textContent=m;clearTimeout(toast.t);toast.t=setTimeout(()=>t.textContent='',7000)};
+const tok=()=>{const a=new Uint8Array(24);crypto.getRandomValues(a);return Array.from(a,x=>'abcdefghijkmnpqrstuvwxyz23456789'[x%32]).join('')};
+const fix=s=>{s.biz=s.biz||{...DEFBIZ};s.pay=s.pay||'';s.lib=s.lib||[];s.terms=s.terms??TERMS;s.mysig=s.mysig||'';for(const k of ['clients','projects','time','invoices','expenses','estimates'])s[k]=s[k]||[];s.seq=s.seq||1001;s.eseq=s.eseq||120;[...s.estimates,...s.invoices].forEach(d=>{if(!d.tok)d.tok=tok()});return s};
+const blank=()=>fix({seq:1001,eseq:120,lib:LIB.map(x=>({...x})),terms:TERMS});
+let saveT=null,saving=false,dirty=false;
+async function push(){if(!API||PUB)return;if(saving){dirty=true;return}saving=true;dirty=false;
+  try{const r=await fetch(API+'state',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify({state:S,ver:VER})}),j=await r.json();
+    if(r.status===409){const srv=j.state||{};for(const k of ['estimates','invoices'])for(const d of S[k]){const o=(srv[k]||[]).find(x=>x.id===d.id);if(!o)continue;if(o.viewedOn&&!d.viewedOn)d.viewedOn=o.viewedOn;if(k==='estimates'&&['accepted','declined'].includes(o.status)&&['draft','sent'].includes(d.status)){d.status=o.status;d.sig=o.sig;d.why=o.why}}VER=j.ver;dirty=true;render()}else if(r.ok)VER=j.ver;else toast('That did not save. Check your connection.')}
+  catch(x){toast('That did not save. Check your connection.')}
+  saving=false;if(dirty)push()}
+const save=()=>{if(PUB)return true;[...S.estimates,...S.invoices].forEach(d=>{if(!d.tok)d.tok=tok()});
+  if(API){clearTimeout(saveT);saveT=setTimeout(push,350);return true}
+  try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(_){toast('This demo browser is out of room for photos. The finished version stores them on the server.');return false}};""")
 rep("percent:'Percent of cost'};","percent:'Percent of cost',fixed:'Fixed price'};")
 rep("  return 0}\nconst feeTotal","  if(p.type==='fixed')return Math.max(0,Math.round((p.total-S.invoices.filter(i=>i.project===p.id).reduce((a,i)=>a+itot(i),0))*100)/100);\n  return 0}\nconst feeTotal")
 rep("const todo=S.projects.map(p=>({p,u:unbilled(p)})).filter(x=>x.u>0);","const todo=S.projects.map(p=>({p,u:unbilled(p)})).filter(x=>x.u>0);\n  const ea=S.estimates.filter(e=>e.status==='accepted'&&!e.inv),ef=S.estimates.filter(e=>e.status==='sent'&&e.sent&&e.sent<=ago(7));")
@@ -65,10 +77,10 @@ rep('<option value="percent">Percent of project cost</option>','<option value="p
 rep("Rate, monthly fee, or project cost in dollars","Rate, monthly fee, fixed price, or project cost in dollars")
 rep("else if(d.type==='monthly')p.fee=+d.amt;else{","else if(d.type==='monthly')p.fee=+d.amt;else if(d.type==='fixed')p.total=+d.amt;else{")
 rep("function propose(p){\n","function propose(p){\n  if(p.type==='fixed')return[{d:`${p.name}, remaining balance`,q:1,r:unbilled(p)}];\n")
-rep("const VIEWS={overview:vOverview,projects:vProjects,invoices:vInvoices,money:vMoney};","const VIEWS={overview:vOverview,estimates:()=>vEstimates(),projects:vProjects,invoices:vInvoices,money:vMoney};")
+rep("const VIEWS={overview:vOverview,projects:vProjects,invoices:vInvoices,money:vMoney};","const VIEWS={overview:vOverview,estimates:()=>vEstimates(),projects:vProjects,invoices:vInvoices,money:vMoney,settings:()=>vSettings()};")
 a=h.index("function render(){"); b=h.index("addEventListener('hashchange',render);")
 h=h[:a]+"""let cur=null,lastH=null;
-function render(){const h=(location.hash||'#overview').slice(1),[a,b]=h.split('/');let v=VIEWS[a]?a:'overview',html;cur=null;
+function render(){if(PUB)return renderPub();const h=(location.hash||'#overview').slice(1),[a,b]=h.split('/');let v=VIEWS[a]?a:'overview',html;cur=null;
   document.body.classList.toggle('client',a==='view'&&!!est(b));
   if(a==='estimate'&&est(b)){cur=b;v='estimates';html=vEstimate(b)}else if(a==='view'&&est(b)){v='estimates';html=vClient(b)}else html=VIEWS[v]();
   document.querySelectorAll('nav a').forEach(x=>x.getAttribute('href')==='#'+v?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));
@@ -76,10 +88,16 @@ function render(){const h=(location.hash||'#overview').slice(1),[a,b]=h.split('/
 """+h[b:]
 rep("<strong>BrunsonWorks</strong><br>[Your address]<br>[Your email]","<strong>${BIZ.name}</strong><br>${BIZ.a1}<br>${BIZ.a2}<br>${BIZ.phone}")
 rep("${esc(c.email||'')}</div><div><span class=\"mut\">Project</span>","${esc(c.email||'')}${c.addr?'<br>'+esc(c.addr):''}</div><div><span class=\"mut\">Project</span>")
-rep("<p class=\"sm mut\">Terms: net 30. [Your payment instructions go here.]</p>","${i.photos&&est(i.est)?.photos.length?`<h3 style=\"margin:22px 0 10px\">Job photos</h3><div class=\"ph view\">${est(i.est).photos.map((p,k)=>`<figure><img src=\"${esc(p.src)}\" alt=\"${esc(p.cap||'Job photo '+(k+1))}\"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div>`:''}\n  <p class=\"sm mut\">${i.est?`From estimate ${est(i.est)?.no||''}. Payment is due on completion, after the final walkthrough.`:'Terms: net 30.'} [Your payment instructions go here.]</p>")
-rep("<button data-act=\"copyinv\" data-id=\"${i.id}\">Copy as text</button>","<button data-act=\"print\">Print or save PDF</button><button data-act=\"copyinv\" data-id=\"${i.id}\">Copy as text</button>")
-rep("else if(a==='reset'){S=sample();save();render()}","else if(a==='reset'){S=seed(sample());save();render()}")
-rep("render();\n}\n</script>",new+"render();\n}\n</script>")
+rep("<p class=\"sm mut\">Terms: net 30. [Your payment instructions go here.]</p>","${i.photos&&est(i.est)?.photos.length?`<h3 style=\"margin:22px 0 10px\">Job photos</h3><div class=\"ph view\">${est(i.est).photos.map((p,k)=>`<figure><img src=\"${esc(p.src)}\" alt=\"${esc(p.cap||'Job photo '+(k+1))}\"><figcaption>${esc(p.cap)}</figcaption></figure>`).join('')}</div>`:''}\n  <p class=\"sm mut\">${i.est?`From estimate ${est(i.est)?.no||''}. Payment is due on completion, after the final walkthrough.`:'Terms: net 30.'} ${esc(S.pay||'')}</p>")
+rep("<button data-act=\"copyinv\" data-id=\"${i.id}\">Copy as text</button>","<button data-act=\"isend\" data-id=\"${i.id}\">Send to client</button><button data-act=\"print\">Print or save PDF</button><button data-act=\"copyinv\" data-id=\"${i.id}\">Copy as text</button>")
+rep("else if(a==='reset'){S=sample();save();render()}","else if(a==='reset'&&!API){S=fix(seed(sample()));save();render()}")
+rep("render();\n}\n</script>",new+"boot();\n}\n</script>")
 rep('<dialog id="dlg" aria-label="Invoice">','<div id="toast" role="status"></div>\n<dialog id="dlg" aria-label="Estimate or invoice">')
 rep("<title>BrunsonWorks Books</title>","<title>BrunsonWorks Books</title>")
-open('index.html','w').write(h); print(len(h))
+rep("const CATS=['Software','Travel and mileage','Insurance','Subcontractors','Office','Meals','Fees and licenses'];","const CATS=['Materials and supplies','Subcontractors','Travel and mileage','Insurance','Software','Office','Meals','Fees and licenses','Other'];")
+rep('<button data-act="csv">Copy for accountant (CSV)</button></div>','<div class="row"><label style="display:flex;align-items:center;gap:8px">Year<select id="dly" style="width:auto">${[...new Set([today().slice(0,4),...S.expenses.map(e=>e.date.slice(0,4)),...S.invoices.map(i=>(i.paidOn||i.date).slice(0,4))])].sort().reverse().map(y=>`<option>${y}</option>`).join("")}<option value="all">All years</option></select></label><button data-act="dlmoney">Download CSV</button><label class="btn">Import bank CSV<input type="file" id="bankcsv" accept=".csv,text/csv" hidden></label></div></div>')
+rep("""<button class="pri" data-act="new">New invoice</button></div></div>\n  <table class="stack"><thead><tr><th>No.</th><th>Client and project</th>""","""<button data-act="dlinv">Download CSV</button><button class="pri" data-act="new">New invoice</button></div></div>\n  <table class="stack"><thead><tr><th>No.</th><th>Client and project</th>""")
+rep("<strong>${BIZ.name}</strong><br>${BIZ.a1}<br>${BIZ.a2}<br>${BIZ.phone}","<strong>${esc(BIZ.name)}</strong><br>${esc(BIZ.a1)}<br>${esc(BIZ.a2)}<br>${esc(BIZ.phone)}",2)
+import os
+os.makedirs('app/public/books',exist_ok=True)
+open('app/public/books/index.html','w').write(h); open('index.html','w').write(h); print(len(h))
