@@ -76,7 +76,6 @@ details.menu .sheet a{display:block;padding:13px 0;border-bottom:1px solid #4540
 @media (max-width:640px){.word{animation-name:rise4}.plate .fg{animation-name:grow2}}
 @keyframes grow2{from{clip-path:inset(56% 0 41.8% 0);opacity:.2}to{clip-path:inset(0 0 41.8% 0);opacity:1}}
 @keyframes rise4{from{opacity:0;transform:translate(-50%,-22%)}to{opacity:1;transform:translate(-50%,-30.4%)}}
-@media (max-width:380px){.strip{font-size:12.5px}.hero h1{font-size:22px}.hero .acts{gap:16px;font-size:14px;flex-wrap:nowrap;white-space:nowrap}}
 @keyframes rise3{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes rise2{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes grow{from{clip-path:inset(66% 0 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
@@ -206,21 +205,26 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
   .strip span+span{display:none}
   .mark{font-size:21px}.mark small{display:none}
   .strip .lg{display:none}.strip .sm{display:inline}
-  .hero{--F:min(24.6vw,150px);--pw:calc(var(--F)*8.13);--ph:calc(var(--pw)/1.4993)}
-  .stage{height:calc(var(--pw)*.3768 + var(--F)*.4375 + 172px);overflow:hidden;background:var(--ink)}
-  .plate{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
-  .plate img{left:calc(50% - var(--F)*.18 - var(--pw)*.496);top:0;width:var(--pw);height:var(--ph);max-width:none;aspect-ratio:auto;transform:none;-webkit-mask-image:linear-gradient(#000 70%,transparent 99%);mask-image:linear-gradient(#000 70%,transparent 99%)}
+  .hero{--F:min(24.6vw,150px);--pw:calc(var(--F)*8.13);--ph:calc(var(--pw)/1.4993);--crop:calc(var(--pw)*.14);--yx:calc(var(--pw)*.3768 - var(--crop))}
+  .stage{height:auto;min-height:calc(100svh - 115px);display:flex;flex-direction:column;overflow:hidden;background:var(--ink)}
+  .plate{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden}
+  .plate img{left:calc(50% - var(--F)*.18 - var(--pw)*.496);top:calc(var(--crop)*-1);width:var(--pw);height:var(--ph);max-width:none;aspect-ratio:auto;transform:none;-webkit-mask-image:linear-gradient(#000 64%,transparent 98%);mask-image:linear-gradient(#000 64%,transparent 98%)}
   .plate .bg{filter:brightness(.66) saturate(.9)}
   .plate .fg{clip-path:inset(0 0 41.8% 0)}
-  .word{left:50%;top:calc(var(--pw)*.3768);transform:translate(-50%,-30.4%);font-size:var(--F);line-height:1;white-space:nowrap}
-  .over{position:absolute;left:0;right:0;bottom:0}
-  .over .wrap{display:block;padding-top:0;padding-bottom:22px}
-  .over .wrap>div:first-child,.over .lead{display:none}
+  .word{left:50%;top:var(--yx);transform:translate(-50%,-30.4%);font-size:var(--F);line-height:1;white-space:nowrap}
+  .over{position:relative;flex:1;display:flex;padding-top:calc(var(--yx) + var(--F)*.4375 + 26px)}
+  .over .wrap{display:flex;flex-direction:column;width:100%;padding-top:0;padding-bottom:28px}
+  .over .wrap>div:last-child{margin-top:auto}
+  .over .lead{display:none}
+  .over .wrap>div:first-child{margin-bottom:22px}
+  .over .pron{font-size:14px;margin-bottom:8px}
   .hero h1{font-size:24px;line-height:1.18;margin-bottom:14px}
   .hero .acts{gap:22px;font-size:15.5px;margin:0}
-  .below{display:block;background:var(--ink);padding:26px 0 44px}
-  .below .lead{margin:22px 0 0}
-  .senses li{font-size:18px;padding-left:34px}
+  .below{display:block;background:var(--ink);padding:14px 0 40px}
+  .below .lead{margin:0}
+  .below .pron,.below .senses{display:none}
+  .senses li{font-size:16.5px;padding:8px 0 8px 30px}
+  .senses li::before{font-size:16.5px;top:7px}
   .familiar,.help,.people,.plain{padding:54px 0}
   .familiar .rest{grid-template-columns:1fr;gap:14px}
   .areas a{grid-template-columns:34px 1fr;gap:6px 10px}
@@ -234,6 +238,8 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
   .contact .tel{font-size:28px}
   footer .wrap{grid-template-columns:1fr;gap:26px}
 }
+@media (max-width:380px){.strip{font-size:12.5px}.hero h1{font-size:22px}.hero .acts{gap:14px;font-size:13.5px;flex-wrap:nowrap;white-space:nowrap}}
+@media (max-width:640px) and (max-height:620px){.hero{--crop:calc(var(--pw)*.2)}}
 </style>
 </head>
 <body>
