@@ -45,22 +45,34 @@ details.menu[open] .sheet{position:absolute;left:0;right:0;background:var(--ink)
 details.menu .sheet a{display:block;padding:13px 0;border-bottom:1px solid #45403a;text-decoration:none}
 
 /* hero */
-.hero{background:var(--ink);color:#f1ebe1;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;padding-right:0;max-width:none;padding-left:max(40px,calc((100vw - 1240px)/2 + 40px))}
-.entry{padding:58px 56px 64px 0}
-.word{font:400 clamp(64px,10.2vw,158px)/.92 "Sorts Mill Goudy",serif;letter-spacing:-.015em;margin:0 0 6px -4px;color:#fbf7f0}
-.word i{font-style:normal;color:var(--sprout);padding:0 .02em}
-.pron{font:400 15px/1.4 Geologica,sans-serif;color:#b9b0a3;margin-bottom:26px}
+.hero{--sh:clamp(620px,calc(100svh - 104px),900px);--pw:max(104vw,calc(var(--sh)*1.8));background:var(--ink);color:#f1ebe1;position:relative}
+.stage{height:var(--sh);position:relative;overflow:hidden;background:#15130f}
+.plate{position:absolute;left:50%;top:36%;width:var(--pw);aspect-ratio:2000/1334;transform:translate(-49.4%,-52%)}
+.plate img{position:absolute;inset:0;width:100%;height:100%}
+.plate .bg{filter:brightness(.6) saturate(.9)}
+.plate .fg{filter:saturate(1.05)}
+.word{position:absolute;left:49.6%;top:56.5%;transform:translate(-45.3%,-30.4%);margin:0;white-space:nowrap;font:400 min(calc(var(--pw)*.218),21.4vw)/1 "Sorts Mill Goudy",serif;letter-spacing:-.012em;color:#f6f0e6}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(21,19,15,0),rgba(21,19,15,.9) 46%,#15130f 96%);pointer-events:none}
+.over{position:absolute;left:0;right:0;bottom:0;z-index:2}
+.over .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:end;padding-bottom:40px}
+.pron{font:400 15px/1.4 Geologica,sans-serif;color:#c9c0b3;margin:0 0 12px}
 .pron .pos{margin-left:12px;color:var(--sprout)}
-.senses{list-style:none;margin:0 0 30px;padding:0;counter-reset:d;max-width:34em;border-top:1px solid #57514a}
-.senses li{counter-increment:d;position:relative;padding:14px 0 14px 46px;border-bottom:1px solid #57514a;font-size:20px;line-height:1.45}
-.senses li::before{content:counter(d);position:absolute;left:0;top:13px;font:700 20px/1.45 "Gentium Book Plus",serif;color:var(--sprout)}
-.hero h1{font-size:clamp(25px,2.5vw,34px);line-height:1.22;max-width:22em;margin-bottom:12px}
-.hero .lead{max-width:34em;color:#d9d1c5;margin-bottom:24px}
-.hero .acts{display:flex;gap:30px;flex-wrap:wrap;font:400 16px/1 Geologica,sans-serif;margin:0}
+.senses{list-style:none;margin:0;padding:0;counter-reset:d;border-top:1px solid rgba(241,235,225,.38)}
+.senses li{counter-increment:d;position:relative;padding:11px 0 11px 40px;border-bottom:1px solid rgba(241,235,225,.38);font-size:19px;line-height:1.4}
+.senses li::before{content:counter(d);position:absolute;left:0;top:10px;font:700 19px/1.4 "Gentium Book Plus",serif;color:var(--sprout)}
+.hero h1{font-size:clamp(26px,2.6vw,36px);line-height:1.18;margin-bottom:10px}
+.hero .lead{max-width:36em;color:#ddd5c9;margin-bottom:18px;font-size:17.5px;line-height:1.55}
+.hero .acts{display:flex;gap:30px;flex-wrap:wrap;font:400 16px/1 Geologica,sans-serif;margin:0 0 6px}
 .hero .acts a:first-child{color:#fff;text-decoration-color:var(--sprout);text-decoration-thickness:2px;text-underline-offset:7px;font-weight:500}
-.hero figure{margin:0;position:relative;min-height:600px}
-.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 60%}
+@media (min-width:1001px) and (max-height:800px){.hero h1{font-size:27px}.hero .lead{font-size:16.5px;margin-bottom:14px}.over .wrap{padding-bottom:26px}.senses li{font-size:17.5px;padding-top:9px;padding-bottom:9px}}
+@media (prefers-reduced-motion:no-preference){
+  .word{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}
+  .plate .fg{animation:grow 1.5s cubic-bezier(.3,.7,.2,1) .35s both}
+  .over{animation:rise2 .9s ease-out .5s both}
+}
+@keyframes rise{from{opacity:0;transform:translate(-45.3%,-23%)}to{opacity:1;transform:translate(-45.3%,-30.4%)}}
+@keyframes rise2{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{clip-path:inset(66% 0 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
 
 /* familiar */
 .familiar{padding:76px 0 66px}
@@ -162,9 +174,14 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
 @media (max-width:1000px){
   nav.main{display:none}details.menu{display:block}
   header.site .wrap{align-items:center;position:relative}
-  .hero .wrap{grid-template-columns:1fr;padding:0}
-  .entry{padding:44px 40px 50px}
-  .hero figure{min-height:300px;order:-1}
+  .hero{--sh:400px}
+  .stage{height:auto;overflow:visible;background:var(--ink)}
+  .stage::after{display:none}
+  .plate{position:relative;left:auto;top:auto;transform:none;width:100%;height:var(--sh);aspect-ratio:auto;overflow:hidden}
+  .plate img{inset:auto;left:50%;top:46%;width:var(--pw);height:auto;aspect-ratio:2000/1334;transform:translate(-49.4%,-52%)}
+  .word{left:calc(50% + var(--pw)*.002);top:calc(46% + var(--pw)*.03)}
+  .over{position:static}
+  .over .wrap{grid-template-columns:1fr;gap:26px;padding-top:30px;padding-bottom:46px}
   .familiar .wrap,.help .grid,.plain .wrap{grid-template-columns:1fr;gap:28px}
   .person,.person+.person{grid-template-columns:1fr;gap:26px}
   .person.flip figure{order:0}
@@ -181,9 +198,8 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
   .wrap{padding:0 22px}
   .strip span+span{display:none}
   .mark{font-size:21px}.mark small{display:none}
-  .entry{padding:34px 22px 42px}
+  .hero{--sh:300px}
   .senses li{font-size:18px;padding-left:34px}
-  .hero figure{min-height:220px}
   .familiar,.help,.people,.plain{padding:54px 0}
   .familiar .rest{grid-template-columns:1fr;gap:14px}
   .areas a{grid-template-columns:34px 1fr;gap:6px 10px}
@@ -219,19 +235,28 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
 <main id="main">
 
 <section class="hero">
-  <div class="wrap">
-    <div class="entry">
-      <p class="word" aria-label="fortitude">for<i>&middot;</i>ti<i>&middot;</i>tude</p>
-      <p class="pron">\ &#712;f&#559;r-t&#601;-&#716;t&uuml;d \ <span class="pos">noun</span></p>
-      <ol class="senses">
-        <li>Courage in the face of adversity or pain.</li>
-        <li>Something you already have more of than you think.</li>
-      </ol>
-      <h1>Online therapy for adults in Colorado and Washington</h1>
-      <p class="lead">Two licensed therapists. Anxiety, trauma, and relationships that keep going the same way. We start by getting to know you, and we do not hand anyone a one-size-fits-all plan.</p>
-      <p class="acts"><a href="#contact">Book a free 15-minute call</a><a href="tel:7209379758">(720) 937-9758</a></p>
+  <div class="stage">
+    <div class="plate">
+      <img class="bg" src="img/stones-hero.webp" width="2000" height="1334" alt="A green seedling growing up through dark river stones" fetchpriority="high">
+      <p class="word" aria-hidden="true">fort<span>&#305;</span>tude</p>
+      <img class="fg" src="img/sprout.webp" width="2000" height="1334" alt="" aria-hidden="true">
     </div>
-    <figure><img src="img/stones.webp" width="1500" height="1000" alt="A green seedling growing up through dark river stones" fetchpriority="high"></figure>
+    <div class="over">
+      <div class="wrap">
+        <div>
+          <p class="pron">for&middot;ti&middot;tude &nbsp;\ &#712;f&#559;r-t&#601;-&#716;t&uuml;d \ <span class="pos">noun</span></p>
+          <ol class="senses">
+            <li>Courage in the face of adversity or pain.</li>
+            <li>Something you already have more of than you think.</li>
+          </ol>
+        </div>
+        <div>
+          <h1>Online therapy for adults in Colorado and Washington</h1>
+          <p class="lead">Two licensed therapists. Anxiety, trauma, and relationships that keep going the same way. We start by getting to know you, and nobody gets a one-size-fits-all plan.</p>
+          <p class="acts"><a href="#contact">Book a free 15-minute call</a><a href="tel:7209379758">(720) 937-9758</a></p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
