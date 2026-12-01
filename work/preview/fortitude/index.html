@@ -27,6 +27,7 @@ p{margin:0 0 1em}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;z-index:99}
 
 .strip{background:var(--moss);color:#fff;font:400 14px/1.3 Geologica,sans-serif;text-align:left}
+.strip b{font-weight:400}.strip .sm{display:none}
 .strip .wrap{padding-top:9px;padding-bottom:9px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 header.site{background:var(--ink);color:#f1ebe1}
@@ -54,6 +55,7 @@ details.menu .sheet a{display:block;padding:13px 0;border-bottom:1px solid #4540
 .word{position:absolute;left:49.6%;top:56.5%;transform:translate(-45.3%,-30.4%);margin:0;white-space:nowrap;font:400 min(calc(var(--pw)*.218),21.4vw)/1 "Sorts Mill Goudy",serif;letter-spacing:-.012em;color:#f6f0e6}
 .stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(to bottom,rgba(21,19,15,0),rgba(21,19,15,.9) 46%,#15130f 96%);pointer-events:none}
 .over{position:absolute;left:0;right:0;bottom:0;z-index:2}
+.below{display:none}
 .over .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:end;padding-bottom:40px}
 .pron{font:400 15px/1.4 Geologica,sans-serif;color:#c9c0b3;margin:0 0 12px}
 .pron .pos{margin-left:12px;color:var(--sprout)}
@@ -71,6 +73,9 @@ details.menu .sheet a{display:block;padding:13px 0;border-bottom:1px solid #4540
   .over{animation:rise2 .9s ease-out .5s both}
 }
 @keyframes rise{from{opacity:0;transform:translate(-45.3%,-23%)}to{opacity:1;transform:translate(-45.3%,-30.4%)}}
+@media (max-width:640px){.word{animation-name:rise3}}
+@media (max-width:380px){.strip{font-size:12.5px}.hero h1{font-size:22px}.hero .acts{gap:16px;font-size:14px;flex-wrap:nowrap;white-space:nowrap}}
+@keyframes rise3{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes rise2{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes grow{from{clip-path:inset(66% 0 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
 
@@ -198,7 +203,23 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
   .wrap{padding:0 22px}
   .strip span+span{display:none}
   .mark{font-size:21px}.mark small{display:none}
-  .hero{--sh:300px}
+  .strip .lg{display:none}.strip .sm{display:inline}
+  .hero{--F:min(31vw,150px);--pw:calc(var(--F)*4.83);--ph:calc(var(--pw)/1.4993);--ix:calc(22px + var(--F)*1.734)}
+  .stage{height:calc(var(--F)*3.166 + 150px);overflow:hidden;background:var(--ink)}
+  .plate{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+  .plate img{left:calc(var(--ix) - var(--pw)*.496);top:0;width:var(--pw);height:var(--ph);max-width:none;aspect-ratio:auto;transform:none;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
+  .plate .bg{filter:brightness(.66) saturate(.9)}
+  .word{left:22px;top:calc(var(--F)*.786);transform:none;font-size:var(--F);line-height:.82;white-space:normal;width:calc(100% - 44px)}
+  .word span{display:block}
+  .word .l2{margin-left:1.25em}
+  .word .l3{text-align:right}
+  .over{position:absolute;left:0;right:0;bottom:0}
+  .over .wrap{display:block;padding-top:0;padding-bottom:22px}
+  .over .wrap>div:first-child,.over .lead{display:none}
+  .hero h1{font-size:24px;line-height:1.18;margin-bottom:14px}
+  .hero .acts{gap:22px;font-size:15.5px;margin:0}
+  .below{display:block;background:var(--ink);padding:26px 0 44px}
+  .below .lead{margin:22px 0 0}
   .senses li{font-size:18px;padding-left:34px}
   .familiar,.help,.people,.plain{padding:54px 0}
   .familiar .rest{grid-template-columns:1fr;gap:14px}
@@ -218,7 +239,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="strip"><div class="wrap"><span>Now taking new clients by video in Colorado and Washington</span><span><a href="tel:7209379758">(720) 937-9758</a></span></div></div>
+<div class="strip"><div class="wrap"><span><b class="lg">Now taking new clients by video in Colorado and Washington</b><b class="sm">New clients welcome in Colorado and Washington</b></span><span><a href="tel:7209379758">(720) 937-9758</a></span></div></div>
 
 <header class="site"><div class="wrap">
   <a class="mark" href="#">Fortitude<span>.</span><small>Wellness Counseling</small></a>
@@ -238,7 +259,7 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
   <div class="stage">
     <div class="plate">
       <img class="bg" src="img/stones-hero.webp" width="2000" height="1334" alt="A green seedling growing up through dark river stones" fetchpriority="high">
-      <p class="word" aria-hidden="true">fort<span>&#305;</span>tude</p>
+      <p class="word" aria-hidden="true"><span class="l1">for</span><span class="l2">t&#305;</span><span class="l3">tude</span></p>
       <img class="fg" src="img/sprout.webp" width="2000" height="1334" alt="" aria-hidden="true">
     </div>
     <div class="over">
@@ -258,6 +279,14 @@ footer .base{grid-column:1/-1;border-top:1px solid #45403a;padding-top:16px;font
       </div>
     </div>
   </div>
+  <div class="below"><div class="wrap">
+    <p class="pron">for&middot;ti&middot;tude &nbsp;\ &#712;f&#559;r-t&#601;-&#716;t&uuml;d \ <span class="pos">noun</span></p>
+    <ol class="senses">
+      <li>Courage in the face of adversity or pain.</li>
+      <li>Something you already have more of than you think.</li>
+    </ol>
+    <p class="lead">Two licensed therapists. Anxiety, trauma, and relationships that keep going the same way. We start by getting to know you, and nobody gets a one-size-fits-all plan.</p>
+  </div></div>
 </section>
 
 <section class="familiar">
