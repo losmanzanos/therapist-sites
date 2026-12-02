@@ -218,10 +218,36 @@ footer .map iframe{border-radius:18px}
 .help .head{margin-bottom:40px}
 @media (max-width:1020px){.hero .pic{margin:16px 24px 0}.band{margin:0 24px}.svc{padding:26px 24px}}
 @media (max-width:640px){.stage img{aspect-ratio:4/3;border-radius:28px}.facts{padding-top:16px}.facts .wrap{margin:0 24px;padding:4px 20px}}
+
+/* hero v2: the arch window breathes */
+.hero2{padding:56px 0 96px;overflow:hidden;position:relative}
+.h2grid{display:grid;grid-template-columns:40px minmax(0,5fr) minmax(0,6fr);gap:0 56px;align-items:center}
+.vert{writing-mode:vertical-rl;transform:rotate(180deg);font:500 12px/1 "IBM Plex Mono",monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--moss);margin:0;justify-self:start;align-self:stretch;text-align:center}
+.archwrap{position:relative;padding-bottom:40px}
+.arch{position:relative;aspect-ratio:4/5.2;border-radius:999px 999px 36px 36px;overflow:hidden;background:var(--paper);box-shadow:0 0 0 10px var(--cream),0 0 0 11px var(--sage)}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:breathe 10s ease-in-out infinite;transform-origin:50% 70%}
+.sun{position:absolute;left:58%;top:30%;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:radial-gradient(circle,#ffe9a8 0%,#f3c64e 45%,rgba(217,167,49,0) 72%);mix-blend-mode:screen;animation:sun 10s ease-in-out infinite}
+.ridge{position:absolute;left:0;right:0;bottom:6%;width:100%;height:18%;fill:none;stroke:var(--cream);stroke-width:2.2;vector-effect:non-scaling-stroke;opacity:.95}
+@keyframes breathe{0%,100%{transform:scale(1)}40%{transform:scale(1.06)}50%{transform:scale(1.06)}}
+@keyframes sun{0%,100%{transform:translateY(120px);opacity:.35}40%,50%{transform:translateY(-40px);opacity:1}}
+.sticker{position:absolute;right:-22px;top:62%;background:var(--gold);color:var(--forest);font:600 14px/1.25 "Hanken Grotesk",sans-serif;padding:14px 18px;border-radius:18px;transform:rotate(5deg);max-width:170px;text-align:center}
+.cue{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font:400 13px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--moss);height:16px}
+.cue span{position:absolute;left:0;right:0;animation:cuein 10s ease-in-out infinite}
+.cue .out{animation-name:cueout}
+@keyframes cuein{0%,42%{opacity:1}50%,92%{opacity:0}100%{opacity:1}}
+@keyframes cueout{0%,42%{opacity:0}50%,92%{opacity:1}100%{opacity:0}}
+.htxt h1 .big{display:block;font-size:clamp(64px,8.4vw,128px);line-height:.95;letter-spacing:-.03em;color:var(--forest)}
+.htxt h1 .small{display:block;font:500 13px/1.5 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--moss);margin-top:26px;max-width:34em}
+.htxt .sub{font-size:20px;line-height:1.6;max-width:30em;margin:22px 0 0;color:#38412f}
+.htxt .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.mini{list-style:none;padding:0;margin:36px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.mini li{border:1px solid var(--sage);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--forest)}
+@media (prefers-reduced-motion:reduce){.arch img,.sun,.cue span{animation:none}.sun{transform:translateY(-10px)}.cue .out{opacity:0}}
+@media (max-width:1020px){.h2grid{grid-template-columns:1fr;gap:40px}.vert{display:none}.archwrap{max-width:440px;width:88%;margin:0 auto}.hero2{padding:36px 0 72px}.sticker{right:-14px}}
+@media (max-width:640px){.htxt h1 .big{font-size:58px}.htxt .sub{font-size:17.5px}.sticker{font-size:13px;padding:11px 14px;max-width:140px}}
 </style>
 </head>
 <body>
-<div class="strip"><div class="wrap"><span><b>Medicaid and Medicare accepted.</b> Most major insurance plans, too.</span><span>In person in Arvada &middot; Online anywhere in Colorado</span></div></div>
 <header class="top"><div class="wrap">
  <a class="brand" href="#" aria-label="New Patterns Counseling home"><img src="img/new-patterns-logo.png" alt="New Patterns Counseling logo" width="347" height="163"></a>
  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -229,22 +255,27 @@ footer .map iframe{border-radius:18px}
 </div></header>
 
 <main>
-<section class="hero">
- <div class="txt">
-  <p class="k">Trauma therapy &middot; EMDR &middot; Arvada, Colorado</p>
-  <h1>Trauma therapy in Arvada that starts with your nervous system.</h1>
-  <p class="sub">No rushing, no fixing, no perfect words required. Ashton Baker, LCSW, helps adults, couples and families feel steady again, in person on Sheridan Boulevard or online anywhere in Colorado.</p>
-  <div class="acts"><a class="btn" href="#begin">Request a consult</a><a class="pill" href="#referrals">Referring a client?</a></div>
+<section class="hero2" aria-labelledby="h1">
+ <div class="wrap h2grid">
+  <p class="vert" aria-hidden="true">Notice &middot; Soften &middot; Begin again</p>
+  <div class="archwrap">
+   <div class="arch">
+    <img src="img/arvada-pines.jpg" alt="Tall ponderosa pines in Colorado fog, seen through an arched window" width="665" height="1182" fetchpriority="high">
+    <span class="sun" aria-hidden="true"></span>
+    <svg class="ridge" viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true"><path d="M-5 78 C40 70 60 40 92 44 C120 48 128 22 160 18 C196 14 214 58 250 54 C282 50 300 32 330 36 C362 40 380 60 405 62"/></svg>
+   </div>
+   <span class="sticker">Medicaid and Medicare accepted</span>
+   <p class="cue" aria-hidden="true"><span class="in">breathe in with the sun</span><span class="out">and let it go</span></p>
+  </div>
+  <div class="htxt">
+   <h1 id="h1"><span class="big">Take a breath.</span><span class="small">Trauma and EMDR therapy in Arvada, Colorado, with Ashton Baker, LCSW</span></h1>
+   <p class="sub">We'll find your way back to you, one new pattern at a time. No rushing, no fixing, no perfect words required. Just a warm room on Sheridan Boulevard, or a video call from anywhere in Colorado.</p>
+   <div class="acts"><a class="btn" href="#begin">Request a consult</a><a class="pill" href="#referrals">Referring a client?</a></div>
+   <ul class="mini"><li>Individuals, couples and families</li><li>Most insurance, plus self-pay</li><li>Reply within 48 business hours</li></ul>
+  </div>
  </div>
- <figure class="pic"><img src="img/arvada-pines.jpg" alt="Tall ponderosa pines in a misty Colorado meadow" width="665" height="1182" fetchpriority="high"><figcaption>Notice &middot; Soften &middot; Begin again</figcaption></figure>
 </section>
 
-<section class="facts" aria-label="At a glance"><div class="wrap">
- <div class="hi"><b>Insurance</b><span>Most major plans, including Medicaid and Medicare</span></div>
- <div><b>Where</b><span>8120 Sheridan Blvd, Arvada, or secure video</span></div>
- <div><b>Self-pay</b><span>$165 first session, $145 after</span></div>
- <div><b>Reply time</b><span>Within 48 business hours</span></div>
-</div></section>
 
 <section class="meet" id="about"><div class="wrap">
  <figure><img src="img/ashton-baker-lcsw.jpg" alt="Ashton Baker, LCSW, trauma therapist in Arvada, Colorado" width="1100" height="1466" loading="lazy"><figcaption>Usually found with a coffee in hand, a plant to water and a curious question ready.</figcaption></figure>
