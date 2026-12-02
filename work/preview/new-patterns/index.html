@@ -245,6 +245,19 @@ footer .map iframe{border-radius:18px}
 @media (prefers-reduced-motion:reduce){.arch img,.sun,.cue span{animation:none}.sun{transform:translateY(-10px)}.cue .out{opacity:0}}
 @media (max-width:1020px){.h2grid{grid-template-columns:1fr;gap:40px}.vert{display:none}.archwrap{max-width:440px;width:88%;margin:0 auto}.hero2{padding:36px 0 72px}.sticker{right:-14px}}
 @media (max-width:640px){.htxt h1 .big{font-size:58px}.htxt .sub{font-size:17.5px}.sticker{font-size:13px;padding:11px 14px;max-width:140px}}
+
+/* keep the whole hero above the fold on laptops */
+@media (min-width:1021px){
+ .hero2{padding:clamp(20px,3.2vh,48px) 0 clamp(28px,4vh,64px)}
+ .archwrap{padding-bottom:30px;justify-self:center}
+ .arch{height:min(calc(100vh - 92px - 120px),660px);width:auto;max-width:100%}
+ .htxt h1 .big{font-size:min(8.2vw,14.5vh,124px)}
+ .htxt h1 .small{margin-top:min(26px,2.6vh)}
+ .htxt .sub{font-size:min(20px,2.5vh);margin-top:min(22px,2.4vh)}
+ .htxt .acts{margin-top:min(34px,3.6vh)}
+ .mini{margin-top:min(30px,3.2vh);gap:8px}
+ .mini li{padding:7px 13px;font-size:13.5px}
+}
 </style>
 </head>
 <body>
