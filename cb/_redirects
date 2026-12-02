@@ -1,0 +1,6 @@
+# Old Google Sites URL -> new home. Everything else is already a clean URL on
+# Cloudflare Pages (/about serves about.html automatically), and 404.html at the
+# root is picked up natively; declaring either here causes a redirect loop.
+/home    /    301
+# Retired page. The URL had been serving a copy of the 404 page with a 200.
+/service-on-demand-therapy    /services    301
