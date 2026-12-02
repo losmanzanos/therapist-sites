@@ -194,6 +194,30 @@ footer .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
  form{grid-template-columns:1fr;padding:28px 22px}
  footer .grid{grid-template-columns:1fr}
 }
+
+/* softer, rounder pass */
+.btn,nav .btn{border-radius:999px}
+.hero .pic{margin:28px 28px 28px 0;border-radius:30px}
+.hero .pic figcaption{left:16px;bottom:16px;border-radius:999px;padding:9px 16px}
+.facts{background:transparent;border-bottom:0;padding:28px 0 0}
+.facts .wrap{background:var(--paper);border-radius:26px;padding:4px 28px;max-width:calc(var(--w) - 80px)}
+.hero{border-bottom:0}
+.pill{display:inline-block;background:var(--gold);color:var(--forest);text-decoration:none;font:500 15px/1 "Hanken Grotesk",sans-serif;padding:16px 24px;border-radius:999px}
+.pill:hover{background:#c99620}
+.meet figure img{border-radius:28px}
+.stage img{aspect-ratio:9/16;border-radius:999px}
+.svc{background:var(--paper);border:0;border-radius:26px;padding:32px 36px;margin-bottom:14px}
+.svc:last-of-type{border-bottom:0}
+.band{max-width:calc(var(--w) - 80px);margin:0 auto;border-radius:34px}
+.ref .box{border:0;border-radius:30px;overflow:hidden}
+.faqs .side img{border-radius:999px 999px 28px 28px}
+form{border-radius:28px 28px 90px 28px}
+footer .logo{border-radius:16px}
+footer .logo img{height:46px;width:auto}
+footer .map iframe{border-radius:18px}
+.help .head{margin-bottom:40px}
+@media (max-width:1020px){.hero .pic{margin:16px 24px 0}.band{margin:0 24px}.svc{padding:26px 24px}}
+@media (max-width:640px){.stage img{aspect-ratio:4/3;border-radius:28px}.facts{padding-top:16px}.facts .wrap{margin:0 24px;padding:4px 20px}}
 </style>
 </head>
 <body>
@@ -210,7 +234,7 @@ footer .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   <p class="k">Trauma therapy &middot; EMDR &middot; Arvada, Colorado</p>
   <h1>Trauma therapy in Arvada that starts with your nervous system.</h1>
   <p class="sub">No rushing, no fixing, no perfect words required. Ashton Baker, LCSW, helps adults, couples and families feel steady again, in person on Sheridan Boulevard or online anywhere in Colorado.</p>
-  <div class="acts"><a class="btn" href="#begin">Request a consult</a><a class="ln" href="#referrals">Referring a client?</a></div>
+  <div class="acts"><a class="btn" href="#begin">Request a consult</a><a class="pill" href="#referrals">Referring a client?</a></div>
  </div>
  <figure class="pic"><img src="img/arvada-pines.jpg" alt="Tall ponderosa pines in a misty Colorado meadow" width="665" height="1182" fetchpriority="high"><figcaption>Notice &middot; Soften &middot; Begin again</figcaption></figure>
 </section>
@@ -225,7 +249,7 @@ footer .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 <section class="meet" id="about"><div class="wrap">
  <figure><img src="img/ashton-baker-lcsw.jpg" alt="Ashton Baker, LCSW, trauma therapist in Arvada, Colorado" width="1100" height="1466" loading="lazy"><figcaption>Usually found with a coffee in hand, a plant to water and a curious question ready.</figcaption></figure>
  <div>
-  <p class="k">Meet your therapist</p>
+  <p class="k">I'm glad you're here</p>
   <h2>Hi, I'm Ashton.</h2>
   <p class="lead">I'm a psychotherapist, a lifelong noticer of small things, and someone who believes healing takes both tears and laughter.</p>
   <p>If you're overwhelmed, stuck in old patterns or carrying the weight of what happened to you, you don't have to sort it out alone. My work is stability-first. We build a calmer, steadier nervous system before we go deeper, so change feels safe enough to last.</p>
@@ -242,7 +266,7 @@ footer .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <section class="pace" id="approach"><div class="wrap">
  <div class="intro">
-  <p class="k">How we work</p>
+  <p class="k">How we roll &#10047;</p>
   <h2>Slow down. Breathe out. Let your body lead the way.</h2>
   <p>We start with a steady, human relationship. We notice your nervous system, what lights it up, what brings it down and what creates ease, and we build from there at a pace that feels right. Expect gentle experiments, some curiosity and probably a little laughter.</p>
  </div>
@@ -308,7 +332,7 @@ footer .base{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 
 <section class="begin" id="begin"><div class="wrap">
  <div class="intro">
-  <p class="k">Hello there, friend</p>
+  <p class="k">Hello there, friend &#10047;</p>
   <h2>Let's begin here.</h2>
   <p>Drop a note about what's been on your mind, or in your body, and Ashton will reach out within 48 business hours to set up a relaxed, get-to-know-you call.</p>
   <p class="note">Keep it light here, just the basics. We'll save the deeper stuff for when we meet. If you're in crisis, call or text 988.</p>
