@@ -73,7 +73,7 @@
         .then(function (res) {
           if (!res.ok) { fail('Something went wrong and your message did not send.'); return; }
           form.innerHTML = '<div class="msg" role="status" tabindex="-1"><h3>Got it. Thank you for reaching out.</h3>' +
-            '<p>You will hear back within one business day to set up your free 15 minute call.</p>' +
+            '<p>You will hear back within a business day or two to set up your free 15 minute call.</p>' +
             '<p>A confirmation email is on its way to you now. Replies sometimes land in spam, so check there too.</p>' +
             '<p>If two business days go by with nothing, call or text <a href="tel:+18432126965">' + PHONE + '</a> or email <a href="mailto:' + EMAIL + '">' + EMAIL + '</a>.</p></div>';
           form.querySelector('.msg').focus();

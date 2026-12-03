@@ -91,7 +91,7 @@ function autoReplyHtml(d, env) {
     <p style="margin:0 0 24px">If it's easier to talk, you can call or text me at <a href="tel:${PRACTICE.tel}" style="color:${C.marsh};font-weight:600">${PRACTICE.phone}</a>.</p>
     <p style="margin:0 0 6px;font:600 12px/1 ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${C.gold}">What happens next</p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px">
-      ${step('Within one business day', "I'll write back to set up a free 15 minute call. Check your spam folder too, just in case.")}
+      ${step('Within a business day or two', "I'll write back to set up a free 15 minute call. Check your spam folder too, just in case.")}
       ${step('On the call', "We'll talk about what's going on and whether working together makes sense. No pressure and no commitment.")}
       ${step('If it feels right', 'Sessions happen by secure video, from wherever you are in South Carolina or North Carolina.', true)}
     </table>
@@ -171,7 +171,7 @@ export async function onRequestPost({ request, env }) {
       to: [health ? to : d.email], reply_to: PRACTICE.replyTo,
       subject: `${tag}Thanks for reaching out, ${d.first || d.name}`,
       html: autoReplyHtml(d, env),
-      text: `Thanks for reaching out, ${d.first || d.name}.\n\nI got your message, and I'm glad you wrote. I'll write back within one business day to set up a free 15 minute call. If it's easier to talk, call or text ${PRACTICE.phone}.\n\nTalk soon,\nSamantha\n\nSamantha McKenzie, LISW-CP, LCSW\n${PRACTICE.name}`,
+      text: `Thanks for reaching out, ${d.first || d.name}.\n\nI got your message, and I'm glad you wrote. I'll write back within a business day or two to set up a free 15 minute call. If it's easier to talk, call or text ${PRACTICE.phone}.\n\nTalk soon,\nSamantha\n\nSamantha McKenzie, LISW-CP, LCSW\n${PRACTICE.name}`,
     });
   } catch (err) {
     console.error('auto-reply failed', err.message);
