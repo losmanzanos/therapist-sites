@@ -881,7 +881,7 @@ document.querySelectorAll('[data-r]').forEach(function(el){obs.observe(el);});
     lcd.textContent='CH '+num;osd.textContent='CH '+num;
     hit.href=b.dataset.url;
     hit.firstChild.textContent='Visit '+name+' (opens in a new tab)';
-    cap.innerHTML='<strong>'+esc(name)+'</strong><span>'+esc(b.dataset.blurb)+'</span><a href="/'+esc(b.dataset.url)+'" target="_blank" rel="noopener noreferrer">Visit the live site</a>';
+    cap.innerHTML='<strong>'+esc(name)+'</strong><span>'+esc(b.dataset.blurb)+'</span><a href="'+esc(b.dataset.url)+'" target="_blank" rel="noopener noreferrer">Visit the live site</a>';
     flashOsd();tune(true);settle();
     var my=++token,t0=Date.now();
     function finish(){
