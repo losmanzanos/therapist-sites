@@ -60,26 +60,28 @@ const shell = (env, { preheader, inner, foot }) => `<!doctype html>
 function notifyHtml(d, env) {
   const row = (label, value) => `<tr><td valign="top" style="padding:11px 14px 11px 0;border-top:1px solid ${C.rule};width:36%;font:400 14px/1.4 ${SANS};color:${C.mute}">${label}</td><td style="padding:11px 0;border-top:1px solid ${C.rule};font:400 16px/1.4 ${SANS};color:${C.ink}">${value}</td></tr>`;
   const first = esc(d.first || d.name);
+  const digits = d.phone.replace(/[^\d+]/g, '');
+  const tel = /^\d{10}$/.test(digits) ? `+1${digits}` : digits;
   const inner = `
     <p style="margin:0 0 10px;font:600 12px/1 ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${C.gold}">New inquiry</p>
     <h1 style="margin:0 0 8px;font:400 30px/1.15 ${SERIF};color:${C.marsh}">${esc(d.name)} would like to talk.</h1>
     <p style="margin:0 0 24px;font:400 15px/1.5 ${SANS};color:${C.mute}">${esc(d.about) || 'General question'}${d.state ? ` &middot; lives in ${esc(d.state)}` : ''}</p>
     <div style="margin:0 0 16px">
       ${btn(`mailto:${esc(d.email)}?subject=Re:%20Your%20message%20to%20Resilient%20Spirit%20Counseling`, `Reply to ${first}`, true)}
-      ${d.phone ? btn(`tel:${esc(d.phone.replace(/[^\d+]/g, ''))}`, `Call ${esc(d.phone)}`, false) : ''}
+      ${d.phone ? btn(`tel:${esc(tel)}`, `Call ${esc(d.phone)}`, false) : ''}
     </div>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${C.rule}">
       ${row('Reaching out about', esc(d.about) || 'Not given')}
       ${row('Lives in', esc(d.state) || 'Not given')}
       ${row('Email', `<a href="mailto:${esc(d.email)}" style="color:${C.marsh}">${esc(d.email)}</a>`)}
-      ${row('Phone', d.phone ? `<a href="tel:${esc(d.phone.replace(/[^\d+]/g, ''))}" style="color:${C.marsh}">${esc(d.phone)}</a>` : 'Not given')}
+      ${row('Phone', d.phone ? `<a href="tel:${esc(tel)}" style="color:${C.marsh}">${esc(d.phone)}</a>` : 'Not given')}
     </table>
     <p style="margin:26px 0 8px;font:600 12px/1 ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${C.mute}">Their message</p>
     <div style="background:${C.oyster};border-left:3px solid ${C.gold};border-radius:0 10px 10px 0;padding:16px 18px;font:400 16px/1.55 ${SANS};color:${C.ink};white-space:pre-line">${esc(d.message) || '(No message)'}</div>`;
   return shell(env, {
-    preheader: `${esc(d.name)}${d.about ? `, ${esc(d.about).toLowerCase()}` : ''}. Hit reply to answer them.`,
+    preheader: `${esc(d.name)}${d.about ? ` · ${esc(d.about)}` : ''}${d.state ? ` · ${esc(d.state)}` : ''}. Hit reply to answer them.`,
     inner,
-    foot: `Sent from the contact form on resilientspiritsc.org, ${esc(d.when)}. The sender agreed not to include private health details. Hitting reply in your email goes straight back to them.`,
+    foot: `Sent from the contact form on resilientspiritsc.org, ${esc(d.when)}. Hitting reply goes straight back to them.`,
   });
 }
 
