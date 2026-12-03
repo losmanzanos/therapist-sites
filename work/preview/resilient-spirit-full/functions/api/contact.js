@@ -7,6 +7,7 @@
  *   FROM_EMAIL       verified Resend sender, e.g. website@notify.resilientspiritsc.org
  *   HEALTH_TOKEN     secret, lets a health check run without emailing the practice
  *   HEALTH_TO        where health checks go
+ *   SITE_URL         optional, base URL for email images (defaults to https://www.resilientspiritsc.org)
  */
 
 const PRACTICE = {
@@ -28,40 +29,80 @@ const esc = (s = '') =>
 
 const validEmail = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(e || '').trim());
 
-const shell = (inner, foot) => `<!doctype html><html><body style="margin:0;padding:0;background:#F4EFE6">
-<div style="margin:0;padding:32px 16px;background:#F4EFE6;font-family:'Albert Sans',Helvetica,Arial,sans-serif;color:#1F3A33">
-  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:560px;margin:0 auto">
-    <tr><td style="padding:0 0 18px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#5B665F">Resilient Spirit Counseling</td></tr>
-    <tr><td style="background:#FFFFFF;border-top:3px solid #1F3A33;padding:32px 32px 28px">${inner}</td></tr>
-    <tr><td style="padding:18px 8px 0;font-size:13px;line-height:1.5;color:#5B665F">${foot}</td></tr>
-  </table>
-</div></body></html>`;
+// Brand palette, pulled from the site
+const C = { marsh: '#22403A', ink: '#1D1D1B', mute: '#5F5A54', gold: '#B58A3C', oyster: '#F6F2EC', peach: '#F2D9C9', rule: '#E4DCD2' };
+const SERIF = "'Libre Caslon Text',Georgia,'Times New Roman',serif";
+const SANS = "'Albert Sans','Helvetica Neue',Helvetica,Arial,sans-serif";
 
-function notifyHtml(d) {
-  const row = (label, value, last) => `<tr><td style="padding:10px 0;border-top:1px solid #E3E4E0;${last ? 'border-bottom:1px solid #E3E4E0;' : ''}width:38%;color:#5B665F">${label}</td><td style="padding:10px 0;border-top:1px solid #E3E4E0;${last ? 'border-bottom:1px solid #E3E4E0;' : ''}">${value}</td></tr>`;
+// Images load from the live site. Set SITE_URL in Cloudflare while testing on pages.dev.
+const asset = (env, p) => `${String((env && env.SITE_URL) || 'https://www.resilientspiritsc.org').replace(/\/$/, '')}/img/email/${p}`;
+
+const btn = (href, label, solid) =>
+  `<a href="${href}" style="display:inline-block;margin:0 8px 10px 0;padding:13px 22px;border-radius:999px;white-space:nowrap;font:600 15px/1 ${SANS};text-decoration:none;${solid ? `background:${C.marsh};color:#FFFFFF;border:1px solid ${C.marsh}` : `background:#FFFFFF;color:${C.marsh};border:1px solid ${C.marsh}`}">${label}</a>`;
+
+const shell = (env, { preheader, inner, foot }) => `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Resilient Spirit Counseling</title><style>@media (max-width:480px){.card{padding:26px 20px 24px!important}}</style></head>
+<body style="margin:0;padding:0;background:${C.oyster}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${preheader}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.oyster}"><tr><td align="center" style="padding:28px 12px 40px">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">
+    <tr><td style="padding:0 0 14px"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+      <td style="padding-right:10px"><img src="${asset(env, 'logo-mark.png')}" width="36" height="36" alt="" style="display:block;border:0"></td>
+      <td style="font:400 17px/1.2 ${SERIF};color:${C.marsh}">Resilient Spirit Counseling</td>
+    </tr></table></td></tr>
+    <tr><td style="border-bottom:4px solid ${C.gold}"><img src="${asset(env, 'marsh-header.jpg')}" width="600" alt="Salt marsh at sunset near Charleston" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:14px 14px 0 0"></td></tr>
+    <tr><td class="card" style="background:#FFFFFF;padding:34px 34px 30px;border-radius:0 0 14px 14px;font:400 16px/1.55 ${SANS};color:${C.ink}">${inner}</td></tr>
+    <tr><td style="padding:20px 10px 0;font:400 13px/1.55 ${SANS};color:${C.mute}">${foot}</td></tr>
+  </table>
+</td></tr></table>
+</body></html>`;
+
+function notifyHtml(d, env) {
+  const row = (label, value) => `<tr><td valign="top" style="padding:11px 14px 11px 0;border-top:1px solid ${C.rule};width:36%;font:400 14px/1.4 ${SANS};color:${C.mute}">${label}</td><td style="padding:11px 0;border-top:1px solid ${C.rule};font:400 16px/1.4 ${SANS};color:${C.ink}">${value}</td></tr>`;
+  const first = esc(d.first || d.name);
   const inner = `
-      <h1 style="margin:0 0 6px;font:400 28px/1.15 Georgia,'Times New Roman',serif;color:#1F3A33">New inquiry from ${esc(d.name)}</h1>
-      <p style="margin:0 0 26px;font-size:15px;color:#5B665F">Sent from the contact form on resilientspiritsc.org, ${esc(d.when)}</p>
-      <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="font-size:16px;line-height:1.45">
-        ${row('Reaching out about', esc(d.about))}
-        ${row('Lives in', esc(d.state))}
-        ${row('Email', `<a href="mailto:${esc(d.email)}" style="color:#1F3A33">${esc(d.email)}</a>`)}
-        ${row('Phone', d.phone ? `<a href="tel:${esc(d.phone)}" style="color:#1F3A33">${esc(d.phone)}</a>` : 'Not given', true)}
-      </table>
-      <p style="margin:24px 0 8px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#5B665F">Message</p>
-      <p style="margin:0;font-size:16px;line-height:1.5;white-space:pre-line">${esc(d.message) || '(No message)'}</p>
-      <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:30px"><tr><td style="background:#1F3A33;border-radius:2px"><a href="mailto:${esc(d.email)}?subject=Re:%20Your%20message%20to%20Resilient%20Spirit%20Counseling" style="display:inline-block;padding:13px 20px;color:#FFFFFF;font-weight:600;font-size:15px;text-decoration:none">Reply to ${esc(d.name)}</a></td></tr></table>`;
-  return shell(inner, 'This message came through the website contact form. The sender agreed not to include private health details. Hitting reply goes straight back to them.');
+    <p style="margin:0 0 10px;font:600 12px/1 ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${C.gold}">New inquiry</p>
+    <h1 style="margin:0 0 8px;font:400 30px/1.15 ${SERIF};color:${C.marsh}">${esc(d.name)} would like to talk.</h1>
+    <p style="margin:0 0 24px;font:400 15px/1.5 ${SANS};color:${C.mute}">${esc(d.about) || 'General question'}${d.state ? ` &middot; lives in ${esc(d.state)}` : ''}</p>
+    <div style="margin:0 0 16px">
+      ${btn(`mailto:${esc(d.email)}?subject=Re:%20Your%20message%20to%20Resilient%20Spirit%20Counseling`, `Reply to ${first}`, true)}
+      ${d.phone ? btn(`tel:${esc(d.phone.replace(/[^\d+]/g, ''))}`, `Call ${esc(d.phone)}`, false) : ''}
+    </div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid ${C.rule}">
+      ${row('Reaching out about', esc(d.about) || 'Not given')}
+      ${row('Lives in', esc(d.state) || 'Not given')}
+      ${row('Email', `<a href="mailto:${esc(d.email)}" style="color:${C.marsh}">${esc(d.email)}</a>`)}
+      ${row('Phone', d.phone ? `<a href="tel:${esc(d.phone.replace(/[^\d+]/g, ''))}" style="color:${C.marsh}">${esc(d.phone)}</a>` : 'Not given')}
+    </table>
+    <p style="margin:26px 0 8px;font:600 12px/1 ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${C.mute}">Their message</p>
+    <div style="background:${C.oyster};border-left:3px solid ${C.gold};border-radius:0 10px 10px 0;padding:16px 18px;font:400 16px/1.55 ${SANS};color:${C.ink};white-space:pre-line">${esc(d.message) || '(No message)'}</div>`;
+  return shell(env, {
+    preheader: `${esc(d.name)}${d.about ? `, ${esc(d.about).toLowerCase()}` : ''}. Hit reply to answer them.`,
+    inner,
+    foot: `Sent from the contact form on resilientspiritsc.org, ${esc(d.when)}. The sender agreed not to include private health details. Hitting reply in your email goes straight back to them.`,
+  });
 }
 
-function autoReplyHtml(d) {
+function autoReplyHtml(d, env) {
+  const step = (when, what, last) => `<tr><td valign="top" style="padding:12px 14px 12px 0;${last ? '' : `border-bottom:1px solid ${C.rule};`}width:34%;font:600 14px/1.4 ${SANS};color:${C.marsh}">${when}</td><td style="padding:12px 0;${last ? '' : `border-bottom:1px solid ${C.rule};`}font:400 15px/1.5 ${SANS};color:${C.ink}">${what}</td></tr>`;
   const inner = `
-      <h1 style="margin:0 0 18px;font:400 28px/1.15 Georgia,'Times New Roman',serif;color:#1F3A33">Thanks for reaching out, ${esc(d.name)}.</h1>
-      <p style="margin:0 0 16px;font-size:16px;line-height:1.5">I got your message and will get back to you within one business day, usually sooner. If it&rsquo;s easier to talk, you can also call or text <a href="tel:${PRACTICE.tel}" style="color:#1F3A33">${PRACTICE.phone}</a>.</p>
-      <p style="margin:0 0 16px;font-size:16px;line-height:1.5">The first step is a free 15-minute call. No pressure and no commitment. We&rsquo;ll talk about what&rsquo;s going on and whether working together makes sense.</p>
-      <p style="margin:0;font-size:16px;line-height:1.5">Talk soon,<br>Samantha</p>
-      <p style="margin:22px 0 0;font-size:14px;line-height:1.5;color:#5B665F">Samantha McKenzie, LISW-CP, LCSW<br>${PRACTICE.name}<br>Online across South Carolina and North Carolina</p>`;
-  return shell(inner, 'If this is an emergency, call 911. If you&rsquo;re in crisis, call or text 988, or go to your nearest emergency room. Please don&rsquo;t send private health details by email.');
+    <h1 style="margin:0 0 16px;font:400 30px/1.15 ${SERIF};color:${C.marsh}">Thanks for reaching out, ${esc(d.first || d.name)}.</h1>
+    <p style="margin:0 0 16px">I got your message, and I'm glad you wrote. Reaching out is often the hardest part.</p>
+    <p style="margin:0 0 24px">If it's easier to talk, you can call or text me at <a href="tel:${PRACTICE.tel}" style="color:${C.marsh};font-weight:600">${PRACTICE.phone}</a>.</p>
+    <p style="margin:0 0 6px;font:600 12px/1 ${SANS};letter-spacing:.14em;text-transform:uppercase;color:${C.gold}">What happens next</p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px">
+      ${step('Within a business day or two', "I'll write back to set up a free 15 minute call. Check your spam folder too, just in case.")}
+      ${step('On the call', "We'll talk about what's going on and whether working together makes sense. No pressure and no commitment.")}
+      ${step('If it feels right', 'Sessions happen by secure video, from wherever you are in South Carolina or North Carolina.', true)}
+    </table>
+    <p style="margin:0 0 4px">Talk soon,</p>
+    <p style="margin:0 0 18px;font:400 22px/1.2 ${SERIF};color:${C.marsh}">Samantha</p>
+    <p style="margin:0;font:400 13px/1.55 ${SANS};color:${C.mute}">Samantha McKenzie, LISW-CP, LCSW<br>${PRACTICE.name}<br><a href="https://www.resilientspiritsc.org/" style="color:${C.mute}">resilientspiritsc.org</a></p>`;
+  return shell(env, {
+    preheader: "I got your message. Here's what happens next.",
+    inner,
+    foot: 'If this is an emergency, call 911. If you&rsquo;re in crisis, call or text 988, or go to your nearest emergency room. Please don&rsquo;t send private health details by email.',
+  });
 }
 
 async function send(env, msg) {
@@ -88,6 +129,7 @@ export async function onRequestPost({ request, env }) {
   const d = {
     about: String(data.about || '').slice(0, 80),
     state: String(data.state || '').slice(0, 40),
+    first: String(data.first || '').trim().slice(0, 60),
     name: [data.first, data.last].map((x) => String(x || '').trim()).filter(Boolean).join(' ').slice(0, 120),
     email: String(data.email || '').trim().slice(0, 200),
     phone: String(data.phone || '').trim().slice(0, 60),
@@ -114,7 +156,7 @@ export async function onRequestPost({ request, env }) {
     await send(env, {
       from, to: [to], reply_to: d.email,
       subject: `${tag}New inquiry from ${d.name} via resilientspiritsc.org`,
-      html: notifyHtml(d),
+      html: notifyHtml(d, env),
       text: `New inquiry from ${d.name}\n\nReaching out about: ${d.about}\nLives in: ${d.state}\nEmail: ${d.email}\nPhone: ${d.phone || 'Not given'}\n\n${d.message || '(No message)'}\n\nSent ${d.when}`,
     });
   } catch (err) {
@@ -125,11 +167,11 @@ export async function onRequestPost({ request, env }) {
   // Auto-reply to the visitor. A failure here never blocks the inquiry.
   try {
     await send(env, {
-      from: `Samantha McKenzie, ${PRACTICE.name} <${env.FROM_EMAIL.replace(/^.*</, '').replace(/>$/, '')}>`,
+      from: `"Samantha McKenzie, ${PRACTICE.name}" <${env.FROM_EMAIL.replace(/^.*</, '').replace(/>$/, '')}>`,
       to: [health ? to : d.email], reply_to: PRACTICE.replyTo,
-      subject: `${tag}Thanks for reaching out, ${d.name}`,
-      html: autoReplyHtml(d),
-      text: `Thanks for reaching out, ${d.name}.\n\nI got your message and will get back to you within one business day, usually sooner. If it's easier to talk, call or text ${PRACTICE.phone}.\n\nTalk soon,\nSamantha\n\nSamantha McKenzie, LISW-CP, LCSW\n${PRACTICE.name}`,
+      subject: `${tag}Thanks for reaching out, ${d.first || d.name}`,
+      html: autoReplyHtml(d, env),
+      text: `Thanks for reaching out, ${d.first || d.name}.\n\nI got your message, and I'm glad you wrote. I'll write back within a business day or two to set up a free 15 minute call. If it's easier to talk, call or text ${PRACTICE.phone}.\n\nTalk soon,\nSamantha\n\nSamantha McKenzie, LISW-CP, LCSW\n${PRACTICE.name}`,
     });
   } catch (err) {
     console.error('auto-reply failed', err.message);
