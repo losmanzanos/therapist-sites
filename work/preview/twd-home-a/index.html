@@ -48,7 +48,7 @@
 
 <link rel="stylesheet" href="/assets/site.css?v=202611120802"/>
 <style id="ha-css">
-.ha{display:block!important;min-height:0!important;position:relative;background:var(--cream) url(/images/bg-floral.webp) center/cover;padding:clamp(22px,3vw,38px) 0 clamp(30px,4vw,48px);overflow:hidden}
+.ha{display:block!important;min-height:0!important;position:relative;background:var(--cream) url(/images/bg-floral.webp) center/cover;padding:clamp(16px,2.4vh,34px) 0 clamp(16px,2.8vh,40px);overflow:hidden}
 .ha::before{content:"";position:absolute;inset:0;background:rgba(241,235,224,.5);pointer-events:none}
 .ha::after{display:none}
 .ha-stars{position:absolute;right:-1%;top:-2%;width:clamp(120px,14vw,210px);aspect-ratio:800/1200;z-index:3;pointer-events:none;transform:rotate(8deg)}
@@ -56,14 +56,14 @@
 .ha-stars .sky-stars img{position:absolute;height:auto;filter:drop-shadow(0 3px 4px rgba(44,45,54,.18))}
 .ha-grid{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .ha-tvcol,.ha-copy{min-width:0}
-.ha-onair{display:flex;align-items:center;gap:14px;margin:0 0 14px;line-height:1}
+.ha-onair{display:flex;align-items:center;gap:14px;margin:0 0 14px;line-height:1;white-space:nowrap}
 .ha-lamp{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;border-radius:4px;background:linear-gradient(#3a302c,#211b19);border:1px solid #120e0d;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(44,45,54,.25)}
 .ha-lamp span{display:block;padding:4px 8px 4px calc(8px + .26em);border-radius:2px;background:radial-gradient(120% 140% at 50% 50%,#7a1c10,#3d0e08);font:600 11px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#ffb39f;text-shadow:0 0 4px #ff5a3a,0 0 10px rgba(255,70,40,.8);animation:haLamp 3.4s ease-in-out infinite}
 @keyframes haLamp{50%{text-shadow:0 0 5px #ff6a4a,0 0 16px rgba(255,80,50,.95)}}
 .ha-live{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-s)}
 .ha-live b{color:var(--forest);font-weight:600}
-.ha .tv{max-height:none}
-.ha-guide{display:flex;align-items:center;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.ha .tv{max-height:none;width:min(100%,calc((100svh - 416px) * 1.455));min-width:min(100%,220px)}
+.ha-guide{display:flex;align-items:center;gap:12px;margin:14px 0 0;flex-wrap:wrap}
 .ha-guide-k{font:600 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-m)}
 .ha-guide .guide{display:flex!important;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;border:0;grid-template-columns:none}
 .ha-guide .guide li{border:0;margin:0;padding:0}
@@ -73,13 +73,15 @@
 .ha-guide .ch:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
 .ha-guide .ch .ch-n{font:inherit;color:inherit}
 .ha-guide .ch .ch-name,.ha-guide .ch .ch-meta{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.ha .tv-caption{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:12px 0 0}
+.ha .tv-caption{display:flex;flex-wrap:nowrap;align-items:baseline;gap:14px;margin:10px 0 0;white-space:nowrap;min-height:0;line-height:1.25;max-width:none}
+.ha .tv-caption strong{width:auto}
 .ha .tv-caption strong{font:italic 500 19px/1.2 var(--serif);color:var(--ink)}
 .ha .tv-caption span{display:none}
 .ha .tv-caption a{font:600 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--forest);border-bottom:1.5px solid var(--forest-l);padding-bottom:3px;text-decoration:none}
 .ha-h1{font-family:var(--serif-d);font-weight:400;font-size:clamp(40px,4.9vw,74px);line-height:1;letter-spacing:-.015em;color:var(--ink);margin:0 0 18px}
 .ha-sub{font-size:16.5px;line-height:1.65;color:var(--ink-s);max-width:44ch;margin:0 0 26px}
 .ha-sub-m{display:none}
+.ha-br{display:none}
 .ha-btns{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
 .ha-tix{position:relative;display:inline-block;background:var(--forest);color:#f3ede3;padding:13px 26px 13px 22px;font:600 12.5px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;
  -webkit-mask:radial-gradient(circle 8px at 0 50%,transparent 7.5px,#000 8px) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,transparent 7.5px,#000 8px) right/51% 100% no-repeat;
@@ -87,9 +89,10 @@
 .ha-tix small{display:block;font-size:9.5px;letter-spacing:.32em;opacity:.7;margin-bottom:4px}
 .ha-tix:hover{background:var(--forest-2);transform:rotate(-1.5deg)}
 .ha-send{font:600 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:4px;text-decoration:none}
+.ha-s-s{display:none}
 .ha-send:hover{color:var(--forest);border-color:var(--forest)}
 .ha-send:focus-visible,.ha-tix:focus-visible{outline:2px solid var(--forest);outline-offset:4px}
-.ha .hero-proof{margin-top:30px}
+.ha .hero-proof{margin-top:clamp(18px,2.6vh,30px)}
 .ha-lineup{margin-top:clamp(28px,4vw,48px)}
 .ln{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);border-top:1.5px solid var(--ink)}
 .ln-row{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:22px 0;border-bottom:1px solid var(--border)}
@@ -101,21 +104,39 @@
 .ln-go:hover{border-color:var(--forest)}
 .ha-lineup .guide-more{margin-top:28px}
 @media (max-width:900px){
-  .ha-grid{grid-template-columns:minmax(0,1fr);gap:6px}
-  .ha-stars{width:120px;right:-30px;top:14px;z-index:1;transform:rotate(14deg)}
+  .ha{padding:14px 0 18px}
+  .ha-grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .ha-onair{margin-bottom:10px}
+  .ha .tv{width:min(100%,calc((100svh - 392px) * 1.455))}
+  .ha-stars{width:120px;right:-30px;top:4px;z-index:1;transform:rotate(14deg)}
   .ha .tv-tag{display:none}
   .ha-sub-d{display:none}.ha-sub-m{display:block}
-  .ha-h1{font-size:clamp(38px,11vw,52px);margin-top:18px}
-  .ha-sub{margin-bottom:22px}
-  .ha-guide{display:block;margin-top:14px}
-  .ha-guide-k{display:block;margin-bottom:8px}
+  .ha-br{display:inline}
+  .ha-h1{font-size:clamp(30px,8.9vw,40px);line-height:1.02;margin:16px 0 10px}
+  .ha-sub{font-size:15.5px;line-height:1.55;margin-bottom:16px}
+  .ha-guide{display:block;margin-top:10px}
+  .ha-guide-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .ha-guide .guide{display:grid!important;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
   .ha-guide .ch{min-width:0;width:100%;height:28px;padding:0;font-size:11px;letter-spacing:0}
-  .ha .tv-caption{margin-top:10px}
-  .ha .tv-caption strong{font-size:17px}
+  .ha .tv-caption{margin-top:8px;gap:10px}
+  .ha .tv-caption strong{font-size:16.5px;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .ha .tv-caption a{font-size:0;letter-spacing:0;flex:0 0 auto}
+  .ha .tv-caption a::after{content:"Visit \2197";font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+  .ha .hero-proof{display:none}
+  .ha-btns{flex-wrap:nowrap;gap:16px}
+  .ha-tix{padding:11px 18px 11px 16px;font-size:11.5px;letter-spacing:.16em;flex:0 0 auto}
+  .ha-tix small{font-size:9px;margin-bottom:3px}
+  .ha-send{font-size:10.5px;letter-spacing:.14em;line-height:1.5;white-space:normal}
+  .ha-h1{margin-top:12px}
+}
+@media (max-width:900px) and (max-height:620px){
+  .ha-sub{display:none!important}
+  .ha .tv{width:min(100%,calc((100svh - 300px) * 1.455))}
   .ln{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:420px){.ha-live{font-size:10px;letter-spacing:.18em}.ha-onair{gap:10px}.ha-btns{gap:18px}.ha-tix{padding:12px 20px 12px 18px;font-size:12px}.ha-send{font-size:11px;letter-spacing:.16em}}
+@media (max-width:420px){.ha-live{font-size:10px;letter-spacing:.18em}.ha-onair{gap:10px}}
+@media (max-width:440px){.ha-s-l{display:none}.ha-s-s{display:inline}.ha-send{white-space:nowrap}}
+@media (max-width:360px){.ha-tix{padding:10px 14px 10px 13px;font-size:11px}.ha-live-d{display:none}.ha-lamp span{font-size:10px;padding:4px 6px 4px calc(6px + .26em)}}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -184,7 +205,7 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="ha-stars" aria-hidden="true"><div class="sky-stars"><img src="/images/star-1.webp" alt="" width="283" height="284" decoding="async" style="left:1.88%;top:0.0%;width:35.38%;--d:7.2s;--dl:0.0s;--r0:-2deg;--r1:1.5deg"><img src="/images/star-2.webp" alt="" width="296" height="285" decoding="async" style="left:0.0%;top:27.58%;width:37.0%;--d:8.6s;--dl:-2.1s;--r0:1.5deg;--r1:-2deg"><img src="/images/star-3.webp" alt="" width="291" height="283" decoding="async" style="left:41.88%;top:34.08%;width:36.38%;--d:6.4s;--dl:-4.3s;--r0:-1.2deg;--r1:2deg"><img src="/images/star-4.webp" alt="" width="290" height="301" decoding="async" style="left:14.88%;top:50.83%;width:36.25%;--d:9.1s;--dl:-1.0s;--r0:2deg;--r1:-1.5deg"><img src="/images/star-5.webp" alt="" width="268" height="257" decoding="async" style="left:66.5%;top:59.25%;width:33.5%;--d:7.8s;--dl:-5.6s;--r0:-1.8deg;--r1:1.2deg"></div></div>
   <div class="ha-grid">
     <div class="ha-tvcol">
-      <p class="ha-onair"><span class="ha-lamp"><span>On air</span></span><span class="ha-live">Live from Denver &middot; <b id="haCh">Ch 02</b></span></p>
+      <p class="ha-onair"><span class="ha-lamp"><span>On air</span></span><span class="ha-live"><span class="ha-live-d">Live from Denver &middot; </span><b id="haCh">Ch 02</b></span></p>
       <div class="tv" id="tv">
           <div class="tv-screen">
             <div class="tv-feed"><img class="tv-still" id="tvStill" alt="" decoding="async"><iframe id="tvFrame" title="Live preview of the selected site" loading="lazy" tabindex="-1" aria-hidden="true" allow="autoplay 'none'; fullscreen 'none'; camera 'none'; microphone 'none'; geolocation 'none'" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
@@ -229,12 +250,12 @@ document.addEventListener('DOMContentLoaded',function(){
       <p class="tv-caption" id="tvCaption" aria-live="polite"><strong>Full Bloom Counseling Group</strong><span>Seven clinicians, one site that routes each client to the right one.</span><a href="https://fullbloomcounseling.com/" target="_blank" rel="noopener noreferrer">Visit the live site</a></p>
     </div>
     <div class="ha-copy">
-      <h1 class="hero-h1 ha-h1">A website that keeps your caseload full.</h1>
+      <h1 class="hero-h1 ha-h1">A website that keeps <br class="ha-br">your caseload full.</h1>
       <p class="ha-sub ha-sub-d">Therapist Web Design is a Denver studio that builds custom, hand-coded websites for therapists in private practice. Each one is built to get found and turn a search into a first appointment. You own every line of it. Nothing monthly.</p>
       <p class="ha-sub ha-sub-m">Hand-coded sites for therapists in private practice. You own every line. Nothing monthly.</p>
       <div class="ha-btns">
         <a class="ha-tix" href="https://calendly.com/chad-m-moravec/intro-call" target="_blank" rel="noopener"><small>Admit one</small>Book a free call</a>
-        <a class="ha-send" href="#look">Send me your site first</a>
+        <a class="ha-send" href="#look"><span class="ha-s-l">Send me your site first</span><span class="ha-s-s">Send your site</span></a>
       </div>
       <div class="hero-proof" role="group" aria-label="Recent builds"><span class="hp-k">Recent builds</span><div class="hp-crawl"><div class="hp-track"><span class="hp-set"><a href="#work" data-ch="02"><b>Ch 02</b>Full Bloom Counseling<em class="hp-r">+82% clicks from Google</em></a><i aria-hidden="true">&middot;</i><a href="#work" data-ch="03"><b>Ch 03</b>The Root and Stem<em class="hp-r">waitlist open before launch</em></a><i aria-hidden="true">&middot;</i><a href="#work" data-ch="04"><b>Ch 04</b>Belong Consulting<em class="hp-r">images cut from 4.7 to 0.8 MB</em></a><i aria-hidden="true">&middot;</i><a href="#work" data-ch="05"><b>Ch 05</b>Lovett Counseling</a><i aria-hidden="true">&middot;</i><a href="#work" data-ch="11"><b>Ch 11</b>BrunsonWorks</a><i aria-hidden="true">&middot;</i><a href="/contact/" class="hp-you"><b>Ch 13</b>Your practice here &rarr;</a><i aria-hidden="true">&middot;</i></span></div></div></div>
     </div>
