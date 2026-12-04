@@ -1994,11 +1994,12 @@ footer{background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
 .hero-btns{gap:22px}
 .hero-btns .btn{width:auto}
 @media(max-width:750px){
-  /* header: tighter rows, hamburger shares its row with the contact link */
+  /* header: tighter rows. Phones get the name and the menu only: Contact is in the menu,
+     the homepage has the ticket, and the sticky booking bar shows up once you scroll */
   .header-inner{padding:14px var(--gut) 12px}
   .hdr-brand-rule{margin:8px auto 10px}
   .subnav-inner{padding:12px var(--gut)}
-  .snav-cta{display:block;font-size:11px}
+  .snav-cta{display:none}
   /* hero fills the first screen, stars sit top-right at full strength */
   .hero{min-height:calc(100svh - 150px);display:flex;align-items:flex-end;padding:0}
   /* light enough that the peonies and green show at the edges; the words sit over the pale center */
