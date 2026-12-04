@@ -762,7 +762,7 @@
   function check(){
     var flipped=calc.classList.contains('is-flipped'),hit=null;
     if(on&&!err)for(var i=0;i<words.length;i++)if(words[i][0].test(cur)){hit=words[i];break;}
-    if(flipped&&hit){msg.textContent=hit[1];msg.hidden=false;if(!said[hit[2]]&&window.gtag){said[hit[2]]=true;try{gtag('event',hit[2]);}catch(x){}}}
+    if(flipped&&hit){msg.textContent=hit[1];msg.hidden=false;(window.twdEggs=window.twdEggs||[]).push('calc');if(!said[hit[2]]&&window.gtag){said[hit[2]]=true;try{gtag('event',hit[2]);}catch(x){}}}
     else if(flipped){msg.textContent='Upside down. Now type something it can spell.';msg.hidden=false;}
     else msg.hidden=true;
   }
@@ -771,6 +771,7 @@
   render();
 })();
 </script>
-<script src="../assets/convert.js?v=202611120802" defer></script>
+<script src="../assets/convert.js?v=202612041738" defer></script>
+<script src="../assets/console.js?v=202612041100" defer></script>
 </body>
 </html>

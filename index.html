@@ -45,7 +45,7 @@
 <link rel="preload" href="fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="assets/site.css?v=202611120802"/>
+<link rel="stylesheet" href="assets/site.css?v=202612041738"/>
 <style id="ha-css">
 :root{--ha-top:199px}
 .ha{display:flex!important;flex-direction:column;min-height:calc(100svh - var(--ha-top))!important;position:relative;background:var(--cream) url(/images/bg-floral.webp) center/cover;padding:clamp(16px,2.4vh,34px) 0 clamp(16px,2.8vh,40px);overflow:hidden}
@@ -531,7 +531,7 @@ document.addEventListener('DOMContentLoaded',function(){
   </div>
   <div class="ft-base">
     <p class="ft-copy">&copy; 2026 Chad Moravec &middot; therapistweb.design</p>
-    <p class="ft-made" id="ftMade">Written by hand in Denver. Last changed <span id="ftStamp">November 12, 2026</span>.<span id="ftSpeed"></span></p>
+    <p class="ft-made" id="ftMade">Written by hand in Denver. Last changed <span id="ftStamp">December 4, 2026</span>.<span id="ftSpeed"></span></p>
     <p class="ft-extra">Creative work &amp; web apps: <a href="https://studionull.io/" target="_blank" rel="noopener noreferrer">studionull.io</a> &middot; <a href="/colophon/">Colophon</a></p>
   </div>
 </footer>
@@ -823,7 +823,8 @@ document.addEventListener('DOMContentLoaded',function(){
   lock();addEventListener('resize',lock);
 })();
 </script>
-<script src="assets/convert.js?v=202611120802" defer></script>
+<script src="assets/convert.js?v=202612041738" defer></script>
+<script src="assets/console.js?v=202612041100" defer></script>
 
 <script>
 (function(){
@@ -947,7 +948,7 @@ document.querySelectorAll('[data-r]').forEach(function(el){obs.observe(el);});
   /* channel 00: hold the dial, or type 00. Not in the guide on purpose. */
   var zeroOn=false,holdT=0,held=false;
   function goZero(){
-    if(zeroOn)return;zeroOn=true;
+    if(zeroOn)return;zeroOn=true;(window.twdEggs=window.twdEggs||[]).push('zero');
     tune(true);flashOsd();
     setTimeout(function(){
       tv.classList.add('is-off');tune(false);
@@ -968,14 +969,16 @@ document.querySelectorAll('[data-r]').forEach(function(el){obs.observe(el);});
   chs.forEach(function(b,i){b.addEventListener('click',function(){if(zeroOn){zeroOn=false;tv.classList.remove('is-off');hit.target='_blank';cur=-1;go(i);}});});
   /* after midnight in Denver the set opens off the air, with the local time, until someone turns the dial,
      picks a channel or taps the screen. The first tap on the screen wakes it instead of leaving the page. */
+  var wakeLate=null;
   try{
     var lateHr=+new Intl.DateTimeFormat('en-US',{hour:'numeric',hour12:false,timeZone:'America/Denver'}).format(new Date());
     if(lateHr>=0&&lateHr<6){
+      (window.twdEggs=window.twdEggs||[]).push('late');
       var card=tv.querySelector('.tv-card'),cardWas=card.innerHTML,late=true;
       var clock=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Denver'}).format(new Date()).replace(/\s?AM$/,' a.m.');
       card.innerHTML='<span class="tv-card-k">'+clock+' in Denver</span><strong>The station signed off at midnight.</strong><span>Turn the dial to wake it up.</span>';
       tv.classList.add('is-off');
-      var wake=function(e){
+      var wake=wakeLate=function(e){
         if(!late)return;late=false;
         if(e&&e.currentTarget===hit)e.preventDefault();
         card.innerHTML=cardWas;tv.classList.remove('is-off');
@@ -1021,6 +1024,25 @@ document.querySelectorAll('[data-r]').forEach(function(el){obs.observe(el);});
     if(kpos<kseq.length)return;kpos=0;
     tv.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});surfAll();
   });
+  /* the console can surf and tune the set too (assets/console.js); the code typed on any other page lands here as #surf */
+  window.twdSurf=function(){tv.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});surfAll();};
+  window.twdTune=function(n){
+    n=parseInt(n,10);
+    if(isNaN(n))return 'tune() takes a channel number, like tune(5).';
+    var num=function(c){return parseInt(c.querySelector('.ch-n').textContent,10);};
+    if(wakeLate)wakeLate();
+    tv.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
+    if(n===0){goZero();return 'CH 00. Off the air.';}
+    var i=chs.findIndex(function(c){return num(c)===n;});
+    if(i<0)return 'Nothing on channel '+n+'. Try '+num(chs[0])+' through '+num(chs[chs.length-1])+'.';
+    if(zeroOn){zeroOn=false;tv.classList.remove('is-off');hit.target='_blank';cur=-1;}
+    go(i);
+    return 'CH '+chs[i].querySelector('.ch-n').textContent+' \u00b7 '+chs[i].querySelector('.ch-name').textContent;
+  };
+  if(location.hash==='#surf'){
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}
+    setTimeout(window.twdSurf,600);
+  }
   /* hero stars drift a little as you scroll */
   var hf=document.querySelector('.hero-figure');
   if(hf&&!reduce)window.addEventListener('scroll',function(){var y=window.scrollY;if(y<900)hf.style.setProperty('--drift',(y*.12)+'px');},{passive:true});
@@ -1082,7 +1104,7 @@ document.querySelectorAll('[data-r]').forEach(function(el){obs.observe(el);});
     bar.classList.add('is-scanning');
     try{var A=window.AudioContext||window.webkitAudioContext;if(A){var ac=new A(),o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=1760;g.gain.setValueAtTime(.0001,ac.currentTime);g.gain.exponentialRampToValueAtTime(.08,ac.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.14);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.16);}}catch(x){}
     setTimeout(function(){
-      rung++;
+      rung++;(window.twdEggs=window.twdEggs||[]).push('scan');
       var lines=['Scanned: one website. Paid in full. Yours forever.','Scanned again: still yours. Still $0 a month.','Third scan: it is not going anywhere. Neither is your money.'];
       scan.textContent=lines[Math.min(rung,lines.length)-1];scan.hidden=false;
       bar.classList.remove('is-scanning');
@@ -1100,7 +1122,7 @@ document.querySelectorAll('[data-r]').forEach(function(el){obs.observe(el);});
   });
   update();
 })();
-/* ── footer receipt + a note for whoever opens dev tools (the other pages get this from site.js) ── */
+/* ── footer receipt (the note for whoever opens dev tools lives in assets/console.js) ── */
 (function(){
   var el=document.getElementById('ftSpeed');
   function stamp(){
@@ -1109,10 +1131,6 @@ document.querySelectorAll('[data-r]').forEach(function(el){obs.observe(el);});
     if(el&&ms>0)el.textContent=' Ready in '+(ms/1000).toFixed(2)+' seconds on your connection.';
   }
   if(document.readyState==='complete')stamp();else window.addEventListener('load',stamp);
-  try{
-    console.log('%cHand-written, start to finish.','font:italic 22px Georgia,serif;color:#2d4a35;padding:6px 0');
-    console.log('No framework, no page builder, no build step. View source all you like, it reads the way it was typed.\n\nIf you are a therapist and you opened the console: you are already more technical than most of my clients. Say hi.\nhello@therapistweb.design');
-  }catch(e){}
 })();
 /* ── FAQ accordion ── */
 document.querySelectorAll('.fq').forEach(function(btn){

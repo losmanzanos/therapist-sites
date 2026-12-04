@@ -66,7 +66,7 @@
   });
 })();
 
-/* ── footer receipt, on every page, and a note for whoever opens dev tools ── */
+/* ── footer receipt, on every page, and the note for whoever opens dev tools (assets/console.js) ── */
 (function(){
   var el=document.getElementById('ftSpeed');
   function stamp(){
@@ -75,11 +75,7 @@
     if(el&&ms>0)el.textContent=' Ready in '+(ms/1000).toFixed(2)+' seconds on your connection.';
   }
   if(document.readyState==='complete')stamp();else window.addEventListener('load',stamp);
-  try{
-    console.log('%cHand-written, start to finish.','font:italic 22px Georgia,serif;color:#2d4a35;padding:6px 0');
-    console.log('No framework, no page builder, no build step. View source all you like, it reads the way it was typed.\n\nIf you are a therapist and you opened the console: you are already more technical than most of my clients. Say hi.\nhello@therapistweb.design');
-    if(/^\/contact/.test(location.pathname))console.log('%cAnything below this from calendly.com or recaptcha.net is Calendly talking to itself inside the booking frame. Their frame, their logs.','color:#6b6d78;font-style:italic');
-  }catch(e){}
+  try{var cs=document.createElement('script');cs.src='/assets/console.js?v=202612041100';cs.defer=true;document.head.appendChild(cs);}catch(e){}
 })();
 
 /* footer: 'Last changed' reads the date the page was last published, so nobody has to type it */
