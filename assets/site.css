@@ -2569,3 +2569,11 @@ footer{background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
 .prose .jstats span{display:block;margin-top:8px;font-family:var(--sans);font-size:13px;line-height:1.45;color:var(--ink-s)}
 .prose .jstats-note{font-size:13px;color:var(--ink-m);margin:0 0 36px}
 @media(max-width:600px){.prose .jstats{grid-template-columns:1fr 1fr}.prose .jstats div:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* phones held sideways get the same one-row header as phones held upright: the name and the menu */
+@media (orientation:landscape) and (max-height:500px) and (max-width:1000px){
+  .site-header{display:none}
+  .snav-brand{display:block;font-family:var(--serif-d);font-style:italic;font-size:19px;color:var(--ink);letter-spacing:.005em;margin-right:auto;white-space:nowrap}
+  .snav-cta{display:none}
+  .subnav-inner{padding:10px var(--gut);gap:18px}
+}
