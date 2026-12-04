@@ -71,6 +71,8 @@ Pricing is published, not quoted blind: Solo practice $2,800 (homepage, about, a
 - [Counseling website design, page by page](https://therapistweb.design/journal/counseling-website-design-page-by-page/): What belongs on each page of a counseling website, and what each page is actually for.
 - [How much does a therapist website cost?](https://therapistweb.design/journal/how-much-does-a-therapist-website-cost/): The DIY vs. template-designer vs. custom-build cost landscape and what drives the price.
 - [Is Psychology Today enough, or do you need your own website?](https://therapistweb.design/journal/psychology-today-vs-your-own-website/): Why a directory profile and an owned website do different jobs, and why most therapists need both.
+- [The year-end website check for therapists](https://therapistweb.design/journal/year-end-website-check-for-therapists/): A year-end website checklist for therapists: test the contact form, update January rates, insurance panel changes, team and service changes (Full Bloom Counseling waitlist example), Google Business Profile special hours, footer copyright year, photos and bios, and a Search Console check.
+- [Raising your rates in January? Here’s everywhere they’re written down](https://therapistweb.design/journal/raising-your-therapy-rates-website/): Raising therapy rates and updating the website: Full Bloom Counseling's November 2026 rate change touched 36 files (FAQ and its structured data, 7 therapist profiles, 22 service pages, 3 blog posts, search index, llms.txt, sitemap), plus Psychology Today, Google Business Profile, the Good Faith Estimate, EHR rates and consult scripts; how to find old prices with a site: search.
 
 ## Contact
 

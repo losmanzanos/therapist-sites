@@ -221,4 +221,18 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://therapistweb.design/journal/year-end-website-check-for-therapists/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://therapistweb.design/journal/raising-your-therapy-rates-website/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>
