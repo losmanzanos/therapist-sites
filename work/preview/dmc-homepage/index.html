@@ -54,13 +54,15 @@ nav.main .btn{padding:12px 16px;font-size:12.5px;margin-left:4px}
 .mega aside p{margin:10px 0 18px;font-size:15.5px}
 .burger{display:none}
 
-/* hero */
-.hero-top{display:grid;grid-template-columns:7fr 5fr;gap:60px;align-items:end;padding-top:64px;padding-bottom:48px}
-.hero-top .h{font-size:92px;color:var(--red);line-height:.98}
-.hero-top .sub{font-size:21px;line-height:1.5;margin:0 0 14px}
-.hero-top .feel{margin:0 0 26px;font-family:Oswald,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:13px;color:var(--blue)}
-.hero-photo{margin:0}
-.hero-photo img{width:100%}
+/* hero: window-height canvas, team photo behind, copy on the quiet wall */
+.hero{position:relative;height:calc(100vh - 136px);min-height:600px;max-height:860px;background:#d9d3cc url(img/hero-wide.webp) 72% 30%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,247,245,.55) 0%,rgba(251,247,245,.2) 36%,rgba(251,247,245,0) 52%)}
+.hero .wrap{height:100%;display:flex;align-items:center}
+.hero .copy{position:relative;width:350px}
+.hero .h{font-size:72px;color:var(--red);line-height:1}
+.hero .sub{font-size:19px;line-height:1.5;margin:20px 0 14px}
+.hero .feel{margin:0 0 30px;font-family:Oswald,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.14em;font-size:12.5px;line-height:1.8;color:var(--blue)}
+.hero-m{display:none}
 
 /* positioning */
 .pos .wrap{display:grid;grid-template-columns:7fr 5fr;gap:60px;padding-top:96px;padding-bottom:96px}
@@ -69,30 +71,29 @@ nav.main .btn{padding:12px 16px;font-size:12.5px;margin-left:4px}
 .pos .alone{font-family:"GFS Didot",Georgia,serif;font-size:25px;line-height:1.3;color:var(--red);margin:6px 0 26px}
 .pos .facts{border-top:1px solid var(--rule);padding-top:16px;color:var(--blue)}
 
-/* journey */
-.journey{background:#fff;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.journey .wrap{display:grid;grid-template-columns:4fr 7fr;gap:80px;padding-top:100px;padding-bottom:100px}
-.j-intro{position:sticky;top:150px;align-self:start}
-.j-intro .h{font-size:46px;color:var(--red);margin:14px 0 18px}
-.j-intro p{margin:0 0 22px;font-size:18px}
-.j-intro .off{margin-bottom:30px}
+/* journey: her trail video as a fixed background canvas, the stages climb over it */
+.journey{position:relative;background:#2f2a27;color:#fff;overflow:clip}
+.j-bg{position:sticky;top:0;height:100vh;margin-bottom:-100vh;overflow:hidden}
+.j-bg video,.j-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.j-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,32,29,.82) 0%,rgba(38,32,29,.62) 45%,rgba(38,32,29,.45) 100%)}
+.journey .wrap{display:grid;grid-template-columns:4fr 7fr;gap:80px;padding-top:110px;padding-bottom:110px}
+.j-intro{position:sticky;top:160px;align-self:start}
+.j-intro .lab{color:var(--dtan)}
+.j-intro .h{font-size:46px;color:#fff;margin:14px 0 18px}
+.j-intro p{margin:0;font-size:18px;color:rgba(255,255,255,.88)}
 .path{list-style:none;margin:0;padding:0 0 0 46px;position:relative}
-.path:before{content:"";position:absolute;left:6px;top:12px;bottom:40px;width:3px;background:var(--ltan)}
-.path li{position:relative;padding-bottom:46px}
-.path li:last-child{padding-bottom:0}
-.path li:before{content:"";position:absolute;left:-46px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #fff}
-.path .no{font-family:"GFS Didot",Georgia,serif;font-size:15px;color:var(--gold);margin-right:10px;letter-spacing:.04em}
-.path h3{font-family:"GFS Didot",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:30px;line-height:1.15;color:var(--black);margin:8px 0 10px}
-.path p{margin:0;font-size:17px;max-width:520px}
-.path li.end h3{color:var(--red);font-size:38px}
-.path li.aside{padding-left:28px}
-.path li.aside:before{background:#fff;border:2px solid var(--gold);box-shadow:0 0 0 5px #fff;left:-46px;width:15px;height:15px}
-.path li.aside h3{font-size:22px;color:var(--gold)}
-.path li.aside p{font-size:16px}
-.off{position:relative;display:block;margin-top:16px;color:var(--blue);font-size:15.5px;font-style:italic}
-.path .off:before{content:"";position:absolute;left:-39px;top:.78em;width:30px;border-top:1px solid var(--blue)}
-.j-intro .off{padding-left:40px}
-.j-intro .off:before{content:"";position:absolute;left:0;top:.78em;width:28px;border-top:1px solid var(--blue)}
+.path:before{content:"";position:absolute;left:6px;top:12px;bottom:12px;width:3px;background:var(--ltan)}
+.path li{position:relative;padding-bottom:44px}
+.path li:before{content:"";position:absolute;left:-46px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px var(--ltan)}
+.path .lab{color:var(--dtan)}
+.path h3{font-family:"GFS Didot",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:30px;line-height:1.15;color:#fff;margin:8px 0 10px}
+.path p{margin:0;font-size:17px;max-width:520px;color:rgba(255,255,255,.88)}
+.path li.peak h3{font-size:40px}
+.path li.aside:before{background:transparent;border:2px solid var(--ltan);box-shadow:none}
+.path li.off{padding-bottom:44px;color:#c9d6d9;font-style:italic;font-size:16px}
+.path li.off:before{width:30px;height:0;border-radius:0;background:none;border-top:2px solid #9fb3b8;box-shadow:none;left:-37px;top:.8em}
+.path li.start{padding-bottom:0}
+.journey .cta{margin-top:40px}
 
 /* guides */
 .guides .wrap{padding-top:100px;padding-bottom:100px}
@@ -111,7 +112,9 @@ nav.main .btn{padding:12px 16px;font-size:12.5px;margin-left:4px}
 
 /* different */
 .diff{background:var(--ltan)}
-.diff .wrap{display:grid;grid-template-columns:5fr 7fr;gap:80px;padding-top:100px;padding-bottom:100px}
+.diff .wrap{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:center;padding-top:100px;padding-bottom:100px}
+.diff .h{margin-bottom:26px}
+.diff .ph{aspect-ratio:4/5;background:#e4dbd6;display:flex;align-items:flex-end;padding:18px 20px;color:#8f7f75;font-size:14px}
 .diff .h{font-size:44px;color:var(--red)}
 .diff p{font-size:20px;line-height:1.65;margin:0}
 .diff p.grow{font-family:"GFS Didot",Georgia,serif;font-size:34px;line-height:1.2;text-transform:uppercase;letter-spacing:.03em;margin-top:34px;padding-top:28px;border-top:1px solid rgba(119,79,62,.3);color:var(--red)}
@@ -176,12 +179,12 @@ footer form button{border:0;background:var(--white);color:var(--red);font-family
   .mega .col{display:none}.mega .col.active{display:block}
   .mega h4,.mega aside{display:none}
   .mega li a{padding:10px 0 10px 14px;font-size:15px}
-  .hero{display:flex;flex-direction:column}
-  .hero-photo{order:-1}
-  .hero-top{grid-template-columns:1fr;gap:16px;padding-top:30px;padding-bottom:44px}
-  .hero-top .h{font-size:52px}
-  .hero-top .sub{font-size:18px}
-  .hero-top .feel{font-size:12px;letter-spacing:.12em}
+  .hero{display:none}
+  .hero-m{display:block}
+  .hero-m .copy{padding:30px 22px 44px}
+  .hero-m .h{font-size:52px;color:var(--red)}
+  .hero-m .sub{font-size:18px;margin:14px 0 12px}
+  .hero-m .feel{margin:0 0 24px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:12px;line-height:1.8;color:var(--blue)}
   .pos .wrap,.journey .wrap,.g-head,.diff .wrap,.o-head,.close .wrap{grid-template-columns:1fr;gap:26px}
   .pos .wrap{padding-top:60px;padding-bottom:60px}
   .pos .h{font-size:29px}
@@ -192,12 +195,13 @@ footer form button{border:0;background:var(--white);color:var(--red);font-family
   .j-intro .h{font-size:33px}
   .j-intro p{font-size:17px}
   .path{padding-left:38px}
-  .path li:before,.path li.aside:before{left:-38px}
-  .path li.aside{padding-left:0}
-  .path .off:before{left:-31px;width:22px}
+  .path li:before{left:-38px}
+  .path li.off:before{left:-29px;width:22px}
   .path h3{font-size:25px}
-  .path li.end h3{font-size:30px}
-  .path li{padding-bottom:38px}
+  .path li.peak h3{font-size:31px}
+  .path li,.path li.off{padding-bottom:34px}
+  .j-bg:after{background:rgba(38,32,29,.7)}
+  .diff .ph{aspect-ratio:3/2}
   .guides .wrap,.office .wrap{padding-top:64px;padding-bottom:64px}
   .g-head .h{font-size:33px}
   .g-head p,.o-head p{font-size:17px}
@@ -273,20 +277,23 @@ footer form button{border:0;background:var(--white);color:var(--red);font-family
 <main id="top">
 
 <section class="hero" aria-label="Feeling stuck?">
-  <div class="wrap hero-top">
-    <h1 class="h">Feeling stuck?</h1>
-    <div>
+  <div class="wrap">
+    <div class="copy">
+      <h1 class="h">Feeling stuck?</h1>
       <p class="sub">You don't have a map yet, just a sense that something needs to change.</p>
       <p class="feel">Stuck · Lonely · Overwhelmed · Misunderstood · Burnt out</p>
       <a class="btn" href="#book">Book a free consultation</a>
     </div>
   </div>
-  <figure class="hero-photo">
-    <picture>
-      <source media="(max-width:760px)" srcset="img/team-m.webp">
-      <img src="img/team-band.webp" alt="The Denver Metro Counseling clinicians together in their Denver office" width="2400" height="900">
-    </picture>
-  </figure>
+</section>
+<section class="hero-m" aria-label="Feeling stuck?">
+  <img src="img/team-m.webp" alt="The Denver Metro Counseling clinicians together in their Denver office" width="1200" height="741">
+  <div class="copy">
+    <h1 class="h">Feeling stuck?</h1>
+    <p class="sub">You don't have a map yet, just a sense that something needs to change.</p>
+    <p class="feel">Stuck · Lonely · Overwhelmed · Misunderstood · Burnt out</p>
+    <a class="btn" href="#book">Book a free consultation</a>
+  </div>
 </section>
 
 <section class="pos">
@@ -301,48 +308,52 @@ footer form button{border:0;background:var(--white);color:var(--red);font-family
 </section>
 
 <section class="journey">
+  <div class="j-bg" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="metadata" poster="img/trail-poster.webp"><source src="img/trail.mp4" type="video/mp4"></video>
+  </div>
   <div class="wrap">
     <div class="j-intro">
       <div class="lab">Expansive therapy that grows with you</div>
       <h2 class="h">The journey to your truest self.</h2>
       <p>It's okay if you don't know where you're going. We'll help you navigate every stage.</p>
-      <span class="off">Step off anytime.</span>
-      <a class="btn" href="#book">Book a free consultation</a>
     </div>
-    <ol class="path">
-      <li>
-        <div class="lab"><span class="no">01</span>Where it starts</div>
-        <h3>A feeling</h3>
-        <p>Stuck, lonely, unhappy. You don't have a map yet, just a sense that something needs to change.</p>
-      </li>
-      <li>
-        <div class="lab"><span class="no">02</span>First</div>
-        <h3>Insight + connection</h3>
-        <p>Support, connection, and first insights with your therapist.</p>
-      </li>
-      <li class="aside">
-        <div class="lab">Along the way</div>
-        <h3>Trusted referrals</h3>
-        <p>Referrals to trusted providers in our network, like physical therapy and medical specialties.</p>
-      </li>
-      <li>
-        <div class="lab"><span class="no">03</span>Going deeper</div>
-        <h3>Processing old stories</h3>
-        <p>EMDR, trauma processing, IFS, ACT. Finding and shifting the beliefs underneath.</p>
-        <span class="off">Take a break if you're feeling better. The door stays open.</span>
-      </li>
-      <li>
-        <div class="lab"><span class="no">04</span>Deeper still</div>
-        <h3>Expansive work</h3>
-        <p>Therapy intensives, and ketamine- or psilocybin-assisted journeys.</p>
-        <span class="off">Pause to integrate or try something new.</span>
-      </li>
-      <li class="end">
-        <div class="lab"><span class="no">05</span>Where it leads</div>
-        <h3>Your truest self</h3>
-        <p>Not a finish line. A sense of well-being, and a commitment to growing for life. Free, playful, connected.</p>
-      </li>
-    </ol>
+    <div>
+      <ol class="path">
+        <li class="peak">
+          <div class="lab">Where it leads</div>
+          <h3>Your truest self</h3>
+          <p>Not a finish line. A sense of well-being, and a commitment to growing for life. Free, playful, connected.</p>
+        </li>
+        <li class="off">Step off anytime.</li>
+        <li>
+          <div class="lab">Deeper still</div>
+          <h3>Expansive work</h3>
+          <p>Therapy intensives, and ketamine- or psilocybin-assisted journeys.</p>
+        </li>
+        <li class="off">Pause to integrate or try something new.</li>
+        <li>
+          <div class="lab">Going deeper</div>
+          <h3>Processing old stories</h3>
+          <p>EMDR, trauma processing, IFS, ACT. Finding and shifting the beliefs underneath.</p>
+        </li>
+        <li class="off">Take a break if you're feeling better. The door stays open.</li>
+        <li>
+          <div class="lab">First</div>
+          <h3>Insight + connection</h3>
+          <p>Support, connection, and first insights with your therapist.</p>
+        </li>
+        <li class="aside">
+          <div class="lab">Along the way</div>
+          <p>Referrals to trusted providers in our network, like physical therapy and medical specialties.</p>
+        </li>
+        <li class="start">
+          <div class="lab">Where it starts</div>
+          <h3>A feeling</h3>
+          <p>Stuck, lonely, unhappy. You don't have a map yet, just a sense that something needs to change.</p>
+        </li>
+      </ol>
+      <div class="cta"><a class="btn light" href="#book">Book a free consultation</a></div>
+    </div>
   </div>
 </section>
 
@@ -399,11 +410,12 @@ footer form button{border:0;background:var(--white);color:var(--red);font-family
 
 <section class="diff">
   <div class="wrap">
-    <h2 class="h">How Denver Metro Counseling is different</h2>
     <div>
+      <h2 class="h">How Denver Metro Counseling is different</h2>
       <p>Unlike siloed traditional therapy that asks you to choose a “lane” of treatment or stick with one therapist, Denver Metro Counseling is a cohesive network of therapists with diverse offerings. We meet you where you are, guide you in many ways, support your future curiosity, and even refer you to other trusted providers when needed.</p>
       <p class="grow">We grow alongside you.</p>
     </div>
+    <div class="ph">Clinicians together, from the upcoming shoot</div>
   </div>
 </section>
 
