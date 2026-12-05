@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Therapy in Denver, CO | Denver Metro Counseling</title>
+<meta name="description" content="Whole-person therapy for adults and teens. In person in Denver and online across Colorado. Book a free 20-minute consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Oswald:wght@400;500&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet">
+<style>
+/* Brand guide: Red #774F3E, White #FBF7F5, Black #303030, Gold #846846, Dark Tan #C7B9A9, Light Tan #D5CAC5, Blue #637A80
+   Built like Showit: every section is a full-width canvas with a 1200px content area. Mobile is its own layout under 760px. */
+:root{--red:#774f3e;--white:#fbf7f5;--black:#303030;--gold:#846846;--dtan:#c7b9a9;--ltan:#d5cac5;--blue:#637a80;--line:#e6dcd6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--black);font:400 17px/1.65 "Nunito Sans",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:1200px;max-width:100%;margin:0 auto;padding:0 40px;position:relative}
+.h{font-family:"GFS Didot",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;line-height:1.12;margin:0}
+.lab{font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:13px;line-height:1.4}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:14px;padding:15px 28px;border-radius:6px;transition:background .2s}
+.btn:hover{background:#5f3e31}
+.btn.light{background:var(--white);color:var(--red)}
+.btn.light:hover{background:#fff}
+.tlink{white-space:nowrap;font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--red);text-decoration:none;border-bottom:1px solid var(--dtan);padding-bottom:3px}
+.tlink:hover{border-color:var(--red)}
+
+/* top bar */
+.top{background:var(--red);color:#fff}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:40px;font-size:14px}
+.top a{text-decoration:none;font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
+.top a span{display:inline-block;margin-left:6px}
+
+/* nav */
+header{background:var(--white);position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo img{height:52px;width:auto}
+nav.main{display:flex;align-items:center;gap:20px;white-space:nowrap}
+nav.main>button,nav.main>a.nl{background:none;border:0;padding:0;cursor:pointer;color:var(--black);text-decoration:none;font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.09em;font-size:12.5px;display:flex;align-items:center;gap:5px}
+nav.main>button svg{width:9px;height:9px;transition:transform .2s}
+nav.main>button[aria-expanded=true]{color:var(--red)}
+nav.main>button[aria-expanded=true] svg{transform:rotate(180deg)}
+nav.main .btn{padding:12px 16px;font-size:12.5px;margin-left:6px}
+.mega{white-space:normal;position:absolute;left:0;right:0;top:96px;background:#fff;border-top:3px solid var(--red);box-shadow:0 18px 40px rgba(48,48,48,.12);display:none}
+.mega.open{display:block}
+.mega .wrap{align-items:start;display:grid;grid-template-columns:1fr 1fr 1fr 300px;gap:40px;padding-top:34px;padding-bottom:38px;height:auto}
+.mega h4{margin:0 0 14px;color:var(--gold)}
+.mega ul{list-style:none;margin:0;padding:0}
+.mega li a{display:block;text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line);font-size:16px}
+.mega li a:hover{color:var(--red)}
+.mega .col.active h4{color:var(--red)}
+.mega aside{background:var(--white);padding:24px;border-radius:6px}
+.mega aside p{margin:8px 0 16px;font-size:15px}
+.burger{display:none}
+
+/* hero: window height canvas, photo fills, text sits on the quiet wall */
+.hero{position:relative;height:calc(100vh - 136px);min-height:600px;max-height:860px;background:#d9d3cc url(img/hero-wide.webp) 72% 30%/cover no-repeat;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,247,245,.5) 0%,rgba(251,247,245,.18) 38%,rgba(251,247,245,0) 55%)}
+.hero .wrap{height:100%;display:flex;align-items:center}
+.hero .copy{position:relative;width:400px}
+.hero .h{font-size:64px;color:var(--red)}
+.hero p.sub{font-size:20px;line-height:1.5;margin:18px 0 22px;color:var(--black)}
+.feel{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.feel li{font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:12px;padding:6px 12px;border:1px solid rgba(119,79,62,.45);border-radius:40px;color:var(--red);background:rgba(251,247,245,.6)}
+.hero-m{display:none}
+
+/* positioning */
+.pos{padding:110px 0 96px;text-align:center}
+.pos .h{font-size:40px;max-width:900px;margin:0 auto;color:var(--black)}
+.pos .h em{font-style:normal;color:var(--red)}
+.pos p{max-width:680px;margin:26px auto 0;font-size:20px}
+.pos .alone{font-family:"GFS Didot",Georgia,serif;font-size:26px;color:var(--gold);margin-top:22px}
+.facts{display:flex;justify-content:center;gap:14px;margin-top:34px;color:var(--blue)}
+.facts span+span:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--dtan);margin-right:14px;vertical-align:middle}
+
+/* journey */
+.journey{background:#fff;padding:100px 0 90px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.journey .intro{text-align:center;max-width:720px;margin:0 auto}
+.journey .intro .lab{color:var(--gold)}
+.journey .intro .h{font-size:46px;color:var(--red);margin:12px 0 14px}
+.journey .intro p{font-size:19px;margin:0}
+.stage{position:relative;width:1120px;height:1240px;margin:30px auto 0}
+.stage svg.road{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;width:300px}
+.stop .lab{color:var(--gold)}
+.stop h3{font-family:"GFS Didot",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:25px;line-height:1.15;color:var(--red);margin:6px 0 8px}
+.stop p{margin:0;font-size:16px}
+.stop .off{display:flex;gap:8px;align-items:flex-start;margin-top:12px;color:var(--blue);font-size:15px;font-style:italic;line-height:1.45}
+.stop .off svg{flex:0 0 18px;margin-top:2px}
+.stop.r{text-align:left}.stop.l{text-align:right}
+.stop.l .off{flex-direction:row-reverse}
+.stop.aside h3{color:var(--gold);font-size:21px}
+.stop.goal h3{font-size:32px}
+.stop.step{width:230px;color:var(--blue);font-style:italic;font-size:16px}
+.journey .cta{text-align:center;margin-top:10px}
+
+/* guides */
+.guides{padding:110px 0}
+.guides .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:46px}
+.guides .head .lab{color:var(--gold)}
+.guides .head .h{font-size:46px;color:var(--red);margin-top:10px}
+.guides .head p{margin:0;font-family:"GFS Didot",Georgia,serif;font-size:24px;color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px}
+.card{background:#fff;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%}
+.card .in{padding:22px 24px 26px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-family:"GFS Didot",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:23px;margin:0;color:var(--black)}
+.card .cred{font-size:14.5px;color:var(--blue);margin:0}
+.card .spec{margin:10px 0 14px;font-size:15.5px}
+.card .spec b{display:block;font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:11.5px;color:var(--gold);margin-bottom:2px}
+.card .links{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap}
+.card.match{background:var(--red);color:#fff;justify-content:center;padding:44px 36px}
+.card.match .h{font-size:34px;color:#fff}
+.card.match p{font-size:17px;margin:16px 0 26px}
+
+/* different */
+.diff{background:var(--ltan);padding:0}
+.diff .wrap{display:grid;grid-template-columns:1fr 470px;gap:70px;align-items:center;padding-top:100px;padding-bottom:100px}
+.diff .h{font-size:42px;color:var(--red)}
+.diff p{font-size:19px;margin:24px 0 0}
+.diff p.grow{font-family:"GFS Didot",Georgia,serif;font-size:28px;color:var(--black);text-transform:uppercase;letter-spacing:.04em}
+.diff figure{margin:0;position:relative}
+.diff figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;position:relative;z-index:1}
+.diff figure:after{content:"";position:absolute;left:-22px;bottom:-22px;width:62%;height:62%;border:1px solid var(--gold);border-radius:6px}
+
+/* office */
+.office{padding:110px 0 100px}
+.office .head{text-align:center;margin-bottom:46px}
+.office .h{font-size:42px;color:var(--red)}
+.office .head p{font-size:19px;margin:12px 0 0}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.room .ph{aspect-ratio:4/5;border-radius:6px;display:flex;align-items:flex-end;padding:18px;color:#fff;font-size:13.5px;font-style:italic}
+.room:nth-child(1) .ph{background:linear-gradient(160deg,#e7ddd5,#c7b9a9)}
+.room:nth-child(2) .ph{background:linear-gradient(160deg,#c9a98f,#846846)}
+.room:nth-child(3) .ph{background:linear-gradient(160deg,#a9b8bb,#637a80)}
+.room h3{font-family:"GFS Didot",Georgia,serif;font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:26px;margin:18px 0 0;text-align:center;color:var(--black)}
+.addr{text-align:center;margin-top:40px;color:var(--blue)}
+.addr img{display:inline-block;height:18px;width:auto;vertical-align:-3px;margin-right:6px}
+
+/* instagram */
+.ig{background:#fff;padding:90px 0;border-top:1px solid var(--line)}
+.ig .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px}
+.ig .lab{color:var(--gold)}
+.ig .h{font-size:36px;color:var(--red);margin-top:8px}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tiles div{aspect-ratio:1;border-radius:4px;background:var(--ltan)}
+.tiles div:nth-child(2n){background:var(--dtan)}
+.tiles div:nth-child(3){background:#e7ddd5}
+.tiles div:nth-child(5){background:#b9c4c6}
+
+/* closing */
+.close{background:var(--blue);color:#fff;text-align:center;padding:100px 0}
+.close .h{font-size:52px}
+.close p{font-size:20px;margin:16px auto 32px;max-width:560px}
+
+/* footer */
+footer{background:var(--red);color:#fff;padding:80px 0 40px;font-size:15.5px}
+footer .grid{display:grid;grid-template-columns:1.25fr 1fr 1.2fr 1.1fr;gap:44px}
+footer .flogo{width:240px;height:auto;margin-bottom:22px}
+footer h4{margin:0 0 14px;color:var(--dtan)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:0 0 6px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer form{display:flex;margin:4px 0 16px}
+footer input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;padding:12px 14px;border-radius:6px 0 0 6px;font:inherit}
+footer input::placeholder{color:rgba(255,255,255,.7)}
+footer form button{border:0;background:var(--white);color:var(--red);font-family:Oswald,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;padding:0 18px;border-radius:0 6px 6px 0;cursor:pointer}
+.reviews{border:1px dashed rgba(255,255,255,.45);border-radius:6px;padding:18px;font-size:14px;color:rgba(255,255,255,.8);margin-top:8px}
+.lic{border-top:1px solid rgba(255,255,255,.25);margin-top:56px;padding-top:24px;font-size:13px;color:rgba(255,255,255,.8);line-height:1.8}
+.lic b{font-weight:600;color:#fff}
+
+/* mobile layout (Showit mobile canvas) */
+@media (max-width:760px){
+  body{font-size:16px}
+  .wrap{padding:0 22px}
+  .top .wrap{justify-content:center;height:38px}
+  .top .loc{display:none}
+  header .wrap{height:72px}
+  .logo img{height:42px}
+  nav.main{display:none}
+  nav.main.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:72px;left:0;right:0;background:#fff;padding:8px 22px 24px;box-shadow:0 18px 30px rgba(0,0,0,.1);max-height:calc(100vh - 110px);overflow:auto}
+  nav.main.open>button,nav.main.open>a.nl{padding:15px 0;border-bottom:1px solid var(--line);justify-content:space-between;font-size:14px}
+  nav.main.open .btn{margin-top:18px;text-align:center}
+  .burger{display:block;background:none;border:0;padding:8px;cursor:pointer}
+  .burger span{display:block;width:24px;height:2px;background:var(--red);margin:5px 0}
+  .mega{top:auto;position:static;box-shadow:none;border:0}
+  .mega .wrap{grid-template-columns:1fr;gap:0;padding:4px 0 10px}
+  .mega .col{display:none}.mega .col.active{display:block}
+  .mega h4,.mega aside{display:none}
+  .mega li a{padding:10px 0 10px 14px;font-size:15px}
+  .hero{display:none}
+  .hero-m{display:block}
+  .hero-m img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:62% 40%}
+  .hero-m .copy{padding:30px 22px 40px}
+  .hero-m .h{font-size:44px;color:var(--red)}
+  .hero-m p{font-size:18px;margin:12px 0 22px}
+  .pos{padding:64px 0}
+  .pos .h{font-size:28px}
+  .pos p{font-size:17px}
+  .pos .alone{font-size:22px}
+  .facts{flex-direction:column;gap:4px}.facts span+span:before{display:none}
+  .journey{padding:64px 0}
+  .journey .intro .h{font-size:32px}
+  .journey .intro p{font-size:17px}
+  .stage{width:auto;height:auto;margin-top:36px;padding-left:34px;display:flex;flex-direction:column;gap:30px}
+  .stage:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:10px;border-radius:10px;background:var(--ltan)}
+  .stage:after{content:"";position:absolute;left:13.5px;top:14px;bottom:14px;border-left:1px dashed #fff}
+  .stage svg.road{display:none}
+  .stop,.stop.step{position:relative!important;left:auto!important;top:auto!important;width:auto;text-align:left!important}
+  .stop:before{content:"";position:absolute;left:-31px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid #fff}
+  .stop.aside:before,.stop.step:before{background:var(--blue)}
+  .stop.l .off{flex-direction:row}
+  .stop h3{font-size:22px}.stop.goal h3{font-size:26px}
+  .journey .cta{margin-top:34px}
+  .guides{padding:64px 0}
+  .guides .head{display:block;margin-bottom:30px}
+  .guides .head .h{font-size:32px}
+  .guides .head p{font-size:20px;margin-top:8px}
+  .cards{grid-template-columns:1fr;gap:24px}
+  .diff .wrap{grid-template-columns:1fr;gap:40px;padding-top:64px;padding-bottom:70px}
+  .diff .h{font-size:30px}
+  .diff p{font-size:17px}
+  .diff p.grow{font-size:22px}
+  .diff figure{order:-1;margin-left:16px}
+  .office{padding:64px 0}
+  .office .h{font-size:30px}
+  .rooms{grid-template-columns:1fr;gap:26px}
+  .room .ph{aspect-ratio:3/2}
+  .ig{padding:60px 0}
+  .ig .head{display:block}
+  .ig .h{font-size:26px;margin-bottom:14px}
+  .tiles{grid-template-columns:repeat(3,1fr);gap:8px}
+  .close{padding:70px 0}
+  .close .h{font-size:36px}
+  .close p{font-size:17px}
+  footer{padding:56px 0 34px}
+  footer .grid{grid-template-columns:1fr;gap:34px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <span class="loc">In-person in Denver + online across Colorado · <a href="tel:3038093341" style="letter-spacing:.06em">303.809.3341</a></span>
+    <a href="#book">Book a free 20-minute consultation<span>→</span></a>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Denver Metro Counseling home"><img src="img/logo.png" alt="Denver Metro Counseling" width="900" height="277"></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main" aria-label="Main">
+      <button aria-expanded="false" data-col="who">Who we help <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button aria-expanded="false" data-col="what">What we help with <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button aria-expanded="false" data-col="how">Approaches <svg viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <a class="nl" href="#team">Our team</a>
+      <a class="nl" href="#">Fees</a>
+      <a class="nl" href="#">FAQs</a>
+      <a class="nl" href="#">Blog</a>
+      <a class="nl" href="#">For therapists</a>
+      <div class="mega" id="mega">
+        <div class="wrap">
+          <div class="col" data-col="who">
+            <h4 class="lab">Who we help</h4>
+            <ul><li><a href="#">Teens</a></li><li><a href="#">Young adults</a></li><li><a href="#">Adults</a></li><li><a href="#">Families</a></li><li><a href="#">Parents</a></li></ul>
+          </div>
+          <div class="col" data-col="what">
+            <h4 class="lab">What we help with</h4>
+            <ul><li><a href="#">High-performers · Burnout</a></li><li><a href="#">Anxiety · Depression</a></li><li><a href="#">ADHD · Trauma · OCD</a></li><li><a href="#">Substance use</a></li><li><a href="#">Body image + disordered eating</a></li><li><a href="#">Chronic illness · Relationships</a></li></ul>
+          </div>
+          <div class="col" data-col="how">
+            <h4 class="lab">Approaches</h4>
+            <ul><li><a href="#">EMDR · Brainspotting · ERP</a></li><li><a href="#">IFS · Safe and Sound Protocol</a></li><li><a href="#">Ketamine-assisted psychotherapy</a></li><li><a href="#">Psilocybin-assisted psychotherapy</a></li><li><a href="#">Therapy intensives</a></li><li><a href="#">Online therapy</a></li></ul>
+          </div>
+          <aside>
+            <div class="lab" style="color:var(--gold)">Not sure where to start?</div>
+            <p>Book a free 20-minute consultation and we'll match you with a therapist who fits.</p>
+            <a class="btn" href="#book">Book a free consultation</a>
+          </aside>
+        </div>
+      </div>
+      <a class="btn" href="#book">Book a free consultation</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-label="Feeling stuck?">
+  <div class="wrap">
+    <div class="copy">
+      <h1 class="h">Feeling stuck?</h1>
+      <p class="sub">You don't have a map yet, just a sense that something needs to change.</p>
+      <ul class="feel"><li>Stuck</li><li>Lonely</li><li>Overwhelmed</li><li>Misunderstood</li><li>Burnt out</li></ul>
+      <a class="btn" href="#book">Book a free consultation</a>
+    </div>
+  </div>
+</section>
+<section class="hero-m" aria-label="Feeling stuck?">
+  <img src="img/team.webp" alt="The Denver Metro Counseling team in their Denver office" width="1200" height="800">
+  <div class="copy">
+    <h1 class="h">Feeling stuck?</h1>
+    <p>You don't have a map yet, just a sense that something needs to change.</p>
+    <a class="btn" href="#book">Book a free consultation</a>
+  </div>
+</section>
+
+<section class="pos">
+  <div class="wrap">
+    <h2 class="h">Denver Metro Counseling is the <em>whole-person therapy practice</em> for adults + teens seeking lasting change.</h2>
+    <p>We help you connect to your truest self: who you really are and were meant to be.</p>
+    <p class="alone">You don't have to do this journey alone.</p>
+    <div class="facts lab"><span>In-person in Denver</span><span>Online across Colorado</span></div>
+  </div>
+</section>
+
+<section class="journey">
+  <div class="wrap">
+    <div class="intro">
+      <div class="lab">Expansive therapy that grows with you</div>
+      <h2 class="h">The journey to your truest self.</h2>
+      <p>It's okay if you don't know where you're going. We'll help you navigate every stage.</p>
+    </div>
+
+    <div class="stage">
+      <svg class="road" viewBox="0 0 1120 1240" aria-hidden="true">
+        <g transform="translate(-40,0)">
+        <!-- Front Range line art where the road ends -->
+        <path d="M420 92 L470 60 L500 74 L548 30 L586 62 L612 46 L660 82 L700 58 L742 90 L780 92" fill="none" stroke="#637a80" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M528 46 L548 30 L566 44" fill="none" stroke="#637a80" stroke-width="1.6"/>
+        <line x1="400" y1="92" x2="800" y2="92" stroke="#c7b9a9" stroke-width="1"/>
+        <!-- road -->
+        <path id="rd" d="M600 1240 C600 1110 420 1090 420 1000 C420 890 780 880 780 770 C780 660 420 650 420 540 C420 430 780 420 780 310 C780 210 600 190 600 104" fill="none" stroke="#d5cac5" stroke-width="44" stroke-linecap="round"/>
+        <path d="M600 1240 C600 1110 420 1090 420 1000 C420 890 780 880 780 770 C780 660 420 650 420 540 C420 430 780 420 780 310 C780 210 600 190 600 104" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 12"/>
+        <!-- connectors -->
+        <g stroke="#c7b9a9" stroke-width="1" stroke-dasharray="3 4" fill="none">
+          <path d="M562 1132 L840 1132"/>
+          <path d="M420 1000 L380 1000"/>
+          <path d="M780 770 L840 770"/>
+          <path d="M420 540 L380 540"/>
+          <path d="M780 310 L840 310"/>
+        </g>
+        <!-- along the way: referrals branch -->
+        <path d="M600 885 C540 870 470 830 380 815" fill="none" stroke="#846846" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round"/>
+        <circle cx="380" cy="815" r="5" fill="#846846"/>
+        <!-- step-off arrows (blue) -->
+        <g fill="none" stroke="#637a80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M718 840 C770 850 820 870 850 900"/><path d="M836 902 L851 901 L848 886"/>
+          <path d="M653 407 C730 430 800 470 852 482"/><path d="M839 475 L853 482 L841 491"/>
+        </g>
+        <!-- stops (red) -->
+        <g fill="#774f3e" stroke="#fff" stroke-width="4">
+          <circle cx="562" cy="1132" r="13"/>
+          <circle cx="420" cy="1000" r="13"/>
+          <circle cx="780" cy="770" r="13"/>
+          <circle cx="420" cy="540" r="13"/>
+          <circle cx="780" cy="310" r="15"/>
+        </g>
+        </g>
+      </svg>
+
+      <!-- DOM order runs top to bottom for mobile; desktop places each stop on the road -->
+      <div class="stop r goal" style="left:810px;top:250px">
+        <div class="lab">Where it leads</div>
+        <h3>Your truest self</h3>
+        <p>Not a finish line. A sense of well-being, and a commitment to growing for life. Free, playful, connected.</p>
+      </div>
+      <div class="stop step r" style="left:828px;top:470px">Step off anytime.</div>
+      <div class="stop l" style="left:40px;top:478px">
+        <div class="lab">Deeper still</div>
+        <h3>Expansive work</h3>
+        <p>Therapy intensives, and ketamine- or psilocybin-assisted journeys.</p>
+        <div class="off"><svg viewBox="0 0 18 18" width="18" height="18"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="#637a80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pause to integrate or try something new.</span></div>
+      </div>
+      <div class="stop r" style="left:810px;top:708px">
+        <div class="lab">Going deeper</div>
+        <h3>Processing old stories</h3>
+        <p>EMDR, trauma processing, IFS, ACT. Finding and shifting the beliefs underneath.</p>
+        <div class="off"><svg viewBox="0 0 18 18" width="18" height="18"><path d="M3 9h11M10 5l4 4-4 4" fill="none" stroke="#637a80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Take a break if you're feeling better. The door stays open.</span></div>
+      </div>
+      <div class="stop l aside" style="left:40px;top:758px">
+        <div class="lab">Along the way</div>
+        <h3>Trusted referrals</h3>
+        <p>Referrals to trusted providers in our network, like physical therapy and medical specialties.</p>
+      </div>
+      <div class="stop l" style="left:40px;top:944px">
+        <div class="lab">First</div>
+        <h3>Insight + connection</h3>
+        <p>Support, connection, and first insights with your therapist.</p>
+      </div>
+      <div class="stop r" style="left:810px;top:1076px">
+        <div class="lab">Where it starts</div>
+        <h3>A feeling</h3>
+        <p>Stuck, lonely, unhappy. You don't have a map yet, just a sense that something needs to change.</p>
+      </div>
+    </div>
+    <div class="cta"><a class="btn" href="#book">Book a free consultation</a></div>
+  </div>
+</section>
+
+<section class="guides" id="team">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="lab">Our team</div><h2 class="h">Your guides along the way</h2></div>
+      <p>We're so excited to meet you.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <img src="img/julie.webp" alt="Julie Reichenberger, therapist at Denver Metro Counseling" width="600" height="900" loading="lazy">
+        <div class="in">
+          <h3>Julie Reichenberger</h3>
+          <p class="cred">MA, LPC, ACS</p>
+          <p class="spec"><b>Specializing in</b>Trauma · ADHD · Support for therapists</p>
+          <div class="links"><a class="tlink" href="#">Read full bio →</a><a class="tlink" href="#book">Free 20-min consult →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="img/molly.webp" alt="Molly Ward, therapist at Denver Metro Counseling" width="600" height="900" loading="lazy">
+        <div class="in">
+          <h3>Molly Ward</h3>
+          <p class="cred">LCSW, LAC</p>
+          <p class="spec"><b>Specializing in</b>Anxiety · Substance use · Body image</p>
+          <div class="links"><a class="tlink" href="#">Read full bio →</a><a class="tlink" href="#book">Free 20-min consult →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="img/lauren.webp" alt="Lauren Battista, therapist at Denver Metro Counseling" width="600" height="900" loading="lazy">
+        <div class="in">
+          <h3>Lauren Battista</h3>
+          <p class="cred">LPC, LSC, NCC</p>
+          <p class="spec"><b>Specializing in</b>EMDR · Brainspotting · Ketamine-assisted</p>
+          <div class="links"><a class="tlink" href="#">Read full bio →</a><a class="tlink" href="#book">Free 20-min consult →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="img/quin.webp" alt="Quin Axelson, therapist at Denver Metro Counseling" width="600" height="900" loading="lazy">
+        <div class="in">
+          <h3>Quin Axelson</h3>
+          <p class="cred">MA, LPCC</p>
+          <p class="spec"><b>Specializing in</b>OCD · Performance anxiety · Trauma</p>
+          <div class="links"><a class="tlink" href="#">Read full bio →</a><a class="tlink" href="#book">Free 20-min consult →</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <img src="img/jessica.webp" alt="Jessica Wright, therapist at Denver Metro Counseling" width="600" height="900" loading="lazy">
+        <div class="in">
+          <h3>Jessica Wright</h3>
+          <p class="cred">MS, LPC (CO), LPCC (CA)</p>
+          <p class="spec"><b>Specializing in</b>Eating disorders · Body image · Online in CO + CA</p>
+          <div class="links"><a class="tlink" href="#">Read full bio →</a><a class="tlink" href="#book">Free 20-min consult →</a></div>
+        </div>
+      </article>
+      <article class="card match">
+        <h3 class="h">Not sure who fits?</h3>
+        <p>Tell us a little about what's going on in a free 20-minute consultation. We'll match you with the right therapist.</p>
+        <div><a class="btn light" href="#book">Book a free consultation</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="diff">
+  <div class="wrap">
+    <div>
+      <h2 class="h">How Denver Metro Counseling is different</h2>
+      <p>Unlike siloed traditional therapy that asks you to choose a “lane” of treatment or stick with one therapist, Denver Metro Counseling is a cohesive network of therapists with diverse offerings. We meet you where you are, guide you in many ways, support your future curiosity, and even refer you to other trusted providers when needed.</p>
+      <p class="grow">We grow alongside you.</p>
+    </div>
+    <figure><img src="img/together.webp" alt="Two Denver Metro Counseling clinicians together in the office" width="640" height="930" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="office">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h">What you'll experience in our office</h2>
+      <p>Our office is friendly, welcoming, and warm.</p>
+    </div>
+    <div class="rooms">
+      <div class="room"><div class="ph">Waiting area photo from the upcoming shoot</div><h3>Lightness</h3></div>
+      <div class="room"><div class="ph">Therapy room photo from the upcoming shoot</div><h3>Warmth</h3></div>
+      <div class="room"><div class="ph">Candid team photo from the upcoming shoot</div><h3>Expansiveness</h3></div>
+    </div>
+    <p class="addr"><img src="img/pin.png" alt="" width="40" height="40">1780 S Bellaire St #485, Denver, CO 80222 · or online from anywhere in Colorado</p>
+  </div>
+</section>
+
+<section class="ig">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="lab">Instagram</div><h2 class="h">Say hi to the humans behind the practice</h2></div>
+      <a class="tlink" href="#">Follow us on Instagram →</a>
+    </div>
+    <div class="tiles" aria-label="Instagram feed"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  </div>
+</section>
+
+<section class="close" id="book">
+  <div class="wrap">
+    <h2 class="h">Ready when you are.</h2>
+    <p>Book a free 20-minute consultation. We'll match you with a therapist who fits.</p>
+    <a class="btn light" href="#book">Book a free consultation</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <img class="flogo" src="img/logo-white.png" alt="Denver Metro Counseling" width="900" height="277" loading="lazy">
+        <p style="margin:0">1780 S Bellaire St #485<br>Denver, CO 80222<br><a href="tel:3038093341">303.809.3341</a></p>
+        <p style="margin:14px 0 0;color:var(--dtan)">In-person in Denver + online across Colorado</p>
+      </div>
+      <div>
+        <h4 class="lab">Explore</h4>
+        <ul><li><a href="#">Who we help</a></li><li><a href="#">What we help with</a></li><li><a href="#">Approaches</a></li><li><a href="#team">Our team</a></li><li><a href="#">Fees</a> · <a href="#">FAQs</a> · <a href="#">Blog</a></li><li><a href="#">For therapists</a></li><li><a href="#book">Book a free consultation</a></li></ul>
+      </div>
+      <div>
+        <h4 class="lab">Newsletter</h4>
+        <form onsubmit="return false"><input type="email" placeholder="Email" aria-label="Email"><button>Sign up</button></form>
+        <p style="margin:0"><a href="#">Instagram</a> · <a href="#">Facebook</a></p>
+      </div>
+      <div>
+        <h4 class="lab">Google reviews</h4>
+        <div class="reviews">Your Google Reviews widget goes here.</div>
+      </div>
+    </div>
+    <div class="lic">
+      <b>Molly Ward, LCSW, LAC</b> CSW.09926181, ACD.0002324 · <b>Julie Reichenberger, MA, LPC, ACS, NMIT</b> LPC.0011980, ACS.3652, NMIT:0000062, 178.005363 (IL), LPC 0701011399 (VA) · <b>Quin Axelson, MA, LPCC</b> LPCC.0023477 · <b>Lauren Battista, LPC, LSC, NCC</b> LPC.0020088 · <b>Jessica Wright, MA, LPC (CO), LPCC (CA)</b> LPC.0012971, LPCC.10583 (CA)
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('nav.main>button[data-col]'));
+  var mega=document.getElementById('mega');
+  var cols=[].slice.call(mega.querySelectorAll('.col'));
+  var mobile=function(){return window.matchMedia('(max-width:760px)').matches};
+  function close(){btns.forEach(function(b){b.setAttribute('aria-expanded','false')});cols.forEach(function(c){c.classList.remove('active')});mega.classList.remove('open')}
+  btns.forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var was=b.getAttribute('aria-expanded')==='true';close();
+      if(was)return;
+      b.setAttribute('aria-expanded','true');
+      cols.forEach(function(c){if(c.dataset.col===b.dataset.col)c.classList.add('active')});
+      if(mobile()){b.after(mega)}else{b.parentNode.appendChild(mega)}
+      mega.classList.add('open');
+    });
+  });
+  document.addEventListener('click',function(e){if(!mega.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  var burger=document.querySelector('.burger'),nav=document.querySelector('nav.main');
+  burger.addEventListener('click',function(e){e.stopPropagation();var o=nav.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+})();
+</script>
+</body>
+</html>
