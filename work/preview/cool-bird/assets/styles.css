@@ -686,3 +686,12 @@ article .wrap.narrow hr {
 .pillar__more:hover { color: var(--terracotta); }
 .pillars__more { margin-top: 2.25rem; }
 @media (max-width: 860px) { .pillars { grid-template-columns: 1fr; } }
+.focus-also {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0; font-family: var(--sans); font-size: .8125rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--sage);
+}
+.focus-grid--row { margin-top: 1.25rem; }
+@media (max-width: 1000px) {
+  .focus-grid--row .focus-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) { .focus-grid--row { grid-template-columns: 1fr; } }
