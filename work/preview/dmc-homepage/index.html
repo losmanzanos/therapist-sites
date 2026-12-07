@@ -106,7 +106,7 @@ nav.main .btn{padding:12px 16px;font-size:12.5px;margin-left:4px}
 .card .cred{font-size:15px;color:var(--blue);margin:0 0 14px}
 .card .spec{margin:0 0 18px;font-size:16px;border-top:1px solid var(--rule);padding-top:12px}
 .card .links{display:flex;gap:22px;flex-wrap:wrap}
-.card.match{background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:40px}
+.card.match{background:var(--red);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:40px}.card.match{grid-column:1/-1;flex-direction:row;align-items:center;gap:40px}.card.match .h{flex:0 0 auto}.card.match p{flex:1;margin:0!important}
 .card.match .h{font-size:36px;color:#fff}
 .card.match p{font-size:17px;margin:16px 0 28px}
 
@@ -206,7 +206,8 @@ footer form button{border:0;background:var(--white);color:var(--red);font-family
   .g-head .h{font-size:33px}
   .g-head p,.o-head p{font-size:17px}
   .cards{grid-template-columns:1fr;gap:48px}
-  .card.match{aspect-ratio:auto;padding:36px 28px}
+  .card.match{aspect-ratio:auto;padding:36px 28px;flex-direction:column;align-items:flex-start;gap:0}
+  .card.match p{margin:16px 0 28px!important}
   .diff .wrap{padding-top:64px;padding-bottom:64px}
   .diff .h{font-size:31px}
   .diff p{font-size:17px}
@@ -224,6 +225,18 @@ footer form button{border:0;background:var(--white);color:var(--red);font-family
   footer .wrap{padding-top:56px;padding-bottom:34px}
   footer .grid{grid-template-columns:1fr;gap:34px}
 }
+@media (max-width:1100px){
+  nav.main{display:none}
+  nav.main.open{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;top:72px;left:0;right:0;background:#fff;padding:8px 22px 24px;box-shadow:0 18px 30px rgba(0,0,0,.08);max-height:calc(100vh - 110px);overflow:auto}
+  nav.main.open>button,nav.main.open>a.nl{padding:15px 0;border-bottom:1px solid var(--rule);justify-content:space-between;font-size:14px}
+  nav.main.open .btn{margin:18px 0 0;text-align:center}
+  .burger{display:block;background:none;border:0;padding:8px;cursor:pointer}
+  .burger span{display:block;width:24px;height:2px;background:var(--red);margin:5px 0}
+  nav.main.open{margin-left:0;top:100%}
+  .card.match{flex-direction:column;align-items:flex-start;gap:0}
+  .card.match p{margin:16px 0 28px!important}
+}
+
 </style>
 </head>
 <body>
@@ -399,6 +412,13 @@ footer form button{border:0;background:var(--white);color:var(--red);font-family
         <p class="spec">Eating disorders · Body image · Online in CO + CA</p>
         <div class="links"><a class="tl" href="#">Read full bio</a><a class="tl" href="#book">Free 20-min consult</a></div>
       </article>
+      <article class="card">
+        <img src="img/meghan.webp" alt="Meghan Stetson, therapist at Denver Metro Counseling" width="800" height="1200" loading="lazy">
+        <h3>Meghan Stetson</h3>
+        <p class="cred">MA, LPCC, MEd</p>
+        <p class="spec">Religious trauma · Chronic pain · Psychedelic integration</p>
+        <div class="links"><a class="tl" href="#">Read full bio</a><a class="tl" href="#book">Free 20-min consult</a></div>
+      </article>
       <article class="card match">
         <h3 class="h">Not sure who fits?</h3>
         <p>Tell us a little about what's going on in a free 20-minute consultation, and we'll match you with the right therapist.</p>
@@ -479,7 +499,7 @@ footer form button{border:0;background:var(--white);color:var(--red);font-family
       </div>
     </div>
     <div class="lic">
-      <b>Molly Ward, LCSW, LAC</b> CSW.09926181, ACD.0002324 · <b>Julie Reichenberger, MA, LPC, ACS, NMIT</b> LPC.0011980, ACS.3652, NMIT:0000062, 178.005363 (IL), LPC 0701011399 (VA) · <b>Quin Axelson, MA, LPCC</b> LPCC.0023477 · <b>Lauren Battista, LPC, LSC, NCC</b> LPC.0020088 · <b>Jessica Wright, MA, LPC (CO), LPCC (CA)</b> LPC.0012971, LPCC.10583 (CA)
+      <b>Molly Ward, LCSW, LAC</b> CSW.09926181, ACD.0002324 · <b>Julie Reichenberger, MA, LPC, ACS, NMIT</b> LPC.0011980, ACS.3652, NMIT:0000062, 178.005363 (IL), LPC 0701011399 (VA) · <b>Quin Axelson, MA, LPCC</b> LPCC.0023477 · <b>Lauren Battista, LPC, LSC, NCC</b> LPC.0020088 · <b>Jessica Wright, MA, LPC (CO), LPCC (CA)</b> LPC.0012971, LPCC.10583 (CA) · <b>Meghan Stetson, MA, LPCC, MEd</b> LPCC.0020680
     </div>
   </div>
 </footer>
