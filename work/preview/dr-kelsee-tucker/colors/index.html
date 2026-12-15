@@ -7,7 +7,7 @@
 <title>Color options | Dr. Kelsee Tucker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Gilda+Display&family=Hanken+Grotesk:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F3EEE6;--paper:#FBF8F3;--ink:#2B2620;--mute:#6F6457;--gold:#A86F1F;--rule:rgba(43,38,32,.14)}
 *{box-sizing:border-box}
@@ -27,7 +27,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-u
 .sw i{width:12px;height:12px;display:block;border:1px solid rgba(0,0,0,.12);margin-left:-1px}
 .compare{max-width:1480px;margin:0 auto;padding:28px 32px 80px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .col h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:26px;margin:0 0 4px}
-.col .note{font-size:13px;color:var(--mute);margin:0 0 14px;min-height:20px}
+.col .note{font-size:13px;color:var(--mute);margin:0 0 6px}
+.fonts{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0 0 16px}
+.fonts span{display:inline-flex;align-items:baseline;gap:8px}
+.fonts b{font:600 10.5px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.fonts em{font-style:normal;font-size:19px;color:var(--ink)}
+.f-gilda{font-family:"Gilda Display",Georgia,serif}.f-hanken{font-family:"Hanken Grotesk",sans-serif;font-size:16px!important}
+.f-corm{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px!important}.f-man{font-family:Manrope,sans-serif;font-size:16px!important}
 .shot{display:block;background:#fff;box-shadow:0 18px 50px -28px rgba(43,38,32,.45)}
 .shot img{display:block;width:100%;height:auto}
 .mob{display:none}
@@ -77,12 +83,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-u
 <main class="compare">
   <section class="col" id="colCur" data-hide="true">
     <h2>Current draft</h2>
-    <p class="note">Deep green, original fonts</p>
+    <p class="note">Deep green with the original fonts</p>
+    <p class="fonts"><span><b>Headings</b><em class="f-gilda">Gilda Display</em></span><span><b>Body</b><em class="f-hanken">Hanken Grotesk</em></span></p>
     <a class="shot" id="aCur" href="home-cur.webp" target="_blank" rel="noopener"><img id="imgCur" src="home-cur.webp" width="1440" height="6617" alt="Current draft of the homepage"></a>
   </section>
   <section class="col" id="colOpt" data-hide="false">
     <h2 id="optName">Warm white and honey</h2>
-    <p class="note">Cormorant Garamond headings, Manrope body text</p>
+    <p class="note">Lighter colors with the new fonts</p>
+    <p class="fonts"><span><b>Headings</b><em class="f-corm">Cormorant Garamond</em></span><span><b>Body</b><em class="f-man">Manrope</em></span></p>
     <a class="shot" id="aOpt" href="home-1.webp" target="_blank" rel="noopener"><img id="imgOpt" src="home-1.webp" width="1440" height="6672" alt="Homepage in the warm white and honey option"></a>
   </section>
 </main>
