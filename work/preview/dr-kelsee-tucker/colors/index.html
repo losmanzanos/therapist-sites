@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Color options | Dr. Kelsee Tucker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EEE6;--paper:#FBF8F3;--ink:#2B2620;--mute:#6F6457;--gold:#A86F1F;--rule:rgba(43,38,32,.14)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{max-width:1480px;margin:0 auto;padding:44px 32px 8px}
+.top h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin:0 0 12px}
+.top p{margin:0;max-width:640px;color:var(--mute)}
+.bar{position:sticky;top:0;z-index:10;background:rgba(243,238,230,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar-in{max-width:1480px;margin:0 auto;padding:14px 32px;display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center}
+.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.group .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-right:2px}
+.chip{appearance:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);font:500 13.5px/1 Manrope,sans-serif;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;border-radius:0}
+.chip:hover{border-color:rgba(43,38,32,.35)}
+.chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.sw{display:inline-flex}
+.sw i{width:12px;height:12px;display:block;border:1px solid rgba(0,0,0,.12);margin-left:-1px}
+.compare{max-width:1480px;margin:0 auto;padding:28px 32px 80px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.col h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:26px;margin:0 0 4px}
+.col .note{font-size:13px;color:var(--mute);margin:0 0 14px;min-height:20px}
+.shot{display:block;background:#fff;box-shadow:0 18px 50px -28px rgba(43,38,32,.45)}
+.shot img{display:block;width:100%;height:auto}
+.mob{display:none}
+.foot{max-width:1480px;margin:0 auto;padding:0 32px 60px;color:var(--mute);font-size:13px}
+@media (max-width:860px){
+ .top{padding:32px 16px 6px}
+ .bar-in{padding:12px 16px;gap:10px 18px}
+ .group .lbl{width:100%}
+ .chip{padding:9px 11px;font-size:13px}
+ .bar{position:static;backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ .compare{grid-template-columns:1fr;padding:18px 16px 96px;gap:0}
+ .mob{display:flex;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;background:rgba(251,248,243,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px;gap:6px;box-shadow:0 10px 30px -12px rgba(43,38,32,.45);flex-wrap:nowrap}
+ .mob .lbl{display:none}
+ .mob .chip{white-space:nowrap}
+ .col[data-hide="true"]{display:none}
+ .foot{padding:0 16px 48px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Color and font options</h1>
+  <p>Each option sits next to the current draft so you can compare them as you scroll. All three use the new fonts and keep your gold. Tap any image to open it full size.</p>
+</header>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="group" role="group" aria-label="Page">
+      <span class="lbl">Page</span>
+      <button class="chip" data-page="home" aria-pressed="true">Homepage</button>
+      <button class="chip" data-page="cp" aria-pressed="false">Couples Therapy</button>
+    </div>
+    <div class="group" role="group" aria-label="Option">
+      <span class="lbl">Option</span>
+      <button class="chip" data-opt="1" aria-pressed="true"><span class="sw"><i style="background:#FFFCF6"></i><i style="background:#EFE2CA"></i><i style="background:#E6D5B6"></i></span>Warm white and honey</button>
+      <button class="chip" data-opt="2" aria-pressed="false"><span class="sw"><i style="background:#F7F9F3"></i><i style="background:#CCD8C1"></i><i style="background:#B7C6A9"></i></span>Sage</button>
+      <button class="chip" data-opt="3" aria-pressed="false"><span class="sw"><i style="background:#FFF9F6"></i><i style="background:#ECD3C8"></i><i style="background:#E0BFAF"></i></span>Dusty rose</button>
+    </div>
+    <div class="group mob" role="group" aria-label="Show">
+      <span class="lbl">Show</span>
+      <button class="chip" data-show="cur" aria-pressed="false">Current draft</button>
+      <button class="chip" data-show="opt" aria-pressed="true">Selected option</button>
+    </div>
+  </div>
+</div>
+
+<main class="compare">
+  <section class="col" id="colCur" data-hide="true">
+    <h2>Current draft</h2>
+    <p class="note">Deep green, original fonts</p>
+    <a class="shot" id="aCur" href="home-cur.webp" target="_blank" rel="noopener"><img id="imgCur" src="home-cur.webp" width="1440" height="6617" alt="Current draft of the homepage"></a>
+  </section>
+  <section class="col" id="colOpt" data-hide="false">
+    <h2 id="optName">Warm white and honey</h2>
+    <p class="note">Cormorant Garamond headings, Manrope body text</p>
+    <a class="shot" id="aOpt" href="home-1.webp" target="_blank" rel="noopener"><img id="imgOpt" src="home-1.webp" width="1440" height="6672" alt="Homepage in the warm white and honey option"></a>
+  </section>
+</main>
+
+<p class="foot">Nothing on your site has changed. These are snapshots of the draft pages with each color option applied.</p>
+
+<script>
+(function(){
+  var names={1:'Warm white and honey',2:'Sage',3:'Dusty rose'};
+  var pages={home:{label:'homepage',cur:6617,opt:6672},cp:{label:'Couples Therapy page',cur:7881,opt:7891}};
+  var state={page:'home',opt:'1',show:'opt'};
+  function press(attr,val){document.querySelectorAll('['+attr+']').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute(attr)===val))})}
+  function render(){
+    var p=pages[state.page];
+    var cur=state.page+'-cur.webp', opt=state.page+'-'+state.opt+'.webp';
+    var ic=document.getElementById('imgCur'), io=document.getElementById('imgOpt');
+    ic.src=cur; ic.height=p.cur; ic.alt='Current draft of the '+p.label;
+    io.src=opt; io.height=p.opt; io.alt=names[state.opt]+' option, '+p.label;
+    document.getElementById('aCur').href=cur; document.getElementById('aOpt').href=opt;
+    document.getElementById('optName').textContent=names[state.opt];
+    document.getElementById('colCur').setAttribute('data-hide',String(state.show!=='cur'));
+    document.getElementById('colOpt').setAttribute('data-hide',String(state.show!=='opt'));
+    press('data-page',state.page); press('data-opt',state.opt); press('data-show',state.show);
+  }
+  document.querySelectorAll('[data-page]').forEach(function(b){b.addEventListener('click',function(){state.page=b.getAttribute('data-page');render()})});
+  document.querySelectorAll('[data-opt]').forEach(function(b){b.addEventListener('click',function(){state.opt=b.getAttribute('data-opt');state.show='opt';render()})});
+  document.querySelectorAll('[data-show]').forEach(function(b){b.addEventListener('click',function(){state.show=b.getAttribute('data-show');render()})});
+  window.addEventListener('load',function(){['home','cp'].forEach(function(pg){['cur','1','2','3'].forEach(function(o){var i=new Image();i.src=pg+'-'+o+'.webp'})})});
+  render();
+})();
+</script>
+</body>
+</html>
