@@ -6,7 +6,7 @@
 
   <url>
     <loc>https://therapistweb.design/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -41,7 +41,7 @@
 
   <url>
     <loc>https://therapistweb.design/about/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -104,7 +104,7 @@
 
   <url>
     <loc>https://therapistweb.design/journal/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -217,6 +217,13 @@
   <url>
     <loc>https://therapistweb.design/journal/how-to-tell-if-your-website-looks-ai-generated/</loc>
     <lastmod>2026-11-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://therapistweb.design/journal/licensed-in-more-than-one-state/</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>

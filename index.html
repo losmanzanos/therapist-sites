@@ -45,7 +45,7 @@
 <link rel="preload" href="fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="assets/site.css?v=202612041805"/>
+<link rel="stylesheet" href="assets/site.css?v=202612161631"/>
 <style id="ha-css">
 :root{--ha-top:199px}
 :root{--ha-h:100svh}
@@ -63,6 +63,10 @@
 @keyframes haLamp{50%{text-shadow:0 0 5px #ff6a4a,0 0 16px rgba(255,80,50,.95)}}
 .ha-live{font:600 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-s)}
 .ha-live b{color:var(--forest);font-weight:600}
+/* "turn me" sits to the right of the dial so it never runs into the On Air line */
+.ha .tv-tag{left:calc(87.3% - 10px);top:-14%;flex-direction:row-reverse;white-space:nowrap}
+.ha .tv-tag svg{transform:scaleX(-1)}
+.ha-onair.is-tight .ha-live-d{display:none}
 .ha .tv{max-height:none;width:min(100%,calc((var(--ha-h) - 416px) * 1.455));min-width:min(100%,220px)}
 .ha-guide{display:flex;align-items:center;gap:12px;margin:14px 0 0;flex-wrap:wrap}
 .ha-guide-k{font:600 10.5px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-m)}
@@ -568,14 +572,14 @@ document.addEventListener('DOMContentLoaded',function(){
         </div>
         <div class="ft-aline">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-          <span>Denver, CO &middot; practices nationwide</span>
+          <span>Denver, CO &middot; <a href="/about/#viewing-area">practices nationwide</a></span>
         </div>
       </address>
     </div>
   </div>
   <div class="ft-base">
     <p class="ft-copy">&copy; 2026 Chad Moravec &middot; therapistweb.design</p>
-    <p class="ft-made" id="ftMade">Written by hand in Denver. Last changed <span id="ftStamp">December 4, 2026</span>.<span id="ftSpeed"></span></p>
+    <p class="ft-made" id="ftMade">Written by hand in Denver. Last changed <span id="ftStamp">December 16, 2026</span>.<span id="ftSpeed"></span></p>
     <p class="ft-extra">Creative work &amp; web apps: <a href="https://studionull.io/" target="_blank" rel="noopener noreferrer">studionull.io</a> &middot; <a href="/colophon/">Colophon</a></p>
   </div>
 </footer>
@@ -868,7 +872,7 @@ document.addEventListener('DOMContentLoaded',function(){
   lock();addEventListener('resize',lock);
 })();
 </script>
-<script src="assets/convert.js?v=202612041805" defer></script>
+<script src="assets/convert.js?v=202612161631" defer></script>
 <script src="assets/console.js?v=202612041100" defer></script>
 
 <script>
@@ -1283,6 +1287,14 @@ document.querySelectorAll('.fq').forEach(function(btn){
   }
 
 })();
+</script>
+<script>
+/* if a short window shrinks the TV enough that "turn me" crowds the On Air line, drop "Live from Denver" */
+(function(){var row=document.querySelector('.ha-onair'),live=document.querySelector('.ha-live'),tag=document.querySelector('.ha .tv-tag');
+if(!row||!live||!tag)return;
+function fit(){row.classList.remove('is-tight');if(getComputedStyle(tag).display==='none')return;
+if(tag.getBoundingClientRect().left-live.getBoundingClientRect().right<28)row.classList.add('is-tight');}
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);fit();})();
 </script>
 </body>
 </html>
