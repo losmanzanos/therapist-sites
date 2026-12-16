@@ -28,6 +28,27 @@
 <link rel="preload" href="../fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=202612161631"/>
 <style>
+/* ── PEEK: Chad poking out from behind the photo booth strip ── */
+.booth .peek{position:absolute;top:34%;right:0;width:150px;padding:0;z-index:-1;cursor:pointer;
+  transform:translateX(34%) rotate(9deg);transform-origin:0 60%;transition:transform .6s cubic-bezier(.3,1.45,.45,1);
+  filter:drop-shadow(0 6px 8px rgba(44,45,54,.22))}
+.booth .peek img{display:block;width:100%;height:auto;box-shadow:none}
+.booth:hover .peek,.booth .peek:focus-visible,.booth .peek.is-out{transform:translateX(80%) rotate(5deg)}
+.booth .peek:focus-visible{outline:none}
+.booth .peek:focus-visible img{outline:2px solid var(--forest);outline-offset:4px}
+.peek-note{position:absolute;top:calc(34% - 58px);right:-128px;width:118px;font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.1;
+  color:var(--forest-2);transform:rotate(6deg);opacity:0;transition:opacity .35s ease .15s;pointer-events:none}
+.booth:hover .peek-note,.booth .peek:focus-visible~.peek-note,.booth .peek.is-out~.peek-note{opacity:1}
+@media(max-width:750px){
+  .booth .peek{width:104px;transform:translateX(30%) rotate(8deg)}
+  .booth .peek.is-out,.booth .peek:focus-visible{transform:translateX(76%) rotate(5deg)}
+  .booth:hover .peek:not(.is-out){transform:translateX(30%) rotate(8deg)}
+  .booth:hover .peek-note{opacity:0}
+  .booth .peek.is-out~.peek-note{opacity:1}
+  .peek-note{right:-76px;top:calc(34% - 62px);width:70px;font-size:15px;transform:rotate(4deg)}
+}
+@media(prefers-reduced-motion:reduce){.booth .peek,.peek-note{transition:none}}
+
 /* ── VIEWING AREA MAP (about page) ── */
 .va{position:relative;padding:var(--sy) 0;background:var(--cream-s);overflow:hidden}
 .va-inner{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);position:relative;z-index:2}
@@ -251,6 +272,10 @@
     <div class="mission-img">
       <figure class="booth" data-r data-d="1">
         <div class="booth-head" aria-hidden="true"><span>Photo booth</span><small>4 poses &middot; $1.00 &middot; photos ready in 3 minutes</small></div>
+        <button class="peek" type="button" aria-label="Who is under the sheet? Show Chad">
+          <picture><source srcset="../images/about/chad-peek.webp" type="image/webp"/><img src="../images/about/chad-peek.png" alt="Chad Moravec in a gray cap and black glasses, grinning, peeking out from behind the photo booth strip" width="414" height="520" loading="lazy" decoding="async"/></picture>
+        </button>
+        <span class="peek-note" aria-hidden="true">Fine.<br>That one&rsquo;s me.</span>
         <picture>
           <source srcset="../images/about/booth-strip-half.webp 348w, ../images/about/booth-strip.webp 696w" sizes="(max-width: 750px) 60vw, 240px" type="image/webp"/>
           <img src="../images/about/booth-strip.jpg" alt="A photo booth strip, four black and white frames: three people in white ghost costumes, one small, in front of a mural with jack-o-lanterns at their feet." width="696" height="3322" loading="lazy" decoding="async"/>
@@ -807,6 +832,11 @@
     });},{threshold:.2}).observe(va.querySelector('.va-map'));
   } else { va.classList.add('is-in'); }
 })();
+</script>
+<script>
+/* tap the peeking head to bring it all the way out (hover does it on desktop) */
+(function(){var p=document.querySelector('.booth .peek');if(!p)return;
+p.closest('.booth').addEventListener('click',function(e){if(e.target.closest('a'))return;p.classList.toggle('is-out');});})();
 </script>
 </body>
 </html>
