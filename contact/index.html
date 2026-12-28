@@ -189,7 +189,7 @@ Loading calendar...</pre></div>
           </select>
           <input type="hidden" name="_subject" value="Therapist Web Design: new note from the site">
         </div>
-        <div class="frow" id="siteRow"><label for="site">Your current site, if you have one</label><input id="site" name="Current site" type="url" inputmode="url" autocomplete="url" placeholder="https://" spellcheck="false"></div>
+        <div class="frow" id="siteRow"><label for="site">Your current site, if you have one</label><input id="site" name="Current site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" placeholder="yourpractice.com" spellcheck="false"></div>
         <div class="frow"><label for="msg">Tell me about your practice</label><textarea id="msg" name="Message" placeholder="What kind of practice, who you want to reach, and what you love or hate about your current setup. If you pasted a link above, tell me what bugs you about it. For a free look, a sentence is plenty."></textarea></div>
         <button class="fsub fsub-power" type="submit"><i aria-hidden="true"></i><span class="fsub-l">Send my message</span></button>
         <p class="ferr" id="ferr" role="alert" hidden>That didn&rsquo;t go through. Try once more, or call or text <a href="tel:7204661013">(720) 466-1013</a>.</p>
@@ -272,6 +272,8 @@ if(form){
     e.preventDefault();
     var subj=form.querySelector('[name=_subject]'),pl=form.querySelector('#proj'),cs=form.querySelector('#site'),nm=form.querySelector('#nm'),msg=form.querySelector('#msg');
     var isCheck=pl&&/free look/i.test(pl.value);
+    /* people type "mypractice.com" without the https; take it either way */
+    if(cs){cs.value=cs.value.trim();if(cs.value&&!/^https?:\/\//i.test(cs.value)&&/^[^\s@]+\.[^\s@]+$/.test(cs.value))cs.value='https://'+cs.value;}
     if(isCheck&&cs&&!cs.value){cs.focus();cs.setCustomValidity('Paste the link to your site so I have something to look at.');cs.reportValidity&&cs.reportValidity();cs.setCustomValidity('');return;}
     if(!isCheck&&msg&&!msg.value.trim()){msg.focus();msg.setCustomValidity('A sentence or two is plenty.');msg.reportValidity&&msg.reportValidity();msg.setCustomValidity('');return;}
     if(subj&&pl)subj.value='New note from '+(nm&&nm.value?nm.value.trim():'the site')+' \u00b7 '+pl.value+(cs&&cs.value?' \u00b7 '+cs.value.replace(/^https?:\/\//,'').replace(/\/$/,''):'');
