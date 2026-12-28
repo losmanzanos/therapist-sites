@@ -101,7 +101,7 @@
   .mob-menu{display:none;padding:16px 40px 20px;flex-direction:column;gap:16px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;border-top:1px solid rgba(44,45,54,.12);font-family:'Jost',sans-serif}
   .mob-menu a{color:#2c2d36;text-decoration:none}
   .subnav.open .mob-menu{display:flex}
-  @media(max-width:1080px){.snav-links{display:none}.snav-cta{font-size:11px}.ham{display:flex;flex-direction:column;justify-content:space-between}}
+  @media(max-width:976px){.snav-links{display:none}.snav-cta{font-size:11px}.ham{display:flex;flex-direction:column;justify-content:space-between}}
   @media(max-width:750px){.hdr-left,.hdr-right{display:none}.header-inner{grid-template-columns:1fr}}
   @media(max-width:600px){.header-inner{padding:20px 22px}.subnav-inner{padding:15px 22px}.mob-menu{padding:16px 22px 20px}}
   /* linked cards / chips: explicit color so :visited never shifts to browser purple */
@@ -401,8 +401,8 @@
     .foot-meta{font-size:8px!important;padding-top:4px!important;color:var(--moss)!important;border:0!important}
   }
 </style>
-<link rel="stylesheet" href="/assets/easy.css?v=202612281720"/>
-<script src="/assets/easy.js?v=202612281720" defer></script>
+<link rel="stylesheet" href="/assets/easy.css?v=202612281636"/>
+<script src="/assets/easy.js?v=202612281636" defer></script>
 </head>
 <body>
 <div class="cursor" id="cursor"></div>
@@ -713,7 +713,7 @@
   // site nav: hamburger toggle + sticky shadow on scroll
   (function(){
     var snav=document.getElementById('subnav'), ham=document.getElementById('ham');
-    if(ham&&snav){ham.addEventListener('click',function(){snav.classList.toggle('open');});}
+    if(ham&&snav){ham.addEventListener('click',function(){snav.classList.toggle('open');ham.setAttribute('aria-expanded',snav.classList.contains('open')?'true':'false');});}
     document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('tapped');});});
     window.addEventListener('scroll',function(){if(snav)snav.classList.toggle('is-stuck',window.scrollY>10);},{passive:true});
     if(snav){snav.querySelectorAll('.mob-menu a').forEach(function(a){a.addEventListener('click',function(){snav.classList.remove('open');});});}
@@ -774,7 +774,7 @@
   render();
 })();
 </script>
-<script src="../assets/convert.js?v=202612281720" defer></script>
+<script src="../assets/convert.js?v=202612281636" defer></script>
 <script src="../assets/console.js?v=202612041100" defer></script>
 </body>
 </html>
