@@ -223,6 +223,26 @@
   .ha .ha-stars{width:46px;right:-8px;top:auto;bottom:6px}
   .ha .tv,html.ha-short .ha .tv{width:min(46vw,calc((var(--ha-h) - 150px) * 1.455))!important}
 }
+/* laptops: the whole pitch, ticker included, fits the first screen. Type and gaps follow the window height */
+@media (min-width:901px) and (max-height:960px){
+  .ha{padding:clamp(10px,2vh,24px) 0 clamp(12px,2vh,24px)}
+  .ha .ha-h1{font-size:clamp(34px,min(4.9vw,calc((var(--ha-h) - 200px) * .098)),74px);margin-bottom:clamp(8px,1.6vh,16px)}
+  .ha-kick{margin-bottom:clamp(6px,1.2vh,12px)}
+  .ha .ha-sub{line-height:1.55;margin-bottom:clamp(10px,1.9vh,20px)}
+  .ha-look label{margin-bottom:7px}
+  .ha-look input{height:clamp(42px,5.8vh,52px)}
+  .ha-alt{margin-top:clamp(8px,1.4vh,14px)}
+  .ha .hero-proof{margin-top:clamp(10px,1.9vh,20px)}
+}
+@media (min-width:901px) and (max-height:760px){
+  .ha-sub-d{display:none}.ha-sub-m{display:block}
+}
+@media (min-width:901px){.ha .hero-proof{max-width:100%;min-width:0}}
+@media (min-width:901px) and (max-height:960px){.ha .ha-stars{width:clamp(84px,7.6vw,130px)}}
+@media (min-width:1180px) and (max-height:800px){
+  .ha .ha-br{display:inline}
+  .ha .ha-h1{font-size:clamp(34px,min(3.9vw,calc((var(--ha-h) - 200px) * .098)),74px);white-space:nowrap}
+}
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',function(){
@@ -912,7 +932,7 @@ document.addEventListener('DOMContentLoaded',function(){
   lock();addEventListener('resize',lock);
 })();
 </script>
-<script src="assets/convert.js?v=202612161631" defer></script>
+<script src="assets/convert.js?v=202612281445" defer></script>
 <script src="assets/console.js?v=202612041100" defer></script>
 
 <script>
