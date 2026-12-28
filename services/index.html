@@ -23,7 +23,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png"/>
 <link rel="preload" href="../fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v=202612161631"/>
+<link rel="stylesheet" href="../assets/site.css?v=202612281710"/>
+<link rel="stylesheet" href="/assets/easy.css?v=202612281710"/>
+<script src="/assets/easy.js?v=202612281710" defer></script>
 </head>
 <body>
 
@@ -52,21 +54,22 @@
   <div class="subnav-inner">
     <a href="../" class="snav-brand">Therapist Web Design</a>
     <div class="snav-links">
-      <a href="../work/">Work</a>
-      <a href="../services/">Services</a>
-      <a href="../pricing/">Pricing</a>
+      <a href="../work/">My work</a>
+      <div class="snav-drop"><a href="../services/">Services</a><button type="button" class="snav-more" aria-expanded="false" aria-controls="svcMenu" aria-label="Show services"></button><div class="snav-menu" id="svcMenu"><a href="/services/website-design/"><b>A new website</b><span>For a solo practice, $2,800</span></a><a href="/services/group-practice/"><b>A group practice website</b><span>A page for every clinician, $4,200</span></a><a href="/services/website-redesign/"><b>Redesign the site I have</b><span>See full before and afters</span></a><a href="/services/seo/"><b>Show up on Google</b><span>What gets set up, and why</span></a><a href="/services/blog-journal/"><b>Add a blog</b><span>Post articles yourself, $850</span></a><a href="/services/small-business/"><b>I&rsquo;m not a therapist</b><span>Websites for small businesses</span></a></div></div>
+      <a href="../pricing/">Prices</a>
       <a href="../about/">About</a>
-      <a href="../journal/">Journal</a>
+      <a href="../journal/">Blog</a>
     </div>
     <a href="../contact/" class="snav-cta">Contact &#8594;</a>
     <button class="ham" id="ham" aria-label="Menu" aria-controls="subnav" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
   <div class="mob-menu">
-    <a href="../work/">Work</a>
-    <a href="../services/">Services</a>
-    <a href="../pricing/">Pricing</a>
+    <a class="mob-call" href="tel:7204661013">Call Chad: (720) 466-1013</a>
+    <a href="../work/">My work</a>
+    <a href="../services/">Services</a><a class="mob-sub" href="/services/website-design/">A new website</a><a class="mob-sub" href="/services/group-practice/">A group practice website</a><a class="mob-sub" href="/services/website-redesign/">Redesign the site I have</a><a class="mob-sub" href="/services/seo/">Show up on Google</a><a class="mob-sub" href="/services/blog-journal/">Add a blog</a><a class="mob-sub" href="/services/small-business/">I&rsquo;m not a therapist</a>
+    <a href="../pricing/">Prices</a>
     <a href="../about/">About</a>
-    <a href="../journal/">Journal</a>
+    <a href="../journal/">Blog</a>
     <a href="../contact/" style="color:var(--forest)">Contact</a>
   </div>
 </nav>
@@ -77,8 +80,8 @@
   <div class="subhero-inner">
     <p class="crumbs"><a href="../">Home</a><span>/</span>Services</p>
     <p class="eyebrow">Services</p>
-    <h1>Two doors. Pick the one that matches your situation.</h1>
-    <p class="subhero-sub">Either you need a website, or you have one and it isn't doing its job. Everything I sell falls under one of those, and the price for each is on the <a href="../pricing/">sheet</a>.</p>
+    <h1>Do you need a website, or help with the one you have?</h1>
+    <p class="subhero-sub">Everything I do falls under one of those two. Pick yours below. Every price is on <a href="../pricing/">one page</a>.</p>
   </div>
 </section>
 
@@ -95,24 +98,24 @@
       </figure>
       <div class="door-head">
         <h2>You need a website.</h2>
-        <p>Starting from nothing, or from a site you're ready to leave behind. I build it from a blank file, write the first draft of every page with you, wire it for search, and hand you the keys: domain, hosting and code, all in your name.</p>
+        <p>Starting from nothing, or from a site you're ready to leave behind. We talk, I write the first draft of every page, and I build it so Google can find you. When it's done, everything is in your name.</p>
       </div>
       </div>
       <ol class="door-list">
         <li>
           <a href="website-design/"><strong>Solo practice website</strong><span>$2,800</span></a>
-          <p>Homepage, about, a page per specialty, FAQ, policies, contact. The base build, and most of what a solo practice ever needs.</p>
+          <p>Homepage, about, a page per specialty, FAQ, policies, contact. This is all most solo practices ever need.</p>
         </li>
         <li>
           <a href="group-practice/"><strong>Group practice website</strong><span>$4,200</span></a>
-          <p>The solo build plus a page for each clinician, their own schema, and a directory that routes people to the right one. Covers you and four more; bigger groups add a page per clinician.</p>
+          <p>Everything in the solo website, plus a page for each clinician and a team page that helps people pick the right one. Covers you and four more; bigger groups add a page per clinician.</p>
         </li>
         <li>
           <a href="blog-journal/"><strong>Blog, added to either</strong><span>+$850</span></a>
           <p>A login where you publish articles yourself. Only worth it if you'll actually write; I'll say so if I think you won't.</p>
         </li>
       </ol>
-      <p class="door-note">SEO is not a line item. Every build ships with structured data, a sitemap, llms.txt and per-page meta written for real searches. <a href="seo/">What that covers.</a> Google Business Profile setup is included too.</p>
+      <p class="door-note">Getting found on Google is included, not extra. So is setting up your Google Business Profile, the box with your hours and reviews. <a href="seo/">Here's what I set up.</a></p>
       <p class="door-note">HIPAA, briefly. The site itself holds no client records, so the contact form is the part that matters. On the first call you pick between a short form that asks people not to share clinical details, and one routed through a service that signs a Business Associate Agreement, like your EHR's own contact widget. <a href="../journal/is-your-therapy-website-contact-form-hipaa-compliant/">How to decide.</a></p>
       <p class="door-note">Not a therapist? The build is the same and so is the price. <a href="small-business/">Websites for small businesses are here</a>, or start at <a href="https://studionull.io/" target="_blank" rel="noopener">Studio Null</a>, the rest of the shop: websites for anyone, web applications, and the odd piece of hardware.</p>
     </div>
@@ -134,30 +137,30 @@
       <ol class="door-list">
         <li>
           <a href="../contact/#check"><strong>A look, first</strong><span>Free</span></a>
-          <p>Send the link. I check what Google and the AI engines actually see (title tags, schema, speed, whether the site is even indexed) and where your contact form sends what people type into it. You get a short, plain note on what's wrong and what it would cost to fix. No obligation, and nobody follows up unless you write back.</p>
+          <p>Send the link. I check whether you show up on Google and in ChatGPT, how fast your site loads on a phone, and where your contact form sends what people type into it. You get a short, plain note on what's wrong and what it would cost to fix. No obligation, and nobody follows up unless you write back.</p>
         </li>
         <li>
-          <a href="website-redesign/"><strong>Fixes, design and copy inside your platform</strong><span>$150 / hr, or a fixed quote</span></a>
-          <p>Faster pages, a cleaner layout, copy that sounds like you, SEO basics that were never set up. <a href="../work/#sanare">Sanare</a> started this way.</p>
+          <a href="website-redesign/"><strong>Fix or redesign the site you have</strong><span>$150 / hr, or a fixed quote</span></a>
+          <p>You keep Squarespace, Wix or WordPress and your same login. It looks better, loads faster and sounds like you. <a href="website-redesign/">See three before and afters.</a></p>
         </li>
         <li>
           <a href="seo/"><strong>Google Business Profile, for a site I didn't build</strong><span>from $200</span></a>
-          <p>Claimed, filled in properly, linked back correctly. The single most-skipped thing on a therapist's web presence.</p>
+          <p>The box with your hours, map and reviews when someone searches your name. I claim it, fill it in and connect it to your site.</p>
         </li>
         <li>
-          <a href="../contact/"><strong>Move it off the platform</strong><span>from $250 on top of a build</span></a>
-          <p>When you do decide to leave: redirects, sitemap, schema and your search history all carry over, so Google doesn't forget you exist for three months.</p>
+          <a href="../contact/"><strong>Leave Squarespace, Wix or WordPress</strong><span>from $250 on top of a build</span></a>
+          <p>For when you're ready to stop paying monthly. Your old links keep working and Google is told where you moved.</p>
         </li>
       </ol>
-      <p class="door-note">Already know it's a rebuild? That's door one. The migration line above is the only thing you'd add.</p>
+      <p class="door-note">Already know you want a brand new site? Then you need a website, the first list on this page, plus the move above.</p>
     </div>
   </div>
 </section>
 
 <section class="cta-strip">
   <div class="cta-strip-inner">
-    <h2>Not sure which door?</h2>
-    <p>Book the free call and we'll work it out in half an hour. Or send the link to whatever you have now, even if it's just a Psychology Today profile, and I'll tell you which door, and why.</p>
+    <h2>Not sure which one you need?</h2>
+    <p>Book the free call and we'll work it out in half an hour. Or send the link to whatever you have now, even if it's just a Psychology Today profile, and I'll tell you what I'd do, and why.</p>
     <a href="https://calendly.com/chad-m-moravec/intro-call" class="btn" target="_blank" rel="noopener"><span>Book a free call</span></a>
     <a href="../contact/#check" class="btn"><span>Send me your site</span></a>
   </div>
@@ -179,11 +182,11 @@
     <div>
       <p class="ft-col-lbl">Pages</p>
       <ul class="ft-nav">
-        <li><a href="../work/">Work</a></li>
+        <li><a href="../work/">My work</a></li>
         <li><a href="../services/">Services</a></li>
-        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../pricing/">Prices</a></li>
         <li><a href="../about/">About</a></li>
-        <li><a href="../journal/">Journal</a></li>
+        <li><a href="../journal/">Blog</a></li>
         <li><a href="../contact/">Contact</a></li>
       </ul>
     </div>
@@ -223,7 +226,7 @@
 }
 </script>
 
-<script src="../assets/site.js?v=202612161631" defer></script>
-<script src="../assets/convert.js?v=202612281445" defer></script>
+<script src="../assets/site.js?v=202612281710" defer></script>
+<script src="../assets/convert.js?v=202612281710" defer></script>
 </body>
 </html>

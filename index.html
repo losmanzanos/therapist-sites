@@ -45,7 +45,8 @@
 <link rel="preload" href="fonts/jost-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="assets/site.css?v=202612161631"/>
+<link rel="stylesheet" href="assets/site.css?v=202612281710"/>
+<link rel="stylesheet" href="assets/services.css?v=202612281710"/>
 <style id="ha-css">
 :root{--ha-top:199px}
 :root{--ha-h:100svh}
@@ -251,6 +252,8 @@ document.addEventListener('DOMContentLoaded',function(){
   if(ch&&lcd){var sync=function(){var t=(lcd.textContent||'').trim();if(t)ch.textContent=t.replace(/^CH/i,'Ch');};new MutationObserver(sync).observe(lcd,{childList:true,characterData:true,subtree:true});sync();}
 });
 </script>
+<link rel="stylesheet" href="/assets/easy.css?v=202612281710"/>
+<script src="/assets/easy.js?v=202612281710" defer></script>
 </head>
 <body>
 
@@ -282,11 +285,11 @@ document.addEventListener('DOMContentLoaded',function(){
   <div class="subnav-inner">
     <a href="./" class="snav-brand">Therapist Web Design</a>
     <div class="snav-links">
-      <a href="work/">Work</a>
-      <a href="services/">Services</a>
-      <a href="pricing/">Pricing</a>
+      <a href="work/">My work</a>
+      <div class="snav-drop"><a href="services/">Services</a><button type="button" class="snav-more" aria-expanded="false" aria-controls="svcMenu" aria-label="Show services"></button><div class="snav-menu" id="svcMenu"><a href="/services/website-design/"><b>A new website</b><span>For a solo practice, $2,800</span></a><a href="/services/group-practice/"><b>A group practice website</b><span>A page for every clinician, $4,200</span></a><a href="/services/website-redesign/"><b>Redesign the site I have</b><span>See full before and afters</span></a><a href="/services/seo/"><b>Show up on Google</b><span>What gets set up, and why</span></a><a href="/services/blog-journal/"><b>Add a blog</b><span>Post articles yourself, $850</span></a><a href="/services/small-business/"><b>I&rsquo;m not a therapist</b><span>Websites for small businesses</span></a></div></div>
+      <a href="pricing/">Prices</a>
       <a href="about/">About</a>
-      <a href="journal/">Journal</a>
+      <a href="journal/">Blog</a>
     </div>
     <a href="contact/" class="snav-cta">Contact &#8594;</a>
     <button class="ham" id="ham" aria-label="Menu" aria-controls="subnav" aria-expanded="false">
@@ -294,11 +297,12 @@ document.addEventListener('DOMContentLoaded',function(){
     </button>
   </div>
   <div class="mob-menu">
-    <a href="work/">Work</a>
-    <a href="services/">Services</a>
-    <a href="pricing/">Pricing</a>
+    <a class="mob-call" href="tel:7204661013">Call Chad: (720) 466-1013</a>
+    <a href="work/">My work</a>
+    <a href="services/">Services</a><a class="mob-sub" href="/services/website-design/">A new website</a><a class="mob-sub" href="/services/group-practice/">A group practice website</a><a class="mob-sub" href="/services/website-redesign/">Redesign the site I have</a><a class="mob-sub" href="/services/seo/">Show up on Google</a><a class="mob-sub" href="/services/blog-journal/">Add a blog</a><a class="mob-sub" href="/services/small-business/">I&rsquo;m not a therapist</a>
+    <a href="pricing/">Prices</a>
     <a href="about/">About</a>
-    <a href="journal/">Journal</a>
+    <a href="journal/">Blog</a>
     <a href="contact/" style="color:var(--forest)">Contact</a>
   </div>
 </nav>
@@ -348,8 +352,8 @@ document.addEventListener('DOMContentLoaded',function(){
           <li><button type="button" class="ch" aria-pressed="false" data-src="https://lovettcounselingandconsulting.com/" data-url="https://lovettcounselingandconsulting.com/" data-still="images/tv/lovett.webp" data-blurb="A trauma-informed counselor whose site reads the way her sessions feel."><span class="ch-n">05</span><span class="ch-name">Lovett Counseling &amp; Consulting</span><span class="ch-meta">Solo practice · Denver</span></button></li>
           <li><button type="button" class="ch" aria-pressed="false" data-src="https://www.sanare-colorado.com/" data-url="https://www.sanare-colorado.com/" data-still="images/tv/sanare.webp" data-blurb="Stayed on Squarespace. Got new type, new color and 21 rewritten service pages."><span class="ch-n">06</span><span class="ch-name">Sanare Psychosocial Rehab</span><span class="ch-meta">Squarespace redesign · Denver</span></button></li>
           <li><button type="button" class="ch" aria-pressed="false" data-src="work/preview/apex/" data-url="https://apex-mhc.com/" data-still="images/tv/apex.webp" data-blurb="Logo, type and site from scratch. The contour lines are real Colorado elevation data."><span class="ch-n">07</span><span class="ch-name">Apex Mental Health Counseling</span><span class="ch-meta">Brand &amp; website · Colorado</span></button></li>
-          <li><button type="button" class="ch" aria-pressed="false" data-src="https://goldenhourwellnesscolorado.com/" data-url="https://goldenhourwellnesscolorado.com/" data-still="images/tv/goldenhour.webp" data-blurb="Off Squarespace, with a blog and self-edit access for group dates that keep changing."><span class="ch-n">08</span><span class="ch-name">Golden Hour Wellness</span><span class="ch-meta">Group practice · Colorado</span></button></li>
-          <li><button type="button" class="ch" aria-pressed="false" data-src="https://rootedresonancetherapy.com/" data-url="https://rootedresonancetherapy.com/" data-still="images/tv/rooted.webp" data-blurb="New name, new domain, and 301 redirects so Google kept up."><span class="ch-n">09</span><span class="ch-name">Rooted Resonance Therapy</span><span class="ch-meta">Full rebrand · Colorado</span></button></li>
+          <li><button type="button" class="ch" aria-pressed="false" data-src="https://goldenhourwellnesscolorado.com/" data-url="https://goldenhourwellnesscolorado.com/" data-still="images/tv/goldenhour.webp" data-blurb="Off Squarespace, with a blog and a login so they can change group dates themselves."><span class="ch-n">08</span><span class="ch-name">Golden Hour Wellness</span><span class="ch-meta">Group practice · Colorado</span></button></li>
+          <li><button type="button" class="ch" aria-pressed="false" data-src="https://rootedresonancetherapy.com/" data-url="https://rootedresonancetherapy.com/" data-still="images/tv/rooted.webp" data-blurb="New name and new web address, and Google kept up."><span class="ch-n">09</span><span class="ch-name">Rooted Resonance Therapy</span><span class="ch-meta">Full rebrand · Colorado</span></button></li>
           <li><button type="button" class="ch" aria-pressed="false" data-src="https://safersoundsclub.com/" data-url="https://safersoundsclub.com/" data-still="images/tv/safersounds.webp" data-blurb="Misophonia education with a quiz, a workshop and an identity all its own."><span class="ch-n">10</span><span class="ch-name">The Safer Sounds Club</span><span class="ch-meta">Specialty brand · Online</span></button></li>
           <li><button type="button" class="ch" aria-pressed="false" data-src="https://workwithbrunson.com/" data-url="https://workwithbrunson.com/" data-still="images/tv/brunson.webp" data-blurb="Owner's rep and project management for multifamily property. Zero clinical language required."><span class="ch-n">11</span><span class="ch-name">BrunsonWorks</span><span class="ch-meta">Not therapy · Denver</span></button></li>
           <li><button type="button" class="ch" aria-pressed="false" data-src="https://logdogtimberworks.com/" data-url="https://logdogtimberworks.com/" data-still="images/tv/logdog.webp" data-blurb="Hand-cut timber frame pergolas, and a service-area page covering sixteen towns."><span class="ch-n">12</span><span class="ch-name">Log Dog Timberworks</span><span class="ch-meta">Not therapy · Denver metro</span></button></li>
@@ -359,8 +363,8 @@ document.addEventListener('DOMContentLoaded',function(){
     <div class="ha-copy">
       <p class="ha-kick">Custom websites for therapists</p>
       <h1 class="hero-h1 ha-h1">A website that keeps <br class="ha-br">your caseload full.</h1>
-      <p class="ha-sub ha-sub-d">Therapist Web Design is a Denver studio that builds custom, hand-coded websites for therapists in private practice. Each one is built to get found and turn a search into a first appointment. You own every line of it. Nothing monthly.</p>
-      <p class="ha-sub ha-sub-m">Hand-coded sites for therapists in private practice. You own every line. Nothing monthly.</p>
+      <p class="ha-sub ha-sub-d">I&rsquo;m Chad. I build websites for therapists in private practice, so people searching for help can find you and book. I write it, I build it, and you own it. No monthly fees.</p>
+      <p class="ha-sub ha-sub-m">I write it, I build it, and you own it. No monthly fees.</p>
       <form class="ha-look" action="contact/" method="get" data-look="hero">
         <label for="haSite">Already have a site? I&rsquo;ll check it for free.</label>
         <div class="ha-look-row"><input id="haSite" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="yourpractice.com" required><button type="submit">Check my site</button></div>
@@ -368,6 +372,28 @@ document.addEventListener('DOMContentLoaded',function(){
       <p class="ha-alt">Starting from scratch? <a href="https://calendly.com/chad-m-moravec/intro-call" target="_blank" rel="noopener">Book a free call</a></p>
       <div class="hero-proof" role="group" aria-label="Recent builds"><span class="hp-k">Recent builds</span><div class="hp-crawl"><div class="hp-track"><span class="hp-set"><a href="#work" data-ch="02"><b>Ch 02</b>Full Bloom Counseling<em class="hp-r">+82% clicks from Google</em></a><i aria-hidden="true">&middot;</i><a href="#work" data-ch="03"><b>Ch 03</b>The Root and Stem<em class="hp-r">waitlist open before launch</em></a><i aria-hidden="true">&middot;</i><a href="#work" data-ch="04"><b>Ch 04</b>Belong Consulting<em class="hp-r">images cut from 4.7 to 0.8 MB</em></a><i aria-hidden="true">&middot;</i><a href="#work" data-ch="05"><b>Ch 05</b>Lovett Counseling</a><i aria-hidden="true">&middot;</i><a href="#work" data-ch="11"><b>Ch 11</b>BrunsonWorks</a><i aria-hidden="true">&middot;</i><a href="contact/" class="hp-you"><b>Ch 13</b>Your practice here &rarr;</a><i aria-hidden="true">&middot;</i></span></div></div></div>
     </div>
+  </div>
+</section>
+
+<!-- what do you need: the four things people come for, in plain words -->
+<section class="need" id="need" aria-labelledby="need-h">
+  <div class="wrap">
+    <h2 id="need-h">What do you need?</h2>
+    <ul class="need-list">
+      <li><a href="services/website-design/"><b>I need a website.</b><span>From $2,800, one time. We talk, and I write it for you.</span></a></li>
+      <li><a href="services/website-redesign/"><b>I have one, and it needs help.</b><span>I can fix it where it is. See full before and afters.</span></a></li>
+      <li><a href="services/seo/"><b>Clients can&rsquo;t find me on Google.</b><span>What I set up, and why it works.</span></a></li>
+      <li><a href="pricing/"><b>I just want the prices.</b><span>They&rsquo;re all on one page.</span></a></li>
+    </ul>
+    <p class="need-talk">Rather ask a person? Call or text me at <a href="tel:7204661013">(720) 466-1013</a>, or <a href="https://calendly.com/chad-m-moravec/intro-call" target="_blank" rel="noopener">pick a time for a free call</a>.</p>
+  </div>
+</section>
+
+<!-- before and after -->
+<section class="sv ba-home" id="before-after" aria-labelledby="ba-h">
+  <div class="wrap">
+    <div class="sv-split" style="margin-bottom:34px"><h2 id="ba-h">Not ready to start over? You don&rsquo;t have to.</h2><div class="sv-prose"><p>I also redesign the site you already have, inside Squarespace, Wix or WordPress. This is Kristina&rsquo;s homepage, old and new. It&rsquo;s still Squarespace, and she still logs in the same way.</p><p><a href="services/website-redesign/">See two more before and afters</a></p></div></div>
+    <div class="sbs" data-sbs><div class="sbs-pick" role="group" aria-label="Which version to show"><button type="button" data-show="before" aria-pressed="false">Before</button><button type="button" data-show="after" aria-pressed="true">After</button></div><div class="sbs-row"><div class="sbs-pane" data-side="before"><p class="sbs-tag">Before</p><div class="sbs-win" tabindex="0" role="group" aria-label="Before: the full Journey with Kristina homepage. Scroll to see all of it."><img src="/images/redesign/kristina-before-full-1080.webp" srcset="/images/redesign/kristina-before-full-720.webp 720w, /images/redesign/kristina-before-full-1080.webp 1080w" sizes="(max-width:700px) 92vw, 46vw" width="1080" height="5974" alt="The full Journey with Kristina homepage before the redesign" loading="lazy" decoding="async"/></div></div><div class="sbs-pane" data-side="after"><p class="sbs-tag">After</p><div class="sbs-win" tabindex="0" role="group" aria-label="After: the full Journey with Kristina homepage. Scroll to see all of it."><img src="/images/redesign/kristina-after-full-1080.webp" srcset="/images/redesign/kristina-after-full-720.webp 720w, /images/redesign/kristina-after-full-1080.webp 1080w" sizes="(max-width:700px) 92vw, 46vw" width="1080" height="7153" alt="The full Journey with Kristina homepage after the redesign" loading="lazy" decoding="async"/></div></div></div><div class="sbs-foot"><button type="button" class="sbs-play">Scroll it for me</button><p><span class="sbs-wide">Or scroll inside either picture. They move together.</span><span class="sbs-small">Or scroll the picture with your finger. Tap Before and After to switch.</span></p></div></div>
   </div>
 </section>
 
@@ -384,7 +410,7 @@ document.addEventListener('DOMContentLoaded',function(){
       <p class="tv-note">Every one is a real client site, running right now. Flip through them on the set up top, or open any of them here. It&rsquo;s tonight&rsquo;s lineup, not the whole archive: <a href="contact/#note">ask</a> and I&rsquo;ll show you more.</p>
     </div>
 
-    <div class="ha-lineup" data-r><ol class="ln"><li class="ln-row"><span class="ln-n">02</span><div class="ln-b"><h3>Full Bloom Counseling Group</h3><p class="ln-meta">Group practice · Denver</p><p class="ln-blurb">Seven clinicians, one site that routes each client to the right one.</p><a class="ln-go" aria-label="Visit Full Bloom Counseling Group (opens in a new tab)" href="https://fullbloomcounseling.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">03</span><div class="ln-b"><h3>The Root and Stem</h3><p class="ln-meta">Brand launch · Denver</p><p class="ln-blurb">Trainings and retreats for therapists. It opened as one lit greenhouse and a waitlist, two months before the full site.</p><a class="ln-go" aria-label="Visit The Root and Stem (opens in a new tab)" href="https://therootandstem.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">04</span><div class="ln-b"><h3>Belong Consulting</h3><p class="ln-meta">Shopify redesign · Denver</p><p class="ln-blurb">A custom Shopify theme, 47 restyled product photos, and a moon that shows tonight's real phase.</p><a class="ln-go" aria-label="Visit Belong Consulting (opens in a new tab)" href="https://belongconsultingco.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">05</span><div class="ln-b"><h3>Lovett Counseling &amp; Consulting</h3><p class="ln-meta">Solo practice · Denver</p><p class="ln-blurb">A trauma-informed counselor whose site reads the way her sessions feel.</p><a class="ln-go" aria-label="Visit Lovett Counseling &amp; Consulting (opens in a new tab)" href="https://lovettcounselingandconsulting.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">06</span><div class="ln-b"><h3>Sanare Psychosocial Rehab</h3><p class="ln-meta">Squarespace redesign · Denver</p><p class="ln-blurb">Stayed on Squarespace. Got new type, new color and 21 rewritten service pages.</p><a class="ln-go" aria-label="Visit Sanare Psychosocial Rehab (opens in a new tab)" href="https://www.sanare-colorado.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">07</span><div class="ln-b"><h3>Apex Mental Health Counseling</h3><p class="ln-meta">Brand &amp; website · Colorado</p><p class="ln-blurb">Logo, type and site from scratch. The contour lines are real Colorado elevation data.</p><a class="ln-go" aria-label="Visit Apex Mental Health Counseling (opens in a new tab)" href="https://apex-mhc.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">08</span><div class="ln-b"><h3>Golden Hour Wellness</h3><p class="ln-meta">Group practice · Colorado</p><p class="ln-blurb">Off Squarespace, with a blog and self-edit access for group dates that keep changing.</p><a class="ln-go" aria-label="Visit Golden Hour Wellness (opens in a new tab)" href="https://goldenhourwellnesscolorado.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">09</span><div class="ln-b"><h3>Rooted Resonance Therapy</h3><p class="ln-meta">Full rebrand · Colorado</p><p class="ln-blurb">New name, new domain, and 301 redirects so Google kept up.</p><a class="ln-go" aria-label="Visit Rooted Resonance Therapy (opens in a new tab)" href="https://rootedresonancetherapy.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">10</span><div class="ln-b"><h3>The Safer Sounds Club</h3><p class="ln-meta">Specialty brand · Online</p><p class="ln-blurb">Misophonia education with a quiz, a workshop and an identity all its own.</p><a class="ln-go" aria-label="Visit The Safer Sounds Club (opens in a new tab)" href="https://safersoundsclub.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">11</span><div class="ln-b"><h3>BrunsonWorks</h3><p class="ln-meta">Not therapy · Denver</p><p class="ln-blurb">Owner's rep and project management for multifamily property. Zero clinical language required.</p><a class="ln-go" aria-label="Visit BrunsonWorks (opens in a new tab)" href="https://workwithbrunson.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">12</span><div class="ln-b"><h3>Log Dog Timberworks</h3><p class="ln-meta">Not therapy · Denver metro</p><p class="ln-blurb">Hand-cut timber frame pergolas, and a service-area page covering sixteen towns.</p><a class="ln-go" aria-label="Visit Log Dog Timberworks (opens in a new tab)" href="https://logdogtimberworks.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li></ol><a class="cs-link guide-more" href="work/">Read the full case studies</a></div>
+    <div class="ha-lineup" data-r><ol class="ln"><li class="ln-row"><span class="ln-n">02</span><div class="ln-b"><h3>Full Bloom Counseling Group</h3><p class="ln-meta">Group practice · Denver</p><p class="ln-blurb">Seven clinicians, one site that routes each client to the right one.</p><a class="ln-go" aria-label="Visit Full Bloom Counseling Group (opens in a new tab)" href="https://fullbloomcounseling.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">03</span><div class="ln-b"><h3>The Root and Stem</h3><p class="ln-meta">Brand launch · Denver</p><p class="ln-blurb">Trainings and retreats for therapists. It opened as one lit greenhouse and a waitlist, two months before the full site.</p><a class="ln-go" aria-label="Visit The Root and Stem (opens in a new tab)" href="https://therootandstem.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">04</span><div class="ln-b"><h3>Belong Consulting</h3><p class="ln-meta">Shopify redesign · Denver</p><p class="ln-blurb">A custom Shopify theme, 47 restyled product photos, and a moon that shows tonight's real phase.</p><a class="ln-go" aria-label="Visit Belong Consulting (opens in a new tab)" href="https://belongconsultingco.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">05</span><div class="ln-b"><h3>Lovett Counseling &amp; Consulting</h3><p class="ln-meta">Solo practice · Denver</p><p class="ln-blurb">A trauma-informed counselor whose site reads the way her sessions feel.</p><a class="ln-go" aria-label="Visit Lovett Counseling &amp; Consulting (opens in a new tab)" href="https://lovettcounselingandconsulting.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">06</span><div class="ln-b"><h3>Sanare Psychosocial Rehab</h3><p class="ln-meta">Squarespace redesign · Denver</p><p class="ln-blurb">Stayed on Squarespace. Got new type, new color and 21 rewritten service pages.</p><a class="ln-go" aria-label="Visit Sanare Psychosocial Rehab (opens in a new tab)" href="https://www.sanare-colorado.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">07</span><div class="ln-b"><h3>Apex Mental Health Counseling</h3><p class="ln-meta">Brand &amp; website · Colorado</p><p class="ln-blurb">Logo, type and site from scratch. The contour lines are real Colorado elevation data.</p><a class="ln-go" aria-label="Visit Apex Mental Health Counseling (opens in a new tab)" href="https://apex-mhc.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">08</span><div class="ln-b"><h3>Golden Hour Wellness</h3><p class="ln-meta">Group practice · Colorado</p><p class="ln-blurb">Off Squarespace, with a blog and a login so they can change group dates themselves.</p><a class="ln-go" aria-label="Visit Golden Hour Wellness (opens in a new tab)" href="https://goldenhourwellnesscolorado.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">09</span><div class="ln-b"><h3>Rooted Resonance Therapy</h3><p class="ln-meta">Full rebrand · Colorado</p><p class="ln-blurb">New name and new web address, and Google kept up.</p><a class="ln-go" aria-label="Visit Rooted Resonance Therapy (opens in a new tab)" href="https://rootedresonancetherapy.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">10</span><div class="ln-b"><h3>The Safer Sounds Club</h3><p class="ln-meta">Specialty brand · Online</p><p class="ln-blurb">Misophonia education with a quiz, a workshop and an identity all its own.</p><a class="ln-go" aria-label="Visit The Safer Sounds Club (opens in a new tab)" href="https://safersoundsclub.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">11</span><div class="ln-b"><h3>BrunsonWorks</h3><p class="ln-meta">Not therapy · Denver</p><p class="ln-blurb">Owner's rep and project management for multifamily property. Zero clinical language required.</p><a class="ln-go" aria-label="Visit BrunsonWorks (opens in a new tab)" href="https://workwithbrunson.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li><li class="ln-row"><span class="ln-n">12</span><div class="ln-b"><h3>Log Dog Timberworks</h3><p class="ln-meta">Not therapy · Denver metro</p><p class="ln-blurb">Hand-cut timber frame pergolas, and a service-area page covering sixteen towns.</p><a class="ln-go" aria-label="Visit Log Dog Timberworks (opens in a new tab)" href="https://logdogtimberworks.com/" target="_blank" rel="noopener noreferrer">Visit the live site<span class="sr-only"> (opens in a new tab)</span></a></div></li></ol><a class="cs-link guide-more" href="work/">Read the full case studies</a></div>
   </div>
 </section>
 
@@ -394,7 +420,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <section class="mail" id="reviews" aria-labelledby="mail-h">
   <div class="mail-inner">
     <div class="mail-head" data-r>
-      <p class="eyebrow">Viewer mail</p>
+      <p class="eyebrow">Reviews</p>
       <h2 id="mail-h">Every review on Google so far is five stars.</h2>
       <p>Copied straight from <a href="https://g.page/r/CeDcbTy7Xp7oEBM" target="_blank" rel="noopener noreferrer">the Google profile</a>, trimmed for length and nothing else.</p>
     </div>
@@ -447,7 +473,7 @@ document.addEventListener('DOMContentLoaded',function(){
           <dl class="tk-meta"><div><dt>No.</dt><dd>TWD-LOOK</dd></div><div><dt>Labor</dt><dd>About 20 min</dd></div><div><dt>Parts</dt><dd>None</dd></div></dl>
         </div>
         <ul class="look-list tk-list">
-          <li><i class="tk-box" aria-hidden="true"></i><div><strong>Is it indexed at all?</strong>Whether Google has your pages, and which ones, which is where a surprising number of therapist sites fail.</div></li>
+          <li><i class="tk-box" aria-hidden="true"></i><div><strong>Is it on Google at all?</strong>Whether Google has your pages, and which ones, which is where a surprising number of therapist sites fail.</div></li>
           <li><i class="tk-box" aria-hidden="true"></i><div><strong>What searchers see first</strong>Your title and description as they read in results, next to Psychology Today&rsquo;s, and what the AI answers say about you.</div></li>
           <li><i class="tk-box" aria-hidden="true"></i><div><strong>Speed on a phone</strong>Real load time on a mid-range phone on cellular, since that&rsquo;s where clients look you up.</div></li>
           <li><i class="tk-box" aria-hidden="true"></i><div><strong>Where the form goes</strong>What your contact form does with a message once someone hits send, and whether that&rsquo;s a HIPAA problem.</div></li>
@@ -611,11 +637,11 @@ document.addEventListener('DOMContentLoaded',function(){
     <div>
       <p class="ft-col-lbl">Pages</p>
       <ul class="ft-nav">
-        <li><a href="work/">Work</a></li>
+        <li><a href="work/">My work</a></li>
         <li><a href="services/">Services</a></li>
-        <li><a href="pricing/">Pricing</a></li>
+        <li><a href="pricing/">Prices</a></li>
         <li><a href="about/">About</a></li>
-        <li><a href="journal/">Journal</a></li>
+        <li><a href="journal/">Blog</a></li>
         <li><a href="contact/">Contact</a></li>
       </ul>
     </div>
@@ -932,7 +958,7 @@ document.addEventListener('DOMContentLoaded',function(){
   lock();addEventListener('resize',lock);
 })();
 </script>
-<script src="assets/convert.js?v=202612281445" defer></script>
+<script src="assets/convert.js?v=202612281710" defer></script>
 <script src="assets/console.js?v=202612041100" defer></script>
 
 <script>
