@@ -1,0 +1,5 @@
+:HL["/work/preview/ccw/_next/static/chunks/2knx0ditikdwx.css","style"]
+:HL["/work/preview/ccw/photos/marko-mihailovic.webp","image",{"imageSrcSet":"/work/preview/ccw/photos/marko-mihailovic-960.webp 960w, /work/preview/ccw/photos/marko-mihailovic.webp 1920w","imageSizes":"(max-width: 899px) 100vw, 82vw"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"our-founder","h":64,"c":"$Q2"}]]
+0:{"b":"WTPdH4ccmKacDyjzhZBWg","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

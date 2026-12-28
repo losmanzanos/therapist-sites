@@ -1,0 +1,25 @@
+2:"$Sreact.fragment"
+3:"/work/preview/ccw/_next/static/chunks/198fr2murt7an.js"
+4:I[73442,["$3"],"default"]
+5:I[15539,["$3"],"default"]
+a:I[76995,["$3"],""]
+b:I[29967,["$3"],"OutletBoundary"]
+c:"$Sreact.suspense"
+f:"ViewportBoundary"
+10:I[29967,["$3"],"$f"]
+11:"MetadataBoundary"
+12:I[29967,["$3"],"$11"]
+13:I[33517,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","section",null,{"className":"section-y bg-surface-tint","children":["$","div",null,{"className":"content-width mx-auto w-full px-6 md:px-10 ","children":["$","div",null,{"className":"max-w-2xl space-y-5","children":[["$","h1",null,{"className":"font-semibold","children":"We can’t find that page"}],["$","p",null,{"children":"The address may have changed, or the link may have a typo. These should get you back on track."}],["$","div",null,{"className":"flex flex-wrap gap-3 pt-2","children":[["$","$La",null,{"href":"/","className":"inline-flex min-h-11 items-center justify-center rounded-[var(--radius-button)] px-5 py-3 text-sm font-semibold border border-brand bg-brand text-white hover:bg-brand-strong","style":{"color":"#ffffff"},"children":"Go to the homepage"}],["$","$La",null,{"href":"/focus-areas","className":"inline-flex min-h-11 items-center justify-center rounded-[var(--radius-button)] px-5 py-3 text-sm font-semibold border border-brand bg-transparent text-brand hover:bg-surface-muted","style":{"color":"var(--brand)"},"children":"See therapy services"}]]}]]}]}]}],null,["$","$Lb",null,{"children":["$","$c",null,{"name":"Next.MetadataOutlet","children":"$@d"}]}]]}],"p":"$@e","v":null,"s":"$8"}}]]
+1:[["children",{"s":"/_not-found","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L10",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#302a8d"}]]}],["$","$L12",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$c",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Page not found | Chicago Center for Wellbeing"}],["$","meta","1",{"name":"description","content":"Evidence-based therapy for adults in Chicago and by telehealth across Illinois: anxiety, stress and burnout, adult ADHD, mood, and emotional regulation."}],["$","meta","2",{"name":"robots","content":"noindex"}],["$","meta","3",{"name":"format-detection","content":"telephone=no"}],["$","link","4",{"rel":"icon","href":"/work/preview/ccw/favicon.ico?favicon.3va2x23g4cz0d.ico","sizes":"48x48","type":"image/x-icon"}],["$","link","5",{"rel":"icon","href":"/work/preview/ccw/icon.svg?icon.1_orj95gp3oux.svg","sizes":"any","type":"image/svg+xml"}],["$","link","6",{"rel":"apple-touch-icon","href":"/work/preview/ccw/apple-icon.png?apple-icon.0kg23nj68fr8q.png","sizes":"180x180","type":"image/png"}],["$","$L13","7",{}]]}]}],null]}],null]}],"p":"$@14","v":null,"s":"$8"}},"u":"$@15","b":"WTPdH4ccmKacDyjzhZBWg"}
+d:null
+15:true
+8:300
+8:C
+6:"$undefined"
+14:"$undefined"
+e:"$undefined"
