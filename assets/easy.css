@@ -9,7 +9,7 @@ html .hdr-left,html .hdr-right{font-size:15.5px;letter-spacing:.02em;text-transf
 .snav-more::before{content:"";display:block;width:7px;height:7px;border-right:1.7px solid;border-bottom:1.7px solid;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
 .snav-drop.is-open .snav-more::before{transform:translateY(2px) rotate(225deg)}
 .snav-more:focus-visible{outline:2px solid var(--forest,#2f4a37);outline-offset:1px}
-.snav-menu{position:absolute;top:calc(100% + 16px);left:-24px;width:580px;display:grid;grid-template-columns:1fr 1fr;gap:0 30px;padding:12px 24px;background:#fffdf8;border:1px solid var(--ink,#2c2d36);box-shadow:0 14px 34px rgba(44,45,54,.16);visibility:hidden;opacity:0;transition:opacity .15s,visibility 0s .15s;z-index:60}
+.snav-menu{position:absolute;top:calc(100% + 16px);left:-24px;width:580px;display:grid;grid-template-columns:1fr 1fr;gap:0 30px;padding:12px 24px;background:#fffdf8;border:1px solid var(--ink,#2c2d36);box-shadow:0 14px 34px rgba(44,45,54,.16);visibility:hidden;opacity:0;z-index:60}
 .snav-menu::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}
 .snav-drop.is-open .snav-menu{visibility:visible;opacity:1;transition:opacity .15s}
 html .snav-links .snav-menu a{display:block;padding:14px 0;border-bottom:1px solid var(--border,#d9d0c0);white-space:normal}
