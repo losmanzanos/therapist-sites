@@ -434,6 +434,9 @@ footer .crisis{flex-basis:100%;font-size:12.5px}
 .masthead .contact{background:transparent;padding-top:clamp(40px,6vw,90px)}
 .office{margin:0;max-width:520px}
 .office img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.office--pair{max-width:none}
+.office--pair source{display:none}
+.office--pair div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.2vw,18px)}
 .office figcaption{font-size:13.5px;color:var(--walnut-2);margin-top:10px}
 
 /* related links on service pages */
