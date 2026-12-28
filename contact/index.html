@@ -191,6 +191,19 @@ Loading calendar...</pre></div>
         </div>
         <div class="frow" id="siteRow"><label for="site">Your current site, if you have one</label><input id="site" name="Current site" type="text" inputmode="url" autocomplete="url" autocapitalize="off" autocorrect="off" placeholder="yourpractice.com" spellcheck="false"></div>
         <div class="frow"><label for="msg">Tell me about your practice</label><textarea id="msg" name="Message" placeholder="What kind of practice, who you want to reach, and what you love or hate about your current setup. If you pasted a link above, tell me what bugs you about it. For a free look, a sentence is plenty."></textarea></div>
+        <div class="frow"><label for="src">How did you find me? (optional)</label>
+          <select id="src" name="Found me through">
+            <option value="">Pick one</option>
+            <option>Google</option>
+            <option>ChatGPT or another AI</option>
+            <option>Another therapist</option>
+            <option>A Facebook group or listserv</option>
+            <option>The credit on a site you built</option>
+            <option>Instagram</option>
+            <option>Somewhere else</option>
+          </select>
+        </div>
+        <div style="position:absolute;left:-9999px" aria-hidden="true"><label for="gotcha">Leave this empty</label><input id="gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
         <button class="fsub fsub-power" type="submit"><i aria-hidden="true"></i><span class="fsub-l">Send my message</span></button>
         <p class="ferr" id="ferr" role="alert" hidden>That didn&rsquo;t go through. Try once more, or call or text <a href="tel:7204661013">(720) 466-1013</a>.</p>
         <p class="fnote">I'll respond within one business day, and your email goes on no list.</p>
@@ -311,7 +324,7 @@ if(form){
     else if(location.hash==='#note'){setTimeout(function(){document.getElementById('note').scrollIntoView({behavior:'smooth',block:'start'});},60);}
   }
   /* arriving from the homepage card: the link is already filled in */
-  try{var q=new URLSearchParams(location.search).get('site');if(q&&siteIn){q=q.trim();if(!/^https?:\/\//i.test(q))q='https://'+q;siteIn.value=q;if(proj){proj.value='Free look at my current site';syncCheck();}setTimeout(function(){var n=form.querySelector('input[name="Name"]');if(n)n.focus({preventScroll:true});},120);}}catch(x){}
+  try{var q=new URLSearchParams(location.search).get('site');if(q&&siteIn){q=q.trim();if(!/^https?:\/\//i.test(q))q='https://'+q;siteIn.value=q;if(proj){proj.value='Free look at my current site';syncCheck();}var card=form.closest('.fcard')||form,land=function(){window.scrollTo(0,card.getBoundingClientRect().top+window.scrollY-90);};setTimeout(function(){land();var n=form.querySelector('input[name="Name"]');if(n)n.focus({preventScroll:true});},120);window.addEventListener('load',function(){if(form.contains(document.activeElement)&&!form.querySelector('#nm').value)land();});}}catch(x){}
   fromHash();window.addEventListener('hashchange',fromHash);
 }
 /* ── The loading screen: an old modem dials in while Calendly loads behind it ── */

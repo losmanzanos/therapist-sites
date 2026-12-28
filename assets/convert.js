@@ -65,6 +65,10 @@
     else if (/^mailto:/.test(href)) track("email_click", { placement: where, page: location.pathname });
     else if (/\/pricing\/?/.test(href) && !/pricing/.test(location.pathname)) track("view_pricing", { placement: where, page: location.pathname });
   }, true);
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest && e.target.closest("form[data-look]");
+    if (f) track("free_look_start", { placement: f.getAttribute("data-look"), page: location.pathname });
+  }, true);
   document.addEventListener("twd:formsent", function (e) {
     track("form_submit", { project: (e.detail && e.detail.project) || "", page: location.pathname });
   });
