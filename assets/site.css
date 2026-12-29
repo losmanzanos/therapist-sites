@@ -2577,3 +2577,9 @@ footer{background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
   .snav-cta{display:none}
   .subnav-inner{padding:10px var(--gut);gap:18px}
 }
+
+/* Phones get the smaller copies of the big paper backgrounds */
+@media (max-width:750px){
+  .subhero{background-image:url('../images/bg-floral.jpg');background-image:image-set(url('../images/bg-floral-900.webp') type('image/webp'),url('../images/bg-floral.jpg') type('image/jpeg'))}
+  .quote::after{background-image:url('../images/bg-sky.jpg');background-image:image-set(url('../images/bg-sky-900.webp') type('image/webp'),url('../images/bg-sky.jpg') type('image/jpeg'))}
+}

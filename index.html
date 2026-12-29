@@ -51,6 +51,7 @@
 :root{--ha-top:199px}
 :root{--ha-h:100svh}
 .ha{display:flex!important;flex-direction:column;min-height:calc(var(--ha-h) - var(--ha-top))!important;position:relative;background:var(--cream) url(/images/bg-floral.webp) center/cover;padding:clamp(16px,2.4vh,34px) 0 clamp(16px,2.8vh,40px);overflow:hidden}
+@media (max-width:750px){.ha{background-image:url(/images/bg-floral-900.webp)}}
 .ha::before{content:"";position:absolute;inset:0;background:rgba(241,235,224,.5);pointer-events:none}
 .ha::after{display:none}
 .ha-stars{position:absolute;right:-1%;top:-2%;width:clamp(120px,14vw,210px);aspect-ratio:800/1200;z-index:3;pointer-events:none;transform:rotate(8deg)}
