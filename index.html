@@ -54,9 +54,35 @@
 @media (max-width:750px){.ha{background-image:url(/images/bg-floral-900.webp)}}
 .ha::before{content:"";position:absolute;inset:0;background:rgba(241,235,224,.5);pointer-events:none}
 .ha::after{display:none}
-.ha-stars{position:absolute;right:-1%;top:-2%;width:clamp(120px,14vw,210px);aspect-ratio:800/1200;z-index:3;pointer-events:none;transform:rotate(8deg)}
-.ha-stars .sky-stars{position:absolute;inset:0}
-.ha-stars .sky-stars img{position:absolute;height:auto;filter:drop-shadow(0 3px 4px rgba(44,45,54,.18))}
+/* paper stars: two sit behind the TV, the rest hang in the corners, all of them under the words */
+.ha-star{position:absolute;height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 5px 6px rgba(44,45,54,.2))}
+.ha>.ha-star{z-index:1}
+.ha .tv .ha-star{z-index:-1;filter:none}
+.ha-st1{width:25%;left:-12.5%;top:31%;transform:rotate(-12deg)}
+.ha-st2{width:21%;right:-7%;bottom:9%;transform:rotate(16deg)}
+.ha-st3{width:clamp(110px,12vw,230px);right:-2.2vw;top:-2.4vw;transform:rotate(10deg)}
+.ha-st4{width:clamp(64px,7vw,130px);right:10.5vw;top:-1vw;transform:rotate(-14deg)}
+.ha-st5{width:clamp(56px,6.2vw,120px);right:1.2vw;top:11.5vw;transform:rotate(-6deg)}
+@media (min-width:901px) and (max-width:1179px){.ha-st2{width:15%;right:-4%}}
+@media (max-width:900px){
+  .ha-st1{width:23%;left:-13%;top:58%}
+  .ha-st2{width:27%;right:-13%;bottom:auto;top:-15%}
+  .ha-st3{display:none}
+  .ha-st4{width:27vw;right:auto;left:-8vw;top:-7vw;transform:rotate(-18deg)}
+  .ha-st5{width:28vw;right:-7vw;top:auto;bottom:-5vw}
+}
+@media (min-width:600px) and (max-width:900px){
+  .ha-st2{width:19%;right:-7%;top:-9%}
+  .ha-st4{width:15vw;left:-5vw;top:-3vw}
+  .ha-st5{width:15vw;right:-3vw;bottom:-3vw}
+}
+/* short phones have no spare room in the corners, so only the two behind the TV stay */
+@media (max-width:599px) and (max-height:760px){.ha>.ha-star{display:none}}
+@media (orientation:landscape) and (max-height:500px) and (max-width:1000px){
+  .ha .tv .ha-star{display:none}
+  .ha>.ha-st4{display:none}
+  .ha>.ha-st5{display:block;width:84px;right:-16px;bottom:-18px}
+}
 .ha-grid{flex:1 0 auto;width:100%;box-sizing:border-box;position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .ha-tvcol,.ha-copy{min-width:0}
 .ha-onair{display:flex;align-items:center;gap:14px;margin:0 0 14px;line-height:1;white-space:nowrap}
@@ -116,7 +142,6 @@
   .ha-grid{display:flex;flex-direction:column;justify-content:space-evenly;align-items:stretch;gap:0}
   .ha-onair{margin-bottom:clamp(10px,calc(var(--ha-h) * 0.018),20px)}
   .ha .tv{width:min(100%,calc((var(--ha-h) - 392px) * 1.455))}
-  .ha-stars{width:120px;right:-50px;top:calc(clamp(14px,calc(var(--ha-h) * 0.024),26px) + 22px);z-index:1;transform:rotate(14deg)}
   .ha .tv-tag{display:none}
   .ha-sub-d{display:none}.ha-sub-m{display:block}
   .ha-br{display:inline}
@@ -180,7 +205,6 @@
   .ha-copy{grid-area:copy;margin-left:22px;align-self:center}
   .ha-h1{font-size:clamp(26px,4vw,34px);margin:0 0 16px}
   .ha-br{display:none}
-  .ha-stars{width:70px;right:-20px;top:auto;bottom:10px}
   .ha-sub,.ha .tv-tag,.ha .hero-proof{display:none!important}
   .ha-guide-k{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .ha-btns{flex-wrap:wrap;gap:12px 20px}
@@ -206,7 +230,6 @@
 @media (max-width:900px){
   /* phones and tablets: the pitch and the box come first, the TV right under them */
   .ha-copy{order:-1}
-  .ha .ha-stars{width:78px;right:-14px;top:43%}
   .ha-kick{font-size:10.5px;letter-spacing:.2em;margin:0 0 8px}
   .ha .ha-h1{margin:0 0 10px}
   .ha .ha-sub{margin-bottom:14px}
@@ -222,7 +245,6 @@
   .ha .ha-h1{margin:0 0 12px}
   .ha-look input{height:44px}.ha-look button{padding:0 12px;font-size:11px;letter-spacing:.06em}
   .ha-alt{margin-top:10px;font-size:14px}
-  .ha .ha-stars{width:46px;right:-8px;top:auto;bottom:6px}
   .ha .tv,html.ha-short .ha .tv{width:min(46vw,calc((var(--ha-h) - 150px) * 1.455))!important}
 }
 /* laptops: the whole pitch, ticker included, fits the first screen. Type and gaps follow the window height */
@@ -240,7 +262,6 @@
   .ha-sub-d{display:none}.ha-sub-m{display:block}
 }
 @media (min-width:901px){.ha .hero-proof{max-width:100%;min-width:0}}
-@media (min-width:901px) and (max-height:960px){.ha .ha-stars{width:clamp(84px,7.6vw,130px)}}
 @media (min-width:1180px) and (max-height:800px){
   .ha .ha-br{display:inline}
   .ha .ha-h1{font-size:clamp(34px,min(3.9vw,calc((var(--ha-h) - 200px) * .098)),74px);white-space:nowrap}
@@ -314,11 +335,12 @@ document.addEventListener('DOMContentLoaded',function(){
      HERO
      ══════════════════════════════════════ -->
 <section class="hero ha" id="hero">
-  <div class="ha-stars" aria-hidden="true"><div class="sky-stars"><img src="images/star-1.webp" alt="" width="283" height="284" decoding="async" style="left:1.88%;top:0.0%;width:35.38%;--d:7.2s;--dl:0.0s;--r0:-2deg;--r1:1.5deg"><img src="images/star-2.webp" alt="" width="296" height="285" decoding="async" style="left:0.0%;top:27.58%;width:37.0%;--d:8.6s;--dl:-2.1s;--r0:1.5deg;--r1:-2deg"><img src="images/star-3.webp" alt="" width="291" height="283" decoding="async" style="left:41.88%;top:34.08%;width:36.38%;--d:6.4s;--dl:-4.3s;--r0:-1.2deg;--r1:2deg"><img src="images/star-4.webp" alt="" width="290" height="301" decoding="async" style="left:14.88%;top:50.83%;width:36.25%;--d:9.1s;--dl:-1.0s;--r0:2deg;--r1:-1.5deg"><img src="images/star-5.webp" alt="" width="268" height="257" decoding="async" style="left:66.5%;top:59.25%;width:33.5%;--d:7.8s;--dl:-5.6s;--r0:-1.8deg;--r1:1.2deg"></div></div>
+  <img class="ha-star ha-st3" src="images/star-3.webp" alt="" loading="lazy" width="291" height="283" decoding="async" aria-hidden="true"><img class="ha-star ha-st4" src="images/star-4.webp" alt="" loading="lazy" width="290" height="301" decoding="async" aria-hidden="true"><img class="ha-star ha-st5" src="images/star-5.webp" alt="" loading="lazy" width="268" height="257" decoding="async" aria-hidden="true">
   <div class="ha-grid">
     <div class="ha-tvcol">
       <p class="ha-onair"><span class="ha-lamp"><span>On air</span></span><span class="ha-live"><span class="ha-live-d">Live from Denver &middot; </span><b id="haCh">Ch 02</b></span></p>
       <div class="tv" id="tv">
+          <img class="ha-star ha-st1" src="images/star-1.webp" alt="" width="283" height="284" decoding="async" aria-hidden="true"><img class="ha-star ha-st2" src="images/star-2.webp" alt="" width="296" height="285" decoding="async" aria-hidden="true">
           <div class="tv-screen">
             <div class="tv-feed"><img class="tv-still" id="tvStill" alt="" decoding="async"><iframe id="tvFrame" title="Live preview of the selected site" loading="lazy" tabindex="-1" aria-hidden="true" allow="autoplay 'none'; fullscreen 'none'; camera 'none'; microphone 'none'; geolocation 'none'" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
             <canvas class="tv-static" id="tvStatic" width="160" height="120" aria-hidden="true"></canvas>
