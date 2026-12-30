@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colophon · How this site is built · Therapist Web Design</title>
+<meta name="description" content="Chad Moravec, the Denver web engineer behind Therapist Web Design: hand-coded static sites, technical SEO, performance and accessibility for clinicians.">
+
+
+<meta property="og:title" content="Colophon · How this site is built · Therapist Web Design"/>
+<meta property="og:description" content="Chad Moravec, the Denver web engineer behind Therapist Web Design: hand-coded static sites, technical SEO, performance and accessibility for clinicians."/>
+<meta property="og:type" content="website"/>
+<meta property="og:url" content="https://therapistweb.design/colophon/"/>
+<meta property="og:image" content="https://therapistweb.design/images/bg-sky.jpg"/>
+<meta property="og:image:alt" content="therapistweb.design, bespoke websites for therapists in private practice"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Colophon · How this site is built · Therapist Web Design"/>
+<meta name="twitter:description" content="Chad Moravec, the Denver web engineer behind Therapist Web Design: hand-coded static sites, technical SEO, performance and accessibility for clinicians."/>
+<meta name="twitter:image" content="https://therapistweb.design/images/bg-sky.jpg"/>
+<meta name="twitter:image:alt" content="therapistweb.design, bespoke websites for therapists in private practice"/>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<link rel="shortcut icon" href="/favicon.ico"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,900;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Jost:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f1ebe0;          /* site cream */
+    --bg2:#e7ddca;         /* warm card paper */
+    --ink:#2c2d36;         /* site ink */
+    --forest:#2d4a35;      /* site forest */
+    --pop:#3d6147;         /* site forest accent (was orange) */
+    --pop2:#527a5e;        /* site light forest (was blue) */
+    --gold:#8aab93;        /* site pale green (was gold) */
+    --moss:#6f8c6a;
+    --paper-line:rgba(44,45,54,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Space Grotesk',sans-serif;
+    line-height:1.55;
+    overflow-x:hidden;
+    cursor:default;
+  }
+  ::selection{background:var(--pop);color:#fff}
+
+  /* paper grain */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;mix-blend-mode:multiply;opacity:.5;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(/colophon/%23n)' opacity='.05'/%3E%3C/svg%3E");
+  }
+
+  /* custom cursor dot */
+  .cursor{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--pop);
+    pointer-events:none;z-index:10000;mix-blend-mode:multiply;transform:translate(-50%,-50%);
+    transition:width .25s,height .25s,background .25s}
+  .cursor.big{width:64px;height:64px;background:var(--gold)}
+  @media (hover:none){.cursor{display:none}}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 40px}
+
+  /* ---- site nav (brought over from the main site for cohesion; scoped, hardcoded colors) ---- */
+  .site-header{background:#ece3d3;border-bottom:1px solid rgba(44,45,54,.12);position:relative;z-index:50;font-family:'Jost',sans-serif}
+  .header-inner{max-width:1120px;margin:0 auto;padding:clamp(20px,2.8vw,34px) 40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+  .hdr-left{display:flex;align-items:center;gap:.6rem;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#76798a;transition:color .2s;text-decoration:none}
+  .hdr-left:hover{color:#2c2d36}
+  .hdr-left svg{width:12px;height:12px;flex-shrink:0;color:#3d6147}
+  .hdr-brand{text-align:center;line-height:1}
+  .hdr-brand a{display:inline-block;transition:opacity .2s;text-decoration:none}
+  .hdr-brand a:hover{opacity:.62}
+  .hdr-brand-name{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(18px,2.2vw,29px);letter-spacing:.01em;color:#2c2d36}
+  .hdr-brand-rule{display:block;width:28px;height:1px;background:#8aab93;margin:11px auto 14px}
+  .hdr-brand-sub{display:block;font-size:8.5px;font-weight:400;letter-spacing:.38em;text-transform:uppercase;color:#76798a}
+  .hdr-right{display:flex;justify-content:flex-end;align-items:center;gap:.6rem;font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:#2d4a35;transition:color .2s;text-decoration:none}
+  .hdr-right:hover{color:#3d6147}
+  .hdr-right svg{width:12px;height:12px;flex-shrink:0}
+  .subnav{position:sticky;top:0;z-index:40;background:#f1ebe0;border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s;font-family:'Jost',sans-serif}
+  .subnav.is-stuck{box-shadow:0 2px 18px rgba(44,45,54,.08);border-color:rgba(44,45,54,.12)}
+  .subnav-inner{max-width:1120px;margin:0 auto;padding:17px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .snav-links{display:flex;gap:34px;flex-wrap:wrap;font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600}
+  .snav-links a{position:relative;padding-bottom:3px;color:#2c2d36;text-decoration:none}
+  .snav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1.5px;background:#3d6147;transition:width .26s}
+  .snav-links a:hover::after{width:100%}
+  .snav-cta{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:#2d4a35;text-decoration:none;transition:color .2s}
+  .snav-cta:hover{color:#3d6147}
+  .ham{display:none;width:30px;height:20px;position:relative;background:transparent;border:0;padding:0;cursor:pointer;flex-shrink:0}
+  .ham span{position:absolute;left:0;right:0;height:1.5px;background:#2c2d36;transition:transform .3s,opacity .2s}
+  .ham span:nth-child(1){top:1px}
+  .ham span:nth-child(2){top:50%;transform:translateY(-50%)}
+  .ham span:nth-child(3){bottom:1px}
+  .subnav.open .ham span:nth-child(1){top:50%;transform:translateY(-50%) rotate(45deg)}
+  .subnav.open .ham span:nth-child(2){opacity:0}
+  .subnav.open .ham span:nth-child(3){bottom:50%;transform:translateY(50%) rotate(-45deg)}
+  .mob-menu{display:none;padding:16px 40px 20px;flex-direction:column;gap:16px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;border-top:1px solid rgba(44,45,54,.12);font-family:'Jost',sans-serif}
+  .mob-menu a{color:#2c2d36;text-decoration:none}
+  .subnav.open .mob-menu{display:flex}
+  @media(max-width:976px){.snav-links{display:none}.snav-cta{font-size:11px}.ham{display:flex;flex-direction:column;justify-content:space-between}}
+  @media(max-width:750px){.hdr-left,.hdr-right{display:none}.header-inner{grid-template-columns:1fr}}
+  @media(max-width:600px){.header-inner{padding:20px 22px}.subnav-inner{padding:15px 22px}.mob-menu{padding:16px 22px 20px}}
+  /* linked cards / chips: explicit color so :visited never shifts to browser purple */
+  a{color:inherit}
+  a.card{text-decoration:none;color:inherit;display:block}
+  a.chip{text-decoration:none;color:var(--ink)}
+  a.chip .ext{color:var(--pop);font-size:.9em;transition:color .25s}
+  a.chip:hover .ext{color:inherit}
+
+
+  /* ---------------- CREDITS (hero) ---------------- */
+  .credits{position:relative;background:#14181a;color:#e9e4d6;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 28px;overflow:hidden}
+  .credits .tape.tl,.credits .tape.tr{color:#a6ff9f;z-index:3}
+  .credits .tape.tl{text-decoration:none}
+  .credits::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(0,0,0,.09) 0 2px,transparent 2px 4px);z-index:2}
+  .credits::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px rgba(0,0,0,.6);z-index:2}
+  .cr-view{position:relative;--crh:min(64svh,680px);height:var(--crh);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+  .cr-roll{width:min(720px,calc(100% - 80px));margin:0 auto;text-align:center;padding-top:var(--crh);animation:crRoll 90s linear infinite;will-change:transform}
+  @keyframes crRoll{from{transform:translateY(0)}to{transform:translateY(-100%)}}
+  .cr-view.is-paused .cr-roll{animation-play-state:paused}
+  .cr-pre{font-family:'Jost',sans-serif;font-weight:600;font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#a6ff9f;margin-bottom:22px}
+  .cr-title{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(44px,7vw,96px);line-height:1;color:#f1ebe0;margin:0 0 22px;letter-spacing:-.01em}
+  .cr-lede{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:#c9c4b6;max-width:52ch;margin:0 auto 56px}
+  .cr-sec{font-family:'Jost',sans-serif;font-weight:600;font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#a6ff9f;margin:54px 0 18px}
+  .cr-list{margin:0;padding:0}
+  .cr-list div{padding:13px 0}
+  .cr-list dt{font-family:'Jost',sans-serif;font-weight:500;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:#8f8b80;margin-bottom:5px}
+  .cr-list dd{margin:0;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(20px,2.2vw,30px);line-height:1.2;color:#f1ebe0}
+  .cr-fine{margin:64px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:18px;color:#8f8b80}
+  .cr-end{margin:48px 0 0;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-size:clamp(30px,4vw,54px);color:#f1ebe0}
+  .cr-ctl{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:18px;margin-top:14px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8f8b80}
+  .cr-btn{background:none;border:1px solid rgba(233,228,214,.35);color:#e9e4d6;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:8px 16px;cursor:pointer}
+  .cr-btn:hover{border-color:#a6ff9f;color:#a6ff9f}
+  @media(max-width:750px){.credits{padding:86px 0 22px}.cr-view{--crh:62svh}.cr-roll{animation-duration:80s}.cr-roll{width:calc(100% - 40px)}.cr-hint{display:none}.cr-lede{margin-bottom:40px}}
+  @media(prefers-reduced-motion:reduce){.cr-roll{animation:none;transform:none;padding-top:0}.cr-view{height:auto;max-height:none;overflow:visible;-webkit-mask-image:none;mask-image:none;padding:20px 0}.cr-ctl{display:none}}
+
+  /* ---------------- HERO (retired) ---------------- */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:120px 0 80px}
+  .tape{position:absolute;font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+  .tape.tl{top:38px;left:40px;color:var(--forest)}
+  .tape.tr{top:38px;right:40px;color:var(--forest);text-align:right}
+  .tape .live{display:inline-flex;align-items:center;gap:7px}
+  .tape .blink{width:7px;height:7px;border-radius:50%;background:var(--pop);animation:blink 1.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+  .kick{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--pop);margin-bottom:26px}
+  .mega{
+    font-family:'Fraunces',serif;font-weight:900;line-height:.86;letter-spacing:-.02em;
+    font-size:clamp(3.4rem,13vw,10.5rem);color:var(--ink);
+  }
+  .mega .word{display:block;position:relative}
+  .mega .stroke{color:transparent;-webkit-text-stroke:2px var(--ink)}
+  .mega em{font-style:italic;font-weight:500;color:var(--pop)}
+  /* letters that shove away from cursor */
+  .mega .l{display:inline-block;transition:transform .35s cubic-bezier(.2,.8,.2,1),color .3s;will-change:transform}
+
+  .subhero{display:flex;flex-wrap:wrap;gap:26px 46px;align-items:flex-end;margin-top:42px;max-width:900px}
+  .subhero p{font-size:1.15rem;max-width:440px;line-height:1.5}
+  .subhero .chip{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.05em;
+    border:1.5px solid var(--ink);border-radius:40px;padding:9px 16px;display:inline-flex;gap:8px;align-items:center;
+    background:var(--bg);transition:.25s}
+  .subhero .chip:hover{background:var(--ink);color:var(--bg);transform:rotate(-2deg)}
+  .chips{display:flex;flex-wrap:wrap;gap:10px}
+
+  /* ---------------- DESK / CARDS ---------------- */
+  /* the desk is a desk: a real walnut top, photographed from above */
+  .desk{padding:100px 0 110px;position:relative;isolation:isolate;color:var(--bg);
+    background:#3a2a1e url(/colophon/desk-wood-900.webp) center/cover no-repeat}
+  @media(min-width:900px){.desk{background-image:url(/colophon/desk-wood.webp)}}
+  .desk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(20,14,10,.38),rgba(20,14,10,.18) 30%,rgba(20,14,10,.3)),
+               radial-gradient(ellipse at 50% 0%,rgba(255,235,200,.14),transparent 60%)}
+  .desk .sec-label{color:var(--gold)}
+  .desk .sec-label::before{background:var(--gold)}
+  .desk .sec-title{color:var(--bg);text-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .desk .sec-note{color:rgba(241,235,224,.7)}
+  .desk .wrap{position:relative}
+  .card{box-shadow:6px 6px 0 var(--ink),0 26px 40px -16px rgba(0,0,0,.55)}
+  /* a strip of tape holds each card to the mat */
+  .card .tapebit{position:absolute;top:0;left:30%;width:118px;aspect-ratio:240/130;transform:translate(-50%,-55%) rotate(-5deg);z-index:5;pointer-events:none;
+    background:url(/images/tape-b.webp) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.28))}
+  .card:nth-child(2) .tapebit{left:56%;width:128px;aspect-ratio:262/130;background-image:url(/images/tape-c.webp);transform:translate(-50%,-52%) rotate(3.5deg)}
+  .card:nth-child(3) .tapebit{left:40%;width:150px;aspect-ratio:430/130;background-image:url(/images/tape-a.webp);transform:translate(-50%,-50%) rotate(-1.5deg)}
+  .sec-label{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--forest);
+    margin-bottom:14px;display:flex;align-items:center;gap:12px}
+  .sec-label::before{content:"";width:30px;height:2px;background:var(--pop)}
+  .sec-title{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(2rem,5vw,3.4rem);line-height:1;margin-bottom:12px;letter-spacing:-.01em}
+  .sec-note{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--moss);margin-bottom:48px}
+
+  /* the desk calculator: a real photo, real keys, a seven-segment display (DSEG7, OFL) */
+  @font-face{font-family:'DSEG7';src:url(/fonts/dseg7-bold.woff2) format('woff2');font-display:swap}
+  .desk-calc{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:56px;align-items:center;margin-top:84px;max-width:760px;margin-left:auto}
+  .dc-k{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+  .dc-p{font-size:1rem;line-height:1.65;color:rgba(241,235,224,.86);max-width:40ch}
+  .dc-flip{margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--bg);background:none;border:0;border-bottom:1px solid rgba(241,235,224,.5);padding:0 0 4px;cursor:pointer}
+  .dc-flip:hover{border-color:var(--gold);color:var(--gold)}
+  .dc-msg{margin-top:16px;font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;color:#9ef7cf}
+  .calc{container-type:inline-size;width:230px;justify-self:end;transform:rotate(4deg);transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+  .calc.is-flipped{transform:rotate(184deg)}
+  .calc-body{position:relative;filter:drop-shadow(0 22px 24px rgba(0,0,0,.5)) drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+  .calc-body img{display:block;width:100%;height:auto}
+  .calc-lcd{position:absolute;left:0;right:0;top:29.4%;height:7.8%;pointer-events:none}
+  .calc-lcd span{position:absolute;top:50%;transform:translate(-50%,-46%);font-family:'DSEG7',monospace;font-size:8.6cqw;line-height:1;color:#7dffd0;
+    text-shadow:0 0 4px rgba(90,255,200,.85),0 0 12px rgba(60,240,180,.45)}
+  .calc-lcd span.dp::after{content:".";position:absolute;right:-.42em;bottom:.02em}
+  .calc.is-off .calc-lcd{opacity:0}
+  .calc-keys button,.calc-pow{position:absolute;transform:translate(-50%,-50%);width:12.6%;height:5.8%;border:0;padding:0;background:transparent;border-radius:9px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .calc-keys button:active,.calc-keys button.is-down{background:rgba(0,0,0,.22);box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
+  .calc-keys button:focus-visible,.calc-pow:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .calc-pow{left:75.2%;top:59%;width:6%;height:3.3%;border-radius:50%}
+  @media(max-width:900px){.desk-calc{grid-template-columns:1fr;gap:34px;margin:64px auto 0;max-width:420px;text-align:center}.dc-p{margin:0 auto}.calc{justify-self:center}}
+  @media(prefers-reduced-motion:reduce){.calc{transition:none}}
+  @media print{.desk-calc{display:none}}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{
+    background:var(--bg2);border:2px solid var(--ink);border-radius:6px;overflow:visible;position:relative;
+    box-shadow:6px 6px 0 var(--ink);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
+    transform:rotate(var(--rot,0deg));
+  }
+  .card:hover{transform:rotate(0deg) translate(-3px,-3px) scale(1.015);box-shadow:12px 12px 0 var(--pop)}
+  /* solid brand-color header per card: --phc bg, --pht title, --phr role */
+  .card .ph{aspect-ratio:16/9;overflow:hidden;border-radius:4px 4px 0 0;border-bottom:2px solid var(--ink);position:relative;background:var(--phc,var(--forest))}
+  .card .ph .idx{position:absolute;top:10px;left:12px;font-family:'JetBrains Mono',monospace;font-size:.7rem;
+    background:var(--ink);color:var(--bg);padding:3px 8px;border-radius:3px;letter-spacing:.05em;z-index:3;border:1px solid rgba(241,235,224,.3)}
+  /* title + role live on the color block */
+  .card .overhead{position:absolute;left:16px;right:16px;bottom:14px;z-index:2}
+  .card .overhead h3{color:var(--pht,var(--bg));margin-bottom:4px}
+  .card .overhead .role{color:var(--phr,var(--gold));margin-bottom:0}
+  /* live-site polaroid taped to the corner */
+  .card .polaroid{position:absolute;top:-14px;right:12px;width:118px;background:#fbf8f1;border:1px solid rgba(44,45,54,.25);
+    padding:6px;transform:rotate(var(--prot,5deg));box-shadow:2px 4px 10px rgba(44,45,54,.3);z-index:4;
+    transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;transform-origin:top right}
+  .card:hover .polaroid{transform:rotate(0deg) scale(1.12)}
+  /* picking the polaroid up makes the mini-site live: scroll it, click around */
+  .card .polaroid:hover{transform:rotate(0deg) scale(2.7);box-shadow:8px 14px 30px rgba(44,45,54,.4);z-index:30}
+  .card .polaroid:hover .shot iframe{pointer-events:auto}
+  .card .polaroid .shot{width:106px;height:80px;overflow:hidden;background:#fff}
+  .card .polaroid .shot iframe{width:1200px;height:906px;border:0;transform:scale(.08833);transform-origin:0 0;pointer-events:none}
+  .card .polaroid .cap{display:block;font-family:'JetBrains Mono',monospace;font-size:7px;letter-spacing:.1em;text-transform:uppercase;color:#6b6f66;text-align:center;padding-top:5px}
+  .card .body{padding:20px 22px 24px}
+  .card h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;line-height:1.05;margin-bottom:8px}
+  .card .role{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.05em;color:var(--pop);text-transform:uppercase;margin-bottom:12px}
+  .card p{font-size:.92rem;line-height:1.5;color:#39342c}
+  .card .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+  .card .stack span{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.02em;
+    background:var(--bg);border:1px solid var(--ink);border-radius:4px;padding:3px 7px;color:var(--forest)}
+  .card .yr{position:absolute;top:14px;right:14px;font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;color:var(--bg);z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+  /* ---------------- STAT STRIP ---------------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:80px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:40px 0}
+  .stat h4{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;color:var(--forest)}
+  .stat h4 .u{color:var(--pop);font-size:.5em;font-style:italic;font-weight:500}
+  .stat p{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.03em;color:var(--ink);margin-top:8px;text-transform:uppercase;line-height:1.4}
+
+  /* ---------------- CREDENTIALS (flip) ---------------- */
+  .creds{padding:90px 0}
+  .cred-grid{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:1fr;gap:24px}
+  .flip{perspective:1200px;cursor:pointer;display:grid}
+  /* faces share one grid cell so the card grows to fit the taller face; nothing clips */
+  .flip-in{position:relative;width:100%;min-height:230px;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;display:grid}
+  @media(hover:hover){.flip:hover .flip-in{transform:rotateY(180deg)}}
+  .flip.tapped .flip-in{transform:rotateY(180deg)}
+  .face{grid-area:1/1;backface-visibility:hidden;border:2px solid var(--ink);border-radius:6px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+  .back{justify-content:flex-start;gap:12px}
+  /* the front is a receipt, the same paper as the one on the homepage */
+  .front{border:0;border-radius:0;padding:28px 28px 40px;gap:0;justify-content:flex-start;color:#34353d;
+    background:url(/images/receipt-sheet.webp) center/100% 100% no-repeat;
+    box-shadow:none;transform:rotate(-.6deg)}
+  .flip:nth-child(2n) .front{transform:rotate(.7deg)}
+  .front .rc-h{font-family:'Fraunces',serif;font-weight:600;font-size:1.45rem;line-height:1.1;text-align:center;color:var(--ink)}
+  .front .rc-m{display:flex;justify-content:space-between;gap:12px;margin:12px 0 16px;padding-bottom:12px;border-bottom:1px dashed rgba(44,45,54,.4);
+    font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--moss)}
+  .front .rc-r{display:flex;align-items:baseline;gap:8px;padding:4px 0;font-family:'JetBrains Mono',monospace;font-size:.72rem;line-height:1.5;color:#34353d}
+  .front .rc-r i{flex:1;border-bottom:1px dotted rgba(44,45,54,.45);transform:translateY(-4px)}
+  .front .rc-r span:last-child{text-align:right;max-width:58%}
+  .front .rc-f{margin-top:auto;padding-top:18px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--moss)}
+  .front .rc-f::before,.front .rc-f::after{content:"*  *  *";white-space:pre;margin:0 10px;letter-spacing:0}
+  .back{border:0;border-radius:0;padding:28px 28px 40px;color:var(--bg);transform:rotateY(180deg) rotate(.6deg);box-shadow:none;
+    background:var(--forest) url(/images/receipt-sheet.webp) center/100% 100% no-repeat;background-blend-mode:multiply;
+    -webkit-mask:url(/images/receipt-sheet.webp) center/100% 100% no-repeat;mask:url(/images/receipt-sheet.webp) center/100% 100% no-repeat}
+  .flip:nth-child(2n) .back{transform:rotateY(180deg) rotate(-.7deg)}
+  .back .tag{display:block;padding-bottom:12px;margin-bottom:4px;border-bottom:1px dashed rgba(241,235,224,.4)}
+  .face .tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .face h3{font-family:'Fraunces',serif;font-weight:600;font-size:1.7rem;line-height:1.05}
+  .face .where{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--moss)}
+  .back .where{color:rgba(244,237,224,.7)}
+  .face .hint{font-family:'JetBrains Mono',monospace;font-size:.64rem;letter-spacing:.1em;color:var(--moss);text-transform:uppercase}
+  .back p{font-size:.88rem;line-height:1.55;color:rgba(244,237,224,.92)}
+
+  /* ---------------- FOOTER ---------------- */
+  footer{background:var(--ink);color:var(--bg);padding:90px 0 46px}
+  .foot-mega{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(2.6rem,8vw,6rem);line-height:.9;letter-spacing:-.02em;margin-bottom:38px}
+  .foot-mega em{font-style:italic;font-weight:500;color:var(--gold)}
+  .foot-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:60px}
+  .btn{font-family:'JetBrains Mono',monospace;font-size:.82rem;letter-spacing:.04em;padding:16px 28px;border-radius:40px;text-decoration:none;transition:.25s;display:inline-flex;align-items:center;gap:10px;border:2px solid}
+  .btn.fill{background:var(--pop);border-color:var(--pop);color:#fff}
+  .btn.fill:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translate(-2px,-2px)}
+  .btn.line{border-color:rgba(244,237,224,.3);color:var(--bg)}
+  .btn.line:hover{border-color:var(--gold);color:var(--gold)}
+  .foot-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.04em;color:rgba(244,237,224,.5);border-top:1px solid rgba(244,237,224,.2);padding-top:26px;line-height:1.7}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  .printbtn{position:fixed;bottom:20px;right:20px;z-index:100;font-family:'JetBrains Mono',monospace;font-size:.72rem;
+    letter-spacing:.04em;background:var(--ink);color:var(--bg);border:2px solid var(--ink);padding:12px 18px;border-radius:40px;
+    cursor:pointer;box-shadow:4px 4px 0 var(--pop);transition:.25s}
+  .printbtn:hover{background:var(--pop);border-color:var(--pop);transform:translate(-2px,-2px)}
+
+  @media (max-width:880px){
+    .cards{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 22px}
+    .tape{display:none}
+    .hero{min-height:auto;padding:44px 0 70px}
+    .cards{grid-template-columns:1fr}
+    .cred-grid{grid-template-columns:1fr;grid-auto-rows:auto}
+    .flip-in{min-height:0}
+    .stats{grid-template-columns:1fr 1fr;gap:28px 20px}
+    .card{box-shadow:4px 4px 0 var(--ink)}
+    .foot-meta{justify-content:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important}
+    .rv{opacity:1;transform:none;transition:none}
+    .mega .l{transition:none}
+    .cursor{display:none}
+  }
+
+  .print-head{display:none}
+  @media print{
+    @page{size:letter;margin:13mm 14mm}
+    *{print-color-adjust:exact;-webkit-print-color-adjust:exact;animation:none!important;transition:none!important}
+    html,body{background:#fff!important;color:var(--ink)}
+    body::after,.cursor,.printbtn,.scroll-hint,.marquee,.tape,.polaroid,.site-header,.subnav,.mob-menu,.sec-note,.hint,
+    .desk-calc,.cr-ctl,.cr-pre,.cr-title,.cr-lede,.cr-fine,.cr-end,.cr-fun,.cr-photo,.tapebit,.desk::before,.credits::before,.credits::after,.front .rc-f,.stickbar{display:none!important}
+    .rv{opacity:1!important;transform:none!important}
+    .wrap{max-width:100%!important;padding:0!important}
+    /* masthead */
+    .print-head{display:block;padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--ink)}
+    .ph-name{font-family:'Fraunces',serif;font-weight:600;font-size:30px;line-height:1;color:var(--ink)}
+    .ph-role{margin-top:6px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest)}
+    .ph-contact{margin-top:5px;font-size:10px;color:var(--moss)}
+    /* credits become a quiet two-column fact sheet */
+    .credits{min-height:0!important;display:block!important;padding:0!important;background:none!important;color:var(--ink)!important;overflow:visible!important}
+    .cr-view{height:auto!important;overflow:visible!important;-webkit-mask:none!important;mask:none!important;-webkit-mask-image:none!important;mask-image:none!important;padding:0!important}
+    .cr-roll{position:static!important;transform:none!important;width:auto!important;margin:0!important;padding:0!important;text-align:left!important;columns:2;column-gap:28px}
+    .cr-list>div.cr-photo{display:none!important}
+    .cr-sec{break-after:avoid;margin:0 0 4px!important;padding-top:6px;font-family:'JetBrains Mono',monospace;font-size:8.5px!important;letter-spacing:.2em;text-transform:uppercase;color:var(--forest)!important}
+    .cr-list{margin:0 0 8px!important;break-inside:avoid}
+    .cr-list>div{display:block!important;padding:2px 0!important;text-align:left!important;line-height:1.5!important;font-size:10px!important}
+    .cr-list dt{display:inline!important;font-family:'Jost',sans-serif!important;font-weight:600!important;font-size:10px!important;letter-spacing:0!important;text-transform:none!important;margin:0!important;color:var(--ink)!important;text-align:left!important}
+    .cr-list dt::after{content:"\00a0\00b7\00a0";color:var(--moss)}
+    .cr-list dd{display:inline!important;font-family:'Jost',sans-serif!important;font-size:10px!important;line-height:1.5!important;color:#4b4d59!important;text-align:left!important}
+    .cr-list a{color:inherit;text-decoration:none}
+    /* work */
+    .desk,.creds{padding:14px 0 0!important;background:none!important;color:var(--ink)!important}
+    .sec-label{font-size:8.5px!important;margin-bottom:4px!important;color:var(--forest)!important}
+    .sec-label::before{background:var(--forest)!important}
+    .sec-title{font-size:17px!important;margin-bottom:10px!important;color:var(--ink)!important;text-shadow:none!important;break-after:avoid}
+    .cards{grid-template-columns:repeat(3,1fr)!important;gap:10px!important}
+    .card{box-shadow:none!important;border:1px solid var(--ink)!important;break-inside:avoid;transform:none!important;overflow:hidden}
+    .card .ph{aspect-ratio:auto!important;border-bottom:1px solid var(--ink)!important;border-radius:0!important;padding:10px 12px 9px!important}
+    .card .ph .idx,.card .ph iframe{display:none!important}
+    .card .overhead{position:static!important}
+    .card .overhead h3{font-size:13px!important}
+    .card .overhead .role{font-size:7.5px!important}
+    .card .body{padding:9px 12px 10px!important}
+    .card p{font-size:9px!important;line-height:1.45!important}
+    .card .stack{gap:3px!important;margin-top:7px!important}
+    .card .stack span{font-size:7px!important;padding:1px 4px!important}
+    /* credentials: one compact row each, the why underneath */
+    .creds{break-before:page}
+    .creds .wrap{break-before:auto}
+    .creds .sec-title{font-size:20px!important}
+    .cred-grid{display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-rows:auto!important;gap:14px 16px!important}
+    .flip{padding:14px 16px!important}
+    .back p{font-size:9.6px!important;line-height:1.55!important}
+    .flip{display:block!important;height:auto!important;perspective:none!important;break-inside:avoid;border:1px solid var(--ink);padding:10px 12px}
+    .flip-in{transform:none!important;min-height:0!important;height:auto!important;display:block!important;transform-style:flat!important}
+    .face{position:static!important;grid-area:auto!important;backface-visibility:visible!important;height:auto!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;background:none!important;-webkit-mask:none!important;mask:none!important;transform:none!important;filter:none!important;color:var(--ink)!important;display:block!important}
+    .front .rc-h{font-size:12.5px!important;text-align:left!important}
+    .front .rc-m{margin:3px 0 5px!important;padding-bottom:4px!important;font-size:7.5px!important}
+    .front .rc-r{font-size:8.5px!important;padding:1px 0!important}
+    .back{margin-top:6px!important;padding-top:6px!important;border-top:1px dashed rgba(44,45,54,.35)!important}
+    .back .tag{font-size:7.5px!important;color:var(--forest)!important;border:0!important;padding:0!important;margin:0 0 2px!important}
+    .back p{font-size:8.8px!important;line-height:1.45!important;color:#3d3e48!important}
+    .back .where{color:var(--moss)!important}
+    /* footer: a plain closing line, no ink slab */
+    footer{background:none!important;color:var(--ink)!important;padding:12px 0 0!important;margin-top:14px;border-top:2px solid var(--ink);border-radius:0!important;break-inside:avoid}
+    .foot-mega{font-size:15px!important;margin-bottom:6px!important;color:var(--ink)!important}
+    .foot-mega br{display:none}
+    .foot-cta{display:none!important}
+    .foot-meta{font-size:8px!important;padding-top:4px!important;color:var(--moss)!important;border:0!important}
+  }
+</style>
+<link rel="stylesheet" href="/work/preview/prices-january-t4v8/assets/easy.css?v=202612300939"/>
+<script src="/work/preview/prices-january-t4v8/assets/easy.js?v=202612300939" defer></script>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<header class="print-head" aria-hidden="true">
+  <div class="ph-name">Chad Moravec</div>
+  <div class="ph-role">Web engineer &amp; technical SEO &middot; founder, Therapist Web Design</div>
+  <div class="ph-contact">therapistweb.design &nbsp;&middot;&nbsp; hello@therapistweb.design &nbsp;&middot;&nbsp; (720) 466-1013 &nbsp;&middot;&nbsp; Denver, Colorado</div>
+</header>
+
+<!-- SITE HEADER (brought over from the main site) -->
+<header class="site-header">
+  <div class="header-inner" data-nosnippet>
+    <a href="tel:7204661013" class="hdr-left">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>
+      (720) 466-1013
+    </a>
+    <div class="hdr-brand">
+      <a href="/work/preview/prices-january-t4v8/" aria-label="Therapist Web Design, home"><span class="hdr-brand-name">Therapist Web Design</span></a>
+      <span class="hdr-brand-rule"></span>
+      <span class="hdr-brand-sub">Therapist websites &nbsp;·&nbsp; Denver, CO</span>
+    </div>
+    <a href="https://calendly.com/chad-m-moravec/intro-call" class="hdr-right" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+      Book a free call
+    </a>
+  </div>
+</header>
+<nav class="subnav" id="subnav" aria-label="Main navigation">
+  <div class="subnav-inner">
+    <a href="/work/preview/prices-january-t4v8/" class="snav-brand">Therapist Web Design</a>
+    <div class="snav-links">
+      <a href="/work/preview/prices-january-t4v8/work/">My work</a>
+      <div class="snav-drop"><a href="/work/preview/prices-january-t4v8/services/">Services</a><button type="button" class="snav-more" aria-expanded="false" aria-controls="svcMenu" aria-label="Show services"></button><div class="snav-menu" id="svcMenu"><a href="/work/preview/prices-january-t4v8/services/website-design/"><b>A new website</b><span>For a solo practice, $2,800</span></a><a href="/work/preview/prices-january-t4v8/services/group-practice/"><b>A group practice website</b><span>A page for every clinician, $4,200</span></a><a href="/work/preview/prices-january-t4v8/services/website-redesign/"><b>Redesign the site I have</b><span>See full before and afters</span></a><a href="/work/preview/prices-january-t4v8/services/seo/"><b>Show up on Google</b><span>What gets set up, and why</span></a><a href="/work/preview/prices-january-t4v8/services/blog-journal/"><b>Add a blog</b><span>Post articles yourself, $850</span></a><a href="/work/preview/prices-january-t4v8/services/small-business/"><b>I&rsquo;m not a therapist</b><span>Websites for small businesses</span></a></div></div>
+      <a href="/work/preview/prices-january-t4v8/pricing/">Prices</a>
+      <a href="/work/preview/prices-january-t4v8/about/">About</a>
+      <a href="/work/preview/prices-january-t4v8/journal/">Blog</a>
+    </div>
+    <a href="/work/preview/prices-january-t4v8/contact/" class="snav-cta">Contact &#8594;</a>
+    <button class="ham" id="ham" aria-label="Menu" aria-controls="subnav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mob-menu">
+    <a class="mob-call" href="tel:7204661013">Call Chad: (720) 466-1013</a>
+    <a href="/work/preview/prices-january-t4v8/work/">My work</a>
+    <a href="/work/preview/prices-january-t4v8/services/">Services</a><a class="mob-sub" href="/work/preview/prices-january-t4v8/services/website-design/">A new website</a><a class="mob-sub" href="/work/preview/prices-january-t4v8/services/group-practice/">A group practice website</a><a class="mob-sub" href="/work/preview/prices-january-t4v8/services/website-redesign/">Redesign the site I have</a><a class="mob-sub" href="/work/preview/prices-january-t4v8/services/seo/">Show up on Google</a><a class="mob-sub" href="/work/preview/prices-january-t4v8/services/blog-journal/">Add a blog</a><a class="mob-sub" href="/work/preview/prices-january-t4v8/services/small-business/">I&rsquo;m not a therapist</a>
+    <a href="/work/preview/prices-january-t4v8/pricing/">Prices</a>
+    <a href="/work/preview/prices-january-t4v8/about/">About</a>
+    <a href="/work/preview/prices-january-t4v8/journal/">Blog</a>
+    <a href="/work/preview/prices-january-t4v8/contact/" style="color:var(--forest)">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="credits" aria-label="Credits">
+  <a class="tape tl" href="/work/preview/prices-january-t4v8/" title="Back to Therapist Web Design">Chad Moravec &copy; 2026</a>
+  <div class="tape tr"><span class="live"><span class="blink"></span>Available for work</span><br>Denver, CO &middot; MST</div>
+  <div class="cr-view" id="crView">
+    <div class="cr-roll" id="crRoll">
+      <div class="cr-pre">Therapist Web Design presents</div>
+      <h1 class="cr-title">The credits.</h1>
+      <p class="cr-lede">Everything on this site, and on every site this studio ships, was done by the person below. Scroll past if you want the resume. Stay if you like credits.</p>
+
+      <dl class="cr-list cr-fun">
+        <div><dt>Written by</dt><dd>Chad Moravec</dd></div>
+        <div><dt>Designed by</dt><dd>Chad Moravec</dd></div>
+        <div><dt>Coded by</dt><dd>Chad Moravec, by hand</dd></div>
+        <div><dt>Typeset in</dt><dd>Cormorant Garamond, DM Serif Display, Jost</dd></div>
+        <div><dt>Technical SEO</dt><dd>Chad Moravec</dd></div>
+        <div><dt>Structured data</dt><dd>Chad Moravec</dd></div>
+        <div><dt>Props</dt><dd>One television. One receipt. One quote sheet. One snake.</dd></div>
+        <div><dt>Catering</dt><dd>Coffee&rsquo;s on.</dd></div>
+      </dl>
+
+      <div class="cr-sec">Education</div>
+      <dl class="cr-list">
+        <div><dt>MA, Mathematics Education</dt><dd>University of Colorado Denver</dd></div>
+        <div><dt>BA, Psychology &amp; Neuroscience</dt><dd>University of Colorado Boulder, pre-health</dd></div>
+        <div><dt>Software Engineering</dt><dd>Thinkful, now Chegg Skills</dd></div>
+        <div><dt>Teaching license</dt><dd>State of Colorado, K-6, secondary mathematics endorsement</dd></div>
+      </dl>
+
+      <div class="cr-sec">Previously</div>
+      <dl class="cr-list">
+        <div><dt>Classroom teacher</dt><dd>Which is where the habit of explaining things plainly comes from</dd></div>
+      </dl>
+
+      <div class="cr-sec">Filmed on location</div>
+      <dl class="cr-list">
+        <div><dt>Denver, Colorado</dt><dd>Serving practices nationwide</dd></div>
+      </dl>
+
+      <div class="cr-sec">Shot on</div>
+      <dl class="cr-list">
+        <div><dt>HTML, CSS, JavaScript</dt><dd>No framework, no build step</dd></div>
+        <div><dt>JSON-LD</dt><dd>So search engines and AI answers know who you are</dd></div>
+        <div><dt>GitHub Pages &amp; Cloudflare</dt><dd>Hosting that costs the client nothing</dd></div>
+        <div><dt>Playwright</dt><dd>Every page screenshotted at nine screen sizes before it ships</dd></div>
+        <div class="cr-photo"><dt>The desk</dt><dd>Photograph by Nathan Dumlao, via Unsplash</dd></div>
+        <div class="cr-photo"><dt>Index card, receipts, ticket and tape</dt><dd>Photographs via Canva, cut and taped together here</dd></div>
+        <div class="cr-photo"><dt>The calculator</dt><dd>A Sanyo Thames Terminal, photographed by <a href="https://www.flickr.com/photos/57347595@N04/51679243375" rel="noopener">irombeach</a> (public domain); display set in <a href="https://www.keshikan.net/fonts-e.html" rel="noopener">DSEG7</a> by Keshikan (SIL Open Font License)</dd></div>
+      </dl>
+
+      <p class="cr-fine">No templates were harmed in the making of this website.</p>
+      <p class="cr-end">Thanks for watching.</p>
+    </div>
+  </div>
+  <div class="cr-ctl">
+    <button type="button" class="cr-btn" id="crPause" aria-pressed="false">Pause</button>
+    <span class="cr-hint">The resume is below.</span>
+  </div>
+</section>
+
+<!-- WORK CARDS -->
+<section class="desk">
+  <div class="wrap">
+    <div class="sec-label rv">Selected Work</div>
+    <div class="sec-title rv">On the desk.</div>
+    <div class="sec-note rv">// hover to pick a card up</div>
+    <div class="cards">
+      <a class="card rv" href="https://therapistweb.design" target="_blank" rel="noopener" style="--rot:-1.5deg;--phc:#2d4a35;--phr:#8aab93">
+        <span class="tapebit" aria-hidden="true"></span><div class="ph"><span class="idx">01</span>
+          <div class="overhead"><h3>therapistweb.design</h3><div class="role">Founder · Web Engineer</div></div>
+        </div>
+        <div class="polaroid" aria-hidden="true"><div class="shot"><iframe src="https://therapistweb.design" title="Live preview of therapistweb.design" loading="lazy" tabindex="-1"></iframe></div><span class="cap">live · scroll me</span></div>
+        <div class="body">
+          <p>Design and engineer hand-coded static sites, no page builders. Semantic HTML, JSON-LD structured data (LocalBusiness / MedicalBusiness), Core Web Vitals optimization, and Git-based CI/CD deploys to edge CDNs. Sub-second loads, perfect Lighthouse, WCAG-accessible.</p>
+          <div class="stack"><span>HTML/CSS/JS</span><span>JSON-LD Schema</span><span>Core Web Vitals</span><span>Cloudflare / GH Pages</span><span>WCAG a11y</span></div>
+        </div>
+      </a>
+      <a class="card rv" href="https://fullbloomcounseling.com" target="_blank" rel="noopener" style="--rot:1.2deg;--phc:#a8724e;--pht:#f8f4ee;--phr:#e8b898">
+        <span class="tapebit" aria-hidden="true"></span><div class="ph"><span class="idx">02</span>
+          <div class="overhead"><h3>Full Bloom Counseling</h3><div class="role">Lead Engineer</div></div>
+        </div>
+        <div class="polaroid" aria-hidden="true" style="--prot:-4deg"><div class="shot"><iframe src="https://fullbloomcounseling.com" title="Live preview of fullbloomcounseling.com" loading="lazy" tabindex="-1"></iframe></div><span class="cap">live · scroll me</span></div>
+        <div class="body">
+          <p>Migrated a legacy WordPress site to a fast static architecture that eliminated plugin bloat and server overhead. Built a client-side blog with a JS post scheduler, an EmailJS/Formspree fallback contact chain, self-hosted fonts, comprehensive schema, and Playwright visual-regression tests.</p>
+          <div class="stack"><span>WP → Static</span><span>Playwright</span><span>EmailJS / Formspree</span><span>JSON-LD</span><span>Self-hosted fonts</span></div>
+        </div>
+      </a>
+      <a class="card rv" href="https://studionull.io" target="_blank" rel="noopener" style="--rot:-.8deg;--phc:#0d0d10;--pht:#f0ede6;--phr:#c8a96e">
+        <span class="tapebit" aria-hidden="true"></span><div class="ph"><span class="idx">03</span>
+          <div class="overhead"><h3>Studio Null</h3><div class="role">Founder · R&amp;D</div></div>
+        </div>
+        <div class="polaroid" aria-hidden="true" style="--prot:6deg"><div class="shot"><iframe src="https://studionull.io" title="Live preview of studionull.io" loading="lazy" tabindex="-1"></iframe></div><span class="cap">live · scroll me</span></div>
+        <div class="body">
+          <p>My engineering lab. Self-hosted infrastructure on a Mac Mini home server, containerized services, and automation pipelines, plus full-stack app work (Next.js + Supabase) and DIY hardware. Where I prototype and battle-test tooling before it touches client production.</p>
+          <div class="stack"><span>Next.js</span><span>Supabase</span><span>Self-hosting</span><span>Docker</span><span>Automation</span></div>
+        </div>
+      </a>
+    </div>
+    <div class="desk-calc rv">
+      <div class="dc-text">
+        <p class="dc-k">Also on the desk</p>
+        <p class="dc-p">The calculator from my seventh-grade backpack, more or less. It still adds. It also does the other thing everyone did with one in seventh grade.</p>
+        <button type="button" class="dc-flip" id="calcFlip" aria-pressed="false">Turn it over</button>
+        <p class="dc-msg" id="calcMsg" aria-live="polite" hidden></p>
+      </div>
+      <div class="calc" id="calc">
+        <div class="calc-body">
+          <img src="/images/desk-calculator.webp" alt="A 1970s Sanyo Thames Terminal pocket calculator" width="483" height="930" loading="lazy" decoding="async"/>
+          <div class="calc-lcd" id="calcLcd" aria-live="polite" aria-label="Display"></div>
+          <button type="button" class="calc-pow" id="calcPow" aria-label="Power" aria-pressed="true"></button>
+          <div class="calc-keys" id="calcKeys"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIALS -->
+<section class="creds">
+  <div class="wrap">
+    <div class="sec-label rv">The receipts</div>
+    <div class="sec-title rv">Where it comes from.</div>
+    <div class="sec-note rv">// flip a card</div>
+    <div class="cred-grid">
+      <div class="flip rv">
+        <div class="flip-in">
+          <div class="face front">
+            <h3 class="rc-h">Mathematics Education</h3>
+            <p class="rc-m"><span>No. 0001</span><span>MA · Graduate</span></p>
+            <p class="rc-r"><span>Item</span><i></i><span>Master of Arts</span></p>
+            <p class="rc-r"><span>Issued by</span><i></i><span>University of Colorado Denver</span></p>
+            <p class="rc-r"><span>Status</span><i></i><span>On file</span></p>
+            <p class="rc-f">tap to flip</p>
+          </div>
+          <div class="face back">
+            <span class="tag">Why it matters</span>
+            <p>Graduate work in the cognition of quantitative reasoning, applied now to data modeling and analytics instrumentation. It underpins how I structure logic, define JSON-LD schema relationships, and treat event tracking, conversion funnels, and Core Web Vitals as systems you can measure. Formalizing abstract structure is exactly what clean semantic markup and well-typed data demand.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip rv">
+        <div class="flip-in">
+          <div class="face front">
+            <h3 class="rc-h">Psychology &amp; Neuroscience</h3>
+            <p class="rc-m"><span>No. 0002</span><span>BA · Undergraduate</span></p>
+            <p class="rc-r"><span>Item</span><i></i><span>Bachelor of Arts, pre-health</span></p>
+            <p class="rc-r"><span>Issued by</span><i></i><span>University of Colorado Boulder</span></p>
+            <p class="rc-r"><span>Status</span><i></i><span>On file</span></p>
+            <p class="rc-f">tap to flip</p>
+          </div>
+          <div class="face back">
+            <span class="tag">Why it matters</span>
+            <p>Formal training in attention, perception, and decision-making: the same cognitive-load and visual-hierarchy principles that decide whether a visitor trusts a page or bounces. I translate that into concrete engineering choices, from above-the-fold priority and focus order for accessibility (WCAG) to predictable interaction states and CTA placement that follows how the eye actually moves down a page.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip rv">
+        <div class="flip-in">
+          <div class="face front">
+            <h3 class="rc-h">Software Engineering</h3>
+            <p class="rc-m"><span>No. 0003</span><span>Full-Stack Bootcamp</span></p>
+            <p class="rc-r"><span>Item</span><i></i><span>Full-stack certificate</span></p>
+            <p class="rc-r"><span>Issued by</span><i></i><span>Thinkful, now Chegg Skills</span></p>
+            <p class="rc-r"><span>Status</span><i></i><span>On file</span></p>
+            <p class="rc-f">tap to flip</p>
+          </div>
+          <div class="face back">
+            <span class="tag">Why it matters</span>
+            <p>Project-based full-stack training across JavaScript, REST APIs, relational data, Git version control, and modern CI/CD deployment. It formalized the engineering fundamentals under a decade of self-directed work: component architecture, state management, and shipping from local dev through staging to production. Thinkful ranked the top U.S. coding bootcamp in Forbes Advisor's 2023 list.</p>
+          </div>
+        </div>
+      </div>
+      <div class="flip rv">
+        <div class="flip-in">
+          <div class="face front">
+            <h3 class="rc-h">K-6 Educator</h3>
+            <p class="rc-m"><span>No. 0004</span><span>Professional License</span></p>
+            <p class="rc-r"><span>Item</span><i></i><span>Teaching license, secondary math</span></p>
+            <p class="rc-r"><span>Issued by</span><i></i><span>State of Colorado</span></p>
+            <p class="rc-r"><span>Status</span><i></i><span>On file</span></p>
+            <p class="rc-f">tap to flip</p>
+          </div>
+          <div class="face back">
+            <span class="tag">Why it matters</span>
+            <p>State-licensed K-6 educator with a secondary mathematics endorsement. Years of teaching built the discipline of turning dense technical work into plain language: documenting architecture decisions, writing maintainable and well-commented code, and walking non-technical clients through tradeoffs so they can make informed calls. It is the skill that turns a competent engineer into one people actually want to work with.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-mega rv">Yours should be <br>the one they trust.</div>
+    <div class="foot-cta rv">
+      <a class="btn fill" href="https://calendly.com/chad-m-moravec/intro-call" target="_blank" rel="noopener">Book a free call →</a>
+      <a class="btn line" href="mailto:hello@therapistweb.design">Say hello</a>
+    </div>
+    <div class="foot-meta">
+      <span>Chad Moravec<br>Denver, Colorado</span>
+      <span>Web Engineering · Technical SEO<br>Performance &amp; Accessibility</span>
+      <span>Hand-coded, this page included.<br>© 2026 · There is a channel 00.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="printbtn" onclick="window.print()">↓ Save PDF</button>
+
+<script>
+  // custom cursor
+  const cur=document.getElementById('cursor');
+  let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
+  addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY});
+  (function loop(){cx+=(tx-cx)*.2;cy+=(ty-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+  document.querySelectorAll('a,.card,.flip,.chip,.printbtn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('big'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('big'));
+  });
+
+  // split hero letters so they shove away from the cursor
+  const mega=document.getElementById('mega');
+  if(mega){mega.querySelectorAll('.word').forEach(w=>{
+    const t=w.dataset.t; w.innerHTML='';
+    [...t].forEach(ch=>{
+      const s=document.createElement('span');
+      s.className='l'; s.innerHTML = ch===' '?'&nbsp;':ch; w.appendChild(s);
+    });
+  });
+  const letters=[...mega.querySelectorAll('.l')];
+  addEventListener('mousemove',e=>{
+    letters.forEach(l=>{
+      const r=l.getBoundingClientRect();
+      const dx=(r.left+r.width/2)-e.clientX, dy=(r.top+r.height/2)-e.clientY;
+      const d=Math.hypot(dx,dy);
+      if(d<120){const f=(1-d/120)*22;l.style.transform=`translate(${dx/d*f}px,${dy/d*f}px)`;}
+      else l.style.transform='';
+    });
+  });}
+  /* credits: pause button, and pause while a finger is on it */
+  (function(){
+    const v=document.getElementById('crView'),b=document.getElementById('crPause');if(!v||!b)return;
+    let on=false;
+    b.addEventListener('click',()=>{on=!on;v.classList.toggle('is-paused',on);b.setAttribute('aria-pressed',String(on));b.textContent=on?'Play':'Pause';});
+  })();
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach((e,i)=>{
+    if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),(i%3)*80);io.unobserve(e.target);}
+  }),{threshold:.12,rootMargin:'0px 0px -50px 0px'});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+<script>
+  // site nav: hamburger toggle + sticky shadow on scroll
+  (function(){
+    var snav=document.getElementById('subnav'), ham=document.getElementById('ham');
+    if(ham&&snav){ham.addEventListener('click',function(){snav.classList.toggle('open');ham.setAttribute('aria-expanded',snav.classList.contains('open')?'true':'false');});}
+    document.querySelectorAll('.flip').forEach(function(f){f.addEventListener('click',function(){f.classList.toggle('tapped');});});
+    window.addEventListener('scroll',function(){if(snav)snav.classList.toggle('is-stuck',window.scrollY>10);},{passive:true});
+    if(snav){snav.querySelectorAll('.mob-menu a').forEach(function(a){a.addEventListener('click',function(){snav.classList.remove('open');});});}
+  })();
+</script>
+<script>
+/* desk calculator: adds, subtracts, and spells upside down like it's 1995 */
+(function(){
+  var calc=document.getElementById('calc');if(!calc)return;
+  var lcd=document.getElementById('calcLcd'),keysEl=document.getElementById('calcKeys'),flip=document.getElementById('calcFlip'),msg=document.getElementById('calcMsg'),pow=document.getElementById('calcPow');
+  var X=[16.36,32.71,49.28,65.84,82.4],Y=[67.96,75.91,83.87,91.83],DX=[26.92,34.16,41.41,48.65,55.9,63.15,70.39,77.64];
+  var layout=[['C','7','8','9','*'],['%','4','5','6','/'],['K','1','2','3','+'],['A','0','.','-','=']];
+  var names={C:'Clear entry','%':'Percent',K:'Constant',A:'Clear all','*':'Times','/':'Divided by','+':'Plus','-':'Minus','=':'Equals','.':'Decimal point'};
+  layout.forEach(function(row,r){row.forEach(function(k,c){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.style.left=X[c]+'%';b.style.top=Y[r]+'%';b.setAttribute('aria-label',names[k]||k);keysEl.appendChild(b);});});
+  var cur='0',acc=null,op=null,fresh=true,on=true,err=false;
+  function fmt(n){if(!isFinite(n))return 'E';var s=String(+n.toPrecision(8));if(s.indexOf('e')>-1){if(Math.abs(n)<1e-7)return '0';return 'E';}var digits=s.replace(/[-.]/g,'');if(digits.length>8){var intLen=String(Math.floor(Math.abs(n))).length;if(intLen>8)return 'E';s=String(+n.toFixed(8-intLen));}return s;}
+  function render(){
+    lcd.innerHTML='';if(!on)return;
+    var t=err?'E':cur,cells=[],i;
+    for(i=0;i<t.length;i++){var ch=t[i];if(ch==='.'){if(cells.length)cells[cells.length-1].dp=true;else cells.push({c:'0',dp:true});}else cells.push({c:ch,dp:false});}
+    cells=cells.slice(-8);
+    var off=8-cells.length;
+    cells.forEach(function(cell,i){var sp=document.createElement('span');sp.textContent=cell.c;if(cell.dp)sp.className='dp';sp.style.left=DX[off+i]+'%';lcd.appendChild(sp);});
+    lcd.setAttribute('aria-label','Display '+t);check();
+  }
+  function compute(a,b,o){switch(o){case '+':return a+b;case '-':return a-b;case '*':return a*b;case '/':return b===0?NaN:a/b;}return b;}
+  function press(k){
+    if(!on)return;
+    if(err&&k!=='A'&&k!=='C')return;
+    if(/[0-9]/.test(k)){if(fresh){cur=k;fresh=false;}else if(cur.replace(/[-.]/g,'').length<8){cur=cur==='0'?k:cur+k;}}
+    else if(k==='.'){if(fresh){cur='0.';fresh=false;}else if(cur.indexOf('.')<0)cur+='.';}
+    else if(k==='A'){cur='0';acc=null;op=null;fresh=true;err=false;}
+    else if(k==='C'){cur='0';fresh=true;err=false;}
+    else if(k==='%'){cur=fmt(parseFloat(cur)/100);fresh=true;}
+    else if(k==='K'){}
+    else if(k==='='){if(op!==null){var r=compute(acc,parseFloat(cur),op);cur=fmt(r);err=cur==='E';acc=null;op=null;fresh=true;}}
+    else{var v=parseFloat(cur);if(op!==null&&!fresh){var r2=compute(acc,v,op);cur=fmt(r2);err=cur==='E';acc=parseFloat(cur);}else acc=v;op=k;fresh=true;}
+    render();
+  }
+  keysEl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)press(b.dataset.k);});
+  pow.addEventListener('click',function(){on=!on;calc.classList.toggle('is-off',!on);pow.setAttribute('aria-pressed',on);if(on){cur='0';acc=null;op=null;fresh=true;err=false;}render();});
+  var said={};
+  var words=[
+    [/^0?\.7734$/,'hELLO to you too.','calculator_hello'],
+    [/^58008$/,'Classic. Don\u2019t worry, this stays between us. It\u2019s confidential.','calculator_classic'],
+    [/^5318008$/,'Seven digits. Overachiever. Still confidential.','calculator_classic'],
+    [/^7734$/,'hELL. Some weeks are like that. Add a decimal point up front and try again.','calculator_hell']
+  ];
+  function check(){
+    var flipped=calc.classList.contains('is-flipped'),hit=null;
+    if(on&&!err)for(var i=0;i<words.length;i++)if(words[i][0].test(cur)){hit=words[i];break;}
+    if(flipped&&hit){msg.textContent=hit[1];msg.hidden=false;(window.twdEggs=window.twdEggs||[]).push('calc');if(!said[hit[2]]&&window.gtag){said[hit[2]]=true;try{gtag('event',hit[2]);}catch(x){}}}
+    else if(flipped){msg.textContent='Upside down. Now type something it can spell.';msg.hidden=false;}
+    else msg.hidden=true;
+  }
+  flip.addEventListener('click',function(){var f=calc.classList.toggle('is-flipped');flip.setAttribute('aria-pressed',f);flip.textContent=f?'Turn it back':'Turn it over';setTimeout(check,f?700:0);});
+  document.addEventListener('keydown',function(e){var r=calc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.target.closest('input,textarea,select'))return;var m={Enter:'=',Escape:'A',Backspace:'C',x:'*','*':'*','/':'/','+':'+','-':'-','.':'.','%':'%','=':'='};var k=/^[0-9]$/.test(e.key)?e.key:m[e.key];if(!k)return;var b=keysEl.querySelector('[data-k="'+(k==='*'?'*':k)+'"]');if(b){b.classList.add('is-down');setTimeout(function(){b.classList.remove('is-down');},120);}press(k);});
+  render();
+})();
+</script>
+<script src="/work/preview/prices-january-t4v8/assets/convert.js?v=202612300939" defer></script>
+<script src="/work/preview/prices-january-t4v8/assets/console.js?v=202612041100" defer></script>
+</body>
+</html>
