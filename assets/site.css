@@ -2590,4 +2590,4 @@ footer{background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
 .sh-notice p+p{margin-top:8px}
 .sh-notice a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .prose .post-note{border-left:4px solid #b4532a;padding:2px 0 2px 18px}
-.prose ol{margin:0 0 1.4em;padding-left:1.4em}.prose ol li{margin:.35em 0;padding-left:.2em}
+.prose ol{margin:0 0 1.4em;padding-left:1.4em}.prose ol li{margin:.35em 0;padding-left:.2em}.prose ol li::before{content:none}
