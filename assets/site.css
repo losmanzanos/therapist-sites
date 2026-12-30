@@ -2583,3 +2583,11 @@ footer{background:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
   .subhero{background-image:url('../images/bg-floral.jpg');background-image:image-set(url('../images/bg-floral-900.webp') type('image/webp'),url('../images/bg-floral.jpg') type('image/jpeg'))}
   .quote::after{background-image:url('../images/bg-sky.jpg');background-image:image-set(url('../images/bg-sky-900.webp') type('image/webp'),url('../images/bg-sky.jpg') type('image/jpeg'))}
 }
+
+/* a dated note on the quote sheet, and at the top of a post that has changed */
+.sh-notice{border-left:4px solid #b4532a;background:#fbf3e4;padding:16px 20px;margin:22px 0 6px}
+.sh-notice p{margin:0;font-size:17px;line-height:1.55;color:#2b2b26}
+.sh-notice p+p{margin-top:8px}
+.sh-notice a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.prose .post-note{border-left:4px solid #b4532a;padding:2px 0 2px 18px}
+.prose ol{margin:0 0 1.4em;padding-left:1.4em}.prose ol li{margin:.35em 0;padding-left:.2em}.prose ol li::before{content:none}
