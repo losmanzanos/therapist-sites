@@ -10,17 +10,17 @@ New sites are hand-coded from scratch, with no page builder and no theme. The cl
 
 ## Services
 
-- **[Custom website design](https://therapistweb.design/services/website-design/)** for solo and group therapy practices (nationwide): Solo from $2,800, Group from $4,200
-- **[Group practice websites](https://therapistweb.design/services/group-practice/)**: up to 4 additional clinician profiles with individual schema markup, $4,200
+- **[Custom website design](https://therapistweb.design/services/website-design/)** for solo and group therapy practices (nationwide): Small four-page site $2,400, Solo $3,800, Group $5,800
+- **[Group practice websites](https://therapistweb.design/services/group-practice/)**: up to 4 additional clinician profiles with individual schema markup, $5,800
 - **[Blog / Journal setup](https://therapistweb.design/services/blog-journal/)**: self-service posting, $850 add-on to either package
 - **[SEO](https://therapistweb.design/services/seo/)**: schema.org markup, sitemaps, llms.txt, and Google Business Profile setup, built in from day one
 - **Free website review**: send the link to an existing practice site (or a Psychology Today profile) and get a short written note within one business day covering indexing, title tags, phone load speed, contact form handling and Google Business Profile. No obligation. Request it at https://therapistweb.design/contact/#check
 - **Website refreshes & platform migrations** for practices on existing platforms (WordPress, Squarespace, Wix)
 - [Therapist website redesign](https://therapistweb.design/services/website-redesign/): fixes, redesign, copy and SEO inside an existing Squarespace, Wix, WordPress, Shopify or Showit site; $150 an hour or a fixed quote, free first look
-- [Small business websites](https://therapistweb.design/services/small-business/): custom sites for non-therapists, Denver and nationwide, from $2,800
+- [Small business websites](https://therapistweb.design/services/small-business/): custom sites for non-therapists, Denver and nationwide, from $3,800
 - Also: **web applications** (client portals, booking systems, internal tools) via [Studio Null](https://studionull.io)
 
-Pricing is published, not quoted blind: Solo practice $2,800 (homepage, about, a dedicated page per service or specialty each SEO-targeted to the practice area, FAQ, privacy policy, terms & conditions, contact). Group practice $4,200 (Solo + up to 4 clinician profiles). Blog/Journal add-on +$850. Add-ons: SEO/authority carryover for migrations from $250, branded email templates from $200, TinaCMS self-edit access from $400, Google Business Profile setup included free with new Solo/Group builds ($200 standalone for an existing site). Everything else billed at $150/hr. First-draft copy for every page is included in the Solo and Group builds. Payment is half up front and half at launch, or three payments (start, preview, launch). See [full pricing](https://therapistweb.design/pricing/).
+Pricing is published, not quoted blind: Small four-page site $2,400. Solo practice $3,800 (homepage, about, a dedicated page per service or specialty each SEO-targeted to the practice area, FAQ, privacy policy, terms & conditions, contact). Group practice $5,800 (Solo + up to 4 clinician profiles). Blog/Journal add-on +$850. Add-ons: SEO/authority carryover for migrations from $250, branded email templates from $200, TinaCMS self-edit access from $400, Google Business Profile setup included free with new Solo/Group builds ($200 standalone for an existing site). Everything else billed at $150/hr. First-draft copy for every page is included in the Solo and Group builds. Payment is half up front and half at launch, or three payments (start, preview, launch). See [full pricing](https://therapistweb.design/pricing/).
 
 ## Questions clients ask
 
@@ -59,10 +59,10 @@ Pricing is published, not quoted blind: Solo practice $2,800 (homepage, about, a
 ## Pages
 
 - [Home](https://therapistweb.design/): A "What do you need?" menu, a full before and after of a redesign, live previews of eleven portfolio sites, Google reviews, the free website review offer, the four-step process with a three-line pricing summary, a renting-vs-owning cost calculator, and contact. The full price sheet and FAQ are on the Pricing page.
-- [Pricing](https://therapistweb.design/pricing/): The full price sheet (solo $2,800, group $4,200, blog +$850, add-ons, existing-site work, terms) and the FAQ.
+- [Pricing](https://therapistweb.design/pricing/): The full price sheet (small $2,400, solo $3,800, group $5,800, blog +$850, add-ons, existing-site work, terms) and the FAQ.
 - [About](https://therapistweb.design/about/): Who Chad Moravec is, how he works, the technical stack every site is built on, and the [viewing area map](https://therapistweb.design/about/#viewing-area): twenty-two live client sites in nine states (Colorado, Texas, California, North Carolina, South Carolina, New Jersey, Arizona, Hawaii, Indiana), with Washington in production.
 - [Work](https://therapistweb.design/work/): Case studies of the builds above.
-- [Services](https://therapistweb.design/services/): Two starting points. If you need a website: solo $2,800, group $4,200, blog +$850. If you have a site on Squarespace, Wix, WordPress, Shopify or Showit that isn't working (a free look, then $150/hr or a fixed quote, Google Business Profile from $200, platform migration from $250). SEO is included in every build, not sold separately.
+- [Services](https://therapistweb.design/services/): Two starting points. If you need a website: small $2,400, solo $3,800, group $5,800, blog +$850. If you have a site on Squarespace, Wix, WordPress, Shopify or Showit that isn't working (a free look, then $150/hr or a fixed quote, Google Business Profile from $200, platform migration from $250). SEO is included in every build, not sold separately.
 - [Blog](https://therapistweb.design/journal/): Articles on building, owning, and getting found online as a therapist.
 
 ## Blog articles
