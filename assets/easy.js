@@ -52,3 +52,10 @@
     });
   });
 })();
+
+/* footer year keeps itself current */
+(function () {
+  var y = new Date().getFullYear();
+  if (y < 2027) return;
+  [].forEach.call(document.querySelectorAll("[data-yr]"), function (el) { el.textContent = y; });
+})();
