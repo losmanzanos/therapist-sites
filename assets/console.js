@@ -69,7 +69,7 @@
 
   function hello(){
     console.log('%cChad Moravec',S.head);
-    console.log('Hand-coded websites for therapists, out of Denver.\n\nhello@therapistweb.design\n(720) 466-1013\nhttps://calendly.com/chad-m-moravec/intro-call\n\nTell me you came in through the console. I’ll want to hear about it.');
+    console.log('Hand-coded websites for therapists, out of Denver.\n\nhello@therapistweb.design\n(720) 466-1013\nhttps://calendly.com/chad-m-moravec/intro-call\nhttps://therapistweb.design\n\nWeb apps and experiments: https://studionull.io\n\nTell me you came in through the console. I’ll want to hear about it.');
     return 'Talk soon.';
   }
 
@@ -96,6 +96,7 @@
   try{
     var back=!!found.console,n0=count();
     console.log('%c CH 01 %c  You found the back of the set.',S.lcd,S.head);
+    console.log('%cTherapist Web Design%c\nWebsites for therapists and other small businesses. Designed, written and coded by Chad Moravec in Denver.\n\nSite     https://therapistweb.design\nEmail    hello@therapistweb.design\nPhone    (720) 466-1013\nCall     https://calendly.com/chad-m-moravec/intro-call\n\nWeb apps, client portals and stranger experiments live at Studio Null: https://studionull.io\n',S.sub,S.none);
     console.log((back?'Welcome back. '+n0+' of '+LIST.length+' found so far.\n\n':'')+
       'Hand-written, start to finish. No framework, no page builder, no build step. View source all you like, it reads the way it was typed.\n\n'+
       'If you’re a therapist and you opened the console, you’re already more technical than most of my clients. Type hello and say hi.\n\n'+
