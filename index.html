@@ -1186,7 +1186,23 @@ document.querySelectorAll('[data-r]').forEach(function(el){obs.observe(el);});
     frame.removeAttribute('src');frame.setAttribute('aria-hidden','true');
     still.src=stillSrc(chs[cur]);
   }else if(!chs[cur].dataset.src){tv.classList.add('is-still');still.src=stillSrc(chs[cur]);}
-  else{frame.src=chs[cur].dataset.src;}
+  else{
+    /* Open on the still, and bring the live site in on the first sign of a person (a move, a scroll, a key).
+       Search engines render this page too, and with the live frame loaded up front they were quoting
+       the site on screen as if it were this one. */
+    tv.classList.add('is-still');still.src=stillSrc(chs[cur]);
+    var liveEv=['pointermove','pointerdown','keydown','scroll','touchstart'],armed=true;
+    var goLive=function(){
+      if(!armed)return;armed=false;
+      liveEv.forEach(function(ev){window.removeEventListener(ev,goLive,true);});
+      var c=chs[cur];
+      if(!c||!c.dataset.src||frame.getAttribute('src')||tv.classList.contains('is-off'))return;
+      var shown=false,show=function(){if(shown)return;shown=true;if(chs[cur]===c&&!tv.classList.contains('is-off'))tv.classList.remove('is-still');};
+      frame.addEventListener('load',show,{once:true});setTimeout(show,6000);
+      frame.src=c.dataset.src;
+    };
+    liveEv.forEach(function(ev){window.addEventListener(ev,goLive,{capture:true,passive:true});});
+  }
   function stillSrc(b){var s=b.dataset.still;return (tv.offsetWidth||400)*(window.devicePixelRatio||1)<=760?s.replace(/\.webp$/,'-720.webp'):s;}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function noise(){
