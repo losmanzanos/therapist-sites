@@ -139,6 +139,8 @@ html .snav-brand{display:none}
 @media(max-width:976px){
   html .snav-brand{display:block;font-family:"DM Serif Display",Georgia,serif;font-style:italic;font-size:19px;color:#2c2d36;margin-right:auto;white-space:nowrap;text-decoration:none}
   html .snav-cta{display:none}
+  /* the tall header goes away wherever the small bar shows its own name, so the name never appears twice */
+  html .site-header{display:none}
 }
 @media(max-width:360px){html .snav-brand{font-size:17px}}
 /* about: the map and the list of sites */
